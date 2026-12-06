@@ -17,10 +17,11 @@ const initialOffers = fileURLToPath(new URL("./offerte.json", import.meta.url));
 const cache = process.env.PREZZI3D_DATA_FILE
   ? resolve(process.env.PREZZI3D_DATA_FILE)
   : initialOffers;
-const refreshInterval = 6 * 60 * 60 * 1000;
+const catalogueSnapshot = process.env.PREZZI3D_COMPARISON_CATALOG_FILE;
+const refreshInterval = 8 * 60 * 60 * 1000;
 const maxPageBytes = 8 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
-const galaxusWorker = "https://prezzi3d-galaxus-prova.patric-0587.workers.dev";
+const galaxusWorker = "https://prezzi3d-galaxus-catalogo.patric-0587.workers.dev";
 const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"], ["galaxus", "Galaxus Italia"], ["crea", "Crea3D"]];
 const staticTypes = new Map([
   ["/catalogo.json", "application/json; charset=utf-8"],
@@ -176,6 +177,31 @@ async function syncBambu(products) {
   return updates;
 }
 
+async function syncBambuSnapshot(path, products, previous) {
+  const content = JSON.parse(await readFile(path, "utf8"));
+  if (content.version !== 1 || !Array.isArray(content.items)) throw new Error("Archivio Bambu Lab EU non valido");
+  const index = new Map(content.items.map(item => [item.slug, item]));
+  const updates = {};
+  const checkedAt = content.startedAt ?? content.checkedAt;
+  const started = Date.parse(checkedAt);
+  let matched = 0;
+  for (const product of products) {
+    const url = new URL(product.bambu.url);
+    const item = index.get(url.pathname.split("/").at(-1));
+    const variant = item?.variants?.find(entry => entry.id === url.searchParams.get("id"));
+    const observed = Date.parse(item?.observedAt);
+    if (!variant || !Number.isSafeInteger(variant.cents) || variant.cents <= 0 ||
+        !["in_stock", "out_of_stock", "preorder"].includes(variant.availability) || !Number.isFinite(observed)) continue;
+    if (observed >= started || (content.status === "ok" && !content.startedAt)) matched++;
+    const old = Date.parse(previous[product.id]?.observedAt);
+    if (!Number.isFinite(old) || observed > old) {
+      updates[product.id] = { cents: variant.cents, availability: variant.availability, observedAt: item.observedAt };
+    }
+  }
+  return { updates, source: { status: matched === products.length ? "ok" : matched ? "partial" : "error",
+    checkedAt, matched, expected: products.length } };
+}
+
 async function readOffers(path) {
   try {
     const saved = JSON.parse(await readFile(path, "utf8"));
@@ -231,9 +257,10 @@ async function refresh(state, products) {
     .map(offer => ({ ...offer.shipping, observedAt: offer.shipping.observedAt ?? offer.observedAt }))
     .find(tariff => Date.now() - Date.parse(tariff.observedAt) < 86400000);
   const sources = [
-    ["bambu", syncBambu, products.filter(product => product.bambu)],
+    ["bambu", catalogueSnapshot ? products => syncBambuSnapshot(catalogueSnapshot, products, state.offers.bambu)
+      : syncBambu, products.filter(product => product.bambu)],
     ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
-    ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
+    ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock, readStoreJSON), products.filter(storeItaliaPage)],
     ["ditaly", products => syncDiTaly(products, publicPage, readStoreJSON, checkedPrice, stock), products.filter(product => product.ditaly)],
     ["galaxus", products => syncGalaxus(products, galaxusPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)],
     ["crea", products => syncCrea(products, publicPage, checkedPrice, stock), products.filter(product => product.crea)]
@@ -244,6 +271,16 @@ async function refresh(state, products) {
   if (featured.status === "fulfilled" && featured.value) next.featured = featured.value;
   for (const [index, [key, , targets]] of sources.entries()) {
     const result = outcomes[index];
+    if (key === "bambu" && catalogueSnapshot && result.status === "fulfilled") {
+      const {updates,source} = result.value;
+      Object.assign(next.offers.bambu, updates);
+      if (process.env.GITHUB_EVENT_NAME === "push" && next.sources.bambu.checkedAt) {
+        next.sources.bambu = { ...next.sources.bambu, expected: targets.length };
+      } else {
+        next.sources.bambu = source;
+      }
+      continue;
+    }
     const checkedAt = new Date().toISOString();
     const entries = result.status === "fulfilled" ? Object.entries(result.value) : [];
     const complete = entries.length === targets.length && entries.every(([, offer]) =>

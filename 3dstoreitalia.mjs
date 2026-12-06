@@ -1,4 +1,5 @@
 import { removedOffer } from "./offerta-rimossa.mjs";
+import { setTimeout as pause } from "node:timers/promises";
 
 const origin = "https://www.3dstoreitalia.com";
 const productPages = {
@@ -63,22 +64,61 @@ export function readStoreItaliaOffers(html, page, products, checkedPrice, stock)
   return updates;
 }
 
-export async function syncStoreItalia(products, readPage, checkedPrice, stock) {
+async function syncCollectionOffers(products, readPage, readJSON, checkedPrice) {
+  if (!products.length) return {};
+  const updates = {};
+  const catalog = new Map();
+  const collections = ["bambulab-products", "ricambi-bambu-lab-originali", "bambulab-accessories", "bambulab-filaments"];
+  try {
+    const market = await readPage(origin + "/collections/bambulab-products", origin);
+    if (!/Shopify\.currency\s*=\s*\{"active":"EUR"/.test(market)) throw new Error("Mercato italiano non riconosciuto");
+    for (const handle of collections) {
+      for (let page = 1; page <= 6; page++) {
+        const url = `${origin}/collections/${handle}/products.json?limit=250&page=${page}`;
+        const data = await readJSON(url, origin);
+        if (!Array.isArray(data?.products)) throw new Error("Formato del catalogo non riconosciuto");
+        for (const product of data.products) {
+          if (!/^Bambu\s*Lab$/i.test(product.vendor)) continue;
+          for (const variant of product.variants ?? []) {
+            catalog.set(`/products/${product.handle}?variant=${variant.id}`, variant);
+          }
+        }
+        if (data.products.length < 250) break;
+      }
+    }
+  } catch (error) {
+    console.warn(`3D Store Italia  catalogo pubblico  ${error.status ?? error.message}`);
+  }
+  for (const product of products) {
+    const expected = product.italia;
+    const url = URL.parse(expected.url);
+    if (url?.origin !== origin) continue;
+    const variant = catalog.get(url.pathname + url.search);
+    const cents = checkedPrice(variant?.price, "EUR");
+    if (!cents || variant.sku?.toUpperCase() !== expected.mpn.toUpperCase() || typeof variant.available !== "boolean") continue;
+    updates[product.id] = { cents, availability: variant.available ? "in_stock" : "out_of_stock", shipping: null, url: expected.url };
+  }
+  return updates;
+}
+
+export async function syncStoreItalia(products, readPage, checkedPrice, stock, readJSON) {
+  const fromCollections = products.filter(product => product.italia?.feed);
+  const updates = await syncCollectionOffers(fromCollections, readPage, readJSON, checkedPrice);
   const pages = new Map();
   for (const product of products) {
+    if (product.italia?.feed && updates[product.id] && product.category !== "printers") continue;
     const page = storeItaliaPage(product);
     if (!page) continue;
     if (!pages.has(page)) pages.set(page, []);
     pages.get(page).push(product);
   }
-  const updates = {};
   for (const [page, group] of pages) {
     try {
       const html = await readPage(origin + page, origin);
       const offers = readStoreItaliaOffers(html, page, group, checkedPrice, stock);
       Object.assign(updates, offers);
       for (const product of group) {
-        if (!offers[product.id]) console.warn(`3D Store Italia  ${product.id}  variante non riconosciuta`);
+        if (!updates[product.id]) console.warn(`3D Store Italia  ${product.id}  variante non riconosciuta`);
       }
     } catch (error) {
       const removed = removedOffer(error);
@@ -86,6 +126,7 @@ export async function syncStoreItalia(products, readPage, checkedPrice, stock) {
       console.warn(`3D Store Italia  ${page}  ${error.status ? "HTTP " + error.status : error.cause?.code ?? error.message}`);
       if (error.status === 403 || error.status === 429) break;
     }
+    await pause(900);
   }
   return updates;
 }

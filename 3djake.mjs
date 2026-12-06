@@ -1,4 +1,5 @@
 import { removedOffer } from "./offerta-rimossa.mjs";
+import { setTimeout as pause } from "node:timers/promises";
 
 const origin = "https://www.3djake.it";
 const shippingURL = origin + "/info/spedizione-consegna-ordine";
@@ -102,6 +103,7 @@ export async function syncJake(products, readPage, stock) {
         if (removed) updates[id] = removed;
         reportFailure(jake.url, error);
       }
+      if (!stopped && pending.length) await pause(650);
     }
   }
   await Promise.all(Array.from({length: 3}, worker));

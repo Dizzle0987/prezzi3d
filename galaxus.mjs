@@ -1,3 +1,5 @@
+import { setTimeout as pause } from "node:timers/promises";
+
 const origin = "https://www.galaxus.it";
 const shippingURL = origin + "/it/guide/28";
 
@@ -18,9 +20,11 @@ export function readGalaxusOffer(html, expected, tariff, checkedPrice, stock) {
   let page;
   try { page = JSON.parse(json); } catch { return null; }
   const product = page.props?.pageProps?.preloadedQuery?.rawResponse?.data?.product;
+  const mpn = product?.manufacturerProductIdentifier?.toUpperCase().replace(/^BL-/, "");
   if (!product || product.brand?.name !== "Bambu Lab" || product.articleType !== "PHYSICAL" ||
       String(product.databaseId) !== expected.id || String(product.gtin ?? "") !== expected.ean ||
-      typeof product.relativeUrl !== "string" || !product.relativeUrl.startsWith("/it/s1/product/")) return null;
+      (expected.mpn && mpn !== expected.mpn) || typeof product.relativeUrl !== "string" ||
+      !/^\/it\/s[15]\/product\//.test(product.relativeUrl)) return null;
   const url = new URL(product.relativeUrl, origin);
   if (url.origin !== origin || !url.pathname.endsWith("-" + expected.id)) return null;
   if (product.canAddToCart === false && product.priceHistory?.summary?.reason === "CURRENTLY_NOT_AVAILABLE") {
@@ -82,6 +86,7 @@ export async function syncGalaxus(products, readPage, checkedPrice, stock, previ
         if (error.status === 403 || error.status === 429) stopped = true;
         reportFailure(id, error);
       }
+      if (!stopped && pending.length) await pause(650);
     }
   }
   // Verify a single product page before proceeding when the shipping guide denies access.
