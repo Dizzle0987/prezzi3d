@@ -72,6 +72,8 @@
     .inventory-head { display: flex; gap: .55rem; align-items: center; margin-bottom: .55rem; }
     .inventory-thumb { width: 54px; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: #f5f7f5; flex: none; }
     .inventory-card h3 { margin: 0; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .inventory-title-button { text-align: left; color: var(--ink); background: transparent; padding: 0; border: 0; font: inherit; font-weight: 720; text-underline-offset: .15em; }
+    .inventory-title-button:hover { text-decoration: underline; }
     .inventory-card .category { font-size: .75rem; }
     .inventory-variant { margin: auto 0 .45rem; }
     .variant-select { font-size: .85rem; }
@@ -83,6 +85,15 @@
     .inventory-pagination { display: flex; gap: .7rem; align-items: center; margin-top: .85rem; flex-wrap: wrap; }
     .inventory-pagination[hidden] { display: none; }
     .inventory-pagination .filter:disabled { opacity: .48; cursor: default; }
+    .product-dialog { width: min(515px, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); padding: 1.3rem; border: 1px solid var(--line); border-radius: 17px; color: var(--ink); background: var(--white); }
+    .product-dialog::backdrop { background: #11291dc0; }
+    .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+    .dialog-heading h2 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.025em; }
+    .dialog-controls { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: .55rem; margin-bottom: .85rem; }
+    .dialog-controls label { display: grid; gap: .3rem; font-size: .875rem; font-weight: 650; min-width: 0; }
+    .dialog-controls label[hidden] { display: none; }
+    .dialog-controls input { width: 100%; padding: .56rem .45rem; border-radius: 9px; border: 1px solid #c8d7cb; color: inherit; }
+    .dialog-offer { border: 1px solid var(--line); border-radius: 12px; padding: .75rem; background: var(--mist); }
     .catalogue { display: grid; gap: .72rem; }
     .product { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: .85rem; display: grid; grid-template-columns: minmax(180px, .95fr) minmax(0, 2fr); gap: .9rem; }
     .product-info { padding: .55rem .3rem .55rem .4rem; display: flex; flex-direction: column; justify-content: center; }
@@ -207,6 +218,17 @@
       </details>
     </section>
   </main>
+  <dialog class="product-dialog" id="inventory-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <div><p class="category" id="dialog-category"></p><h2 id="dialog-title"></h2></div>
+      <form method="dialog"><button class="filter" type="submit" autofocus>Chiudi</button></form>
+    </div>
+    <div class="dialog-controls">
+      <label id="dialog-variant-label">Variante <select class="variant-select" id="dialog-variant"></select></label>
+      <label>Quantità <input type="number" min="1" max="99" step="1" value="1" inputmode="numeric" id="dialog-quantity"></label>
+    </div>
+    <div class="dialog-offer" id="dialog-offer" aria-live="polite"></div>
+  </dialog>
   <div class="sr-only" id="announcement" role="status" aria-atomic="true"></div>
   <script id="catalogue-data" type="application/json">
     [
@@ -452,12 +474,19 @@
     const inventoryStatus = document.querySelector("#inventory-status");
     const inventoryPages = document.querySelector("#inventory-pages");
     const inventoryPageNumber = document.querySelector("#inventory-page-number");
+    const inventoryDialog = document.querySelector("#inventory-dialog");
+    const dialogVariant = document.querySelector("#dialog-variant");
+    const dialogQuantity = document.querySelector("#dialog-quantity");
+    const dialogOffer = document.querySelector("#dialog-offer");
     const pageSize = 24;
     const selectedVariants = new Map();
     const pilotVariants = new Map(products.map(product => [new URL(product.bambu.url).searchParams.get("id"), product.id]));
     const collator = new Intl.Collator("it", { numeric: true, sensitivity: "base" });
     const integerFormatter = new Intl.NumberFormat("it-IT");
     let inventory = [];
+    let matchingInventory = [];
+    let dialogSlug = "";
+    let dialogueTrigger = null;
     let inventoryPage = 0;
     let inventoryPayload = "";
     let inventoryCheck = "";
@@ -474,8 +503,10 @@
       return String(value ?? "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
     }
 
-    function estimateShipping(item, subtotal, variant) {
+    function estimateShipping(item, subtotal, variant, quantity) {
       if (item.category === "digital") return null;
+      const specialMachine = item.category === "laser" && ["r1", "s1", "e1", "smoke-purifier"].includes(item.slug);
+      if (quantity > 1 && (item.category === "printers" || item.category === "ams" || specialMachine)) return null;
       if (item.category === "printers") {
         const slug = item.slug.toLowerCase();
         if (/^(a1|a1-mini)$/.test(slug)) return 1300;
@@ -491,20 +522,22 @@
         if (["ams", "ams-ht", "ams-2-pro", "bambu-lab-ams"].includes(item.slug)) return 1000;
         return null;
       }
-      if (item.category === "laser" && ["r1", "s1", "e1", "smoke-purifier"].includes(item.slug)) {
+      if (specialMachine) {
         return { r1: 6000, s1: 1000, e1: null, "smoke-purifier": 1500 }[item.slug];
       }
       return subtotal >= 5500 ? 0 : 1000;
     }
 
-    function inventoryOffer(item, variant) {
+    function inventoryOffer(item, variant, quantity = 1) {
       const target = new URL("/it/products/" + item.slug, "https://eu.store.bambulab.com");
       target.searchParams.set("skr", "yes");
       if (variant?.id) target.searchParams.set("id", variant.id);
       const stockStatus = variant?.availability;
       const label = Object.hasOwn(availability, stockStatus) ? availability[stockStatus] : availability.unknown;
-      const subtotal = Number.isSafeInteger(variant?.cents) && variant.cents > 0 ? Math.round(variant.cents * 122 / 119) : null;
-      const shipping = subtotal === null ? null : estimateShipping(item, subtotal, variant);
+      const validPrice = Number.isSafeInteger(variant?.cents) && variant.cents > 0;
+      const unit = validPrice ? Math.round(variant.cents * 122 / 119) : null;
+      const subtotal = validPrice ? Math.round(variant.cents * quantity * 122 / 119) : null;
+      const shipping = subtotal === null ? null : estimateShipping(item, subtotal, variant, quantity);
       const displayPrice = subtotal === null ? "Prezzo da verificare" : price(subtotal + (shipping ?? 0));
       const totalLabel = subtotal === null ? "" : shipping === null ? " · IVA IT stimata" : " · totale IT stimato";
       const postage = subtotal === null ? "" : shipping === null ? "Spedizione da verificare" :
@@ -513,6 +546,7 @@
       const timestamp = item.observedAt && Number.isFinite(Date.parse(item.observedAt)) ? dateTime.format(new Date(item.observedAt)) : null;
       return `<p class="inventory-price">${displayPrice}<small>${totalLabel}</small></p>
         ${postage ? `<p class="observed">${postage}</p>` : ""}
+        ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
         <p class="status${stockStatus === "in_stock" ? "" : " pending"}">${label}</p>
         <div class="inventory-links">
           <a class="shop-link" href="${escapeHTML(target.href)}" target="_blank" rel="noopener noreferrer">Vedi in negozio</a>
@@ -521,12 +555,16 @@
         ${timestamp ? `<p class="observed">Rilevato ${timestamp}</p>` : ""}`;
     }
 
-    function inventoryCard(item, words) {
+    function chooseVariant(item, words = []) {
       const chosen = selectedVariants.get(item.slug);
-      const variant = item.variants.find(entry => entry.id === chosen)
+      return item.variants.find(entry => entry.id === chosen)
         ?? (words.length ? item.variants.find(entry => words.every(word => normalized(item.name + " " + entry.name).includes(word))) : null)
         ?? item.variants.find(entry => entry.availability === "in_stock")
         ?? item.variants[0];
+    }
+
+    function inventoryCard(item, words) {
+      const variant = chooseVariant(item, words);
       const image = typeof item.image === "string" && item.image.startsWith("https://store.bblcdn.eu/")
         ? `<img class="inventory-thumb" src="${escapeHTML(item.image)}" width="54" height="54" loading="lazy" alt="">` : "";
       const options = item.variants.length > 1 ? `<label class="inventory-variant">
@@ -534,7 +572,7 @@
           <select class="variant-select">${item.variants.map(entry => `<option value="${escapeHTML(entry.id)}"${entry.id === variant.id ? " selected" : ""}>${escapeHTML(entry.name)}${entry.availability === "out_of_stock" ? " · Esaurito" : ""}</option>`).join("")}</select>
         </label>` : variant && variant.name !== "Standard" ? `<p class="observed">${escapeHTML(variant.name)}</p>` : "";
       return `<article class="inventory-card" data-slug="${escapeHTML(item.slug)}">
-        <div class="inventory-head">${image}<div><p class="category">${inventoryCategories[item.category]}</p><h3>${escapeHTML(item.name)}</h3></div></div>
+        <div class="inventory-head">${image}<div><p class="category">${inventoryCategories[item.category]}</p><h3><button type="button" class="inventory-title-button" data-open-product>${escapeHTML(item.name)}</button></h3></div></div>
         ${options}<div class="inventory-offer">${inventoryOffer(item, variant)}</div>
       </article>`;
     }
@@ -549,6 +587,7 @@
       const words = query.split(/\s+/).filter(Boolean);
       const filtered = inventory.filter(item => (category === "all" || item.category === category)
         && words.every(word => item.searchText.includes(word)));
+      matchingInventory = filtered;
       const total = filtered.length;
       const pages = Math.ceil(total / pageSize);
       inventoryPage = Math.max(0, Math.min(inventoryPage, pages - 1));
@@ -588,8 +627,8 @@
         if (data.version !== 1 || !Array.isArray(data.items) || !data.items.length) throw new Error("Catalogo in attesa");
         inventory = data.items.filter(item => typeof item.slug === "string" && /^[^/?#]+$/.test(item.slug)
           && Object.hasOwn(inventoryCategories, item.category) && Array.isArray(item.variants))
-          .map(item => ({ ...item, searchText: normalized([item.name, item.slug, ...item.variants.map(variant => variant.name)].join(" ")) }))
-          .sort((a, b) => collator.compare(a.name, b.name));
+          .map(item => ({ ...item, searchText: normalized([item.name, item.slug, ...item.variants.flatMap(variant => [variant.name, variant.id])].join(" ")) }))
+          .sort((a, b) => Number(Boolean(b.variants.length)) - Number(Boolean(a.variants.length)) || collator.compare(a.name, b.name));
         const withVariants = inventory.filter(item => item.variants.length).length;
         const verified = data.status === "ok" ? "Rilevazione completata" : "Rilevazione parziale";
         const date = Number.isFinite(Date.parse(data.checkedAt)) ? " (" + dateTime.format(new Date(data.checkedAt)) + ")" : "";
@@ -620,6 +659,54 @@
       selectedVariants.set(item.slug, variant.id);
       card.querySelector(".inventory-offer").innerHTML = inventoryOffer(item, variant);
     });
+
+    function refreshDialog() {
+      const item = inventory.find(entry => entry.slug === dialogSlug);
+      if (!item) return;
+      const variant = item.variants.find(entry => entry.id === dialogVariant.value);
+      const quantity = dialogQuantity.valueAsNumber;
+      if (Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity) {
+        dialogOffer.innerHTML = inventoryOffer(item, variant, quantity);
+      }
+    }
+
+    function openItem(item, trigger) {
+      dialogueTrigger = trigger;
+      dialogSlug = item.slug;
+      document.querySelector("#dialog-title").textContent = item.name;
+      document.querySelector("#dialog-category").textContent = inventoryCategories[item.category];
+      document.querySelector("#dialog-variant-label").hidden = !item.variants.length;
+      dialogVariant.replaceChildren(...item.variants.map(variant =>
+        new Option(variant.name + (variant.availability === "out_of_stock" ? " · Esaurito" : ""), variant.id)));
+      const selected = chooseVariant(item, normalized(inventorySearch.value.trim()).split(/\s+/).filter(Boolean));
+      if (selected) dialogVariant.value = selected.id;
+      dialogQuantity.value = "1";
+      refreshDialog();
+      inventoryDialog.showModal();
+    }
+
+    inventoryGrid.addEventListener("click", event => {
+      const trigger = event.target.closest("[data-open-product]");
+      if (!trigger) return;
+      const item = inventory.find(entry => entry.slug === trigger.closest("[data-slug]").dataset.slug);
+      if (item) openItem(item, trigger);
+    });
+    inventorySearch.addEventListener("keydown", event => {
+      if (event.key === "Enter" && matchingInventory.length === 1) {
+        event.preventDefault();
+        openItem(matchingInventory[0], inventorySearch);
+      }
+    });
+    dialogVariant.addEventListener("change", refreshDialog);
+    dialogQuantity.addEventListener("input", refreshDialog);
+    dialogQuantity.addEventListener("change", () => {
+      dialogQuantity.value = String(Math.max(1, Math.min(maxQuantity, Math.trunc(dialogQuantity.valueAsNumber) || 1)));
+      refreshDialog();
+    });
+    inventoryDialog.addEventListener("close", () => {
+      dialogSlug = "";
+      (dialogueTrigger?.isConnected ? dialogueTrigger : inventorySearch).focus({ preventScroll: true });
+    });
     inventoryPages.addEventListener("click", event => {
       const button = event.target.closest("[data-page]");
       if (!button) return;
@@ -631,6 +718,7 @@
     document.addEventListener("click", event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || ![...pilotVariants.values()].some(id => link.hash === "#" + id + "-title")) return;
+      if (inventoryDialog.open) inventoryDialog.close();
       if (!document.getElementById(link.hash.slice(1))) {
         filters.querySelector("[aria-pressed=true]").setAttribute("aria-pressed", "false");
         filters.querySelector('[data-category="all"]').setAttribute("aria-pressed", "true");
