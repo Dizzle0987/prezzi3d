@@ -94,6 +94,7 @@
     .dialog-controls label[hidden] { display: none; }
     .dialog-controls input { width: 100%; padding: .56rem .45rem; border-radius: 9px; border: 1px solid #c8d7cb; color: inherit; }
     .dialog-offer { border: 1px solid var(--line); border-radius: 12px; padding: .75rem; background: var(--mist); }
+    .volume-promo { margin: .28rem 0; color: var(--green); font-size: .85rem; font-weight: 650; }
     .catalogue { display: grid; gap: .72rem; }
     .product { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: .85rem; display: grid; grid-template-columns: minmax(180px, .95fr) minmax(0, 2fr); gap: .9rem; }
     .product-info { padding: .55rem .3rem .55rem .4rem; display: flex; flex-direction: column; justify-content: center; }
@@ -213,7 +214,7 @@
       <details>
         <summary>Come calcoliamo i totali</summary>
         <p>Ogni confronto simula un ordine indipendente per la variante visualizzata. Per Bambu Lab EU stimiamo l’IVA italiana (22%) partendo dal prezzo esposto con IVA tedesca (19%) e applichiamo la tariffa italiana. Per 3DJake usiamo il prezzo con IVA italiana e sommiamo la tariffa standard e gli eventuali supplementi per articolo.</p>
-        <p>Per le rilevazioni aggiornate, il simulatore usa il prezzo unitario e le soglie di spedizione. Gli sconti a quantità compaiono solo nella simulazione dei dati del pilota, con gli scaglioni rilevati il 6 dicembre 2026. La disponibilità si riferisce alla variante rilevata, mentre la quantità ordinabile va confermata al negozio.</p>
+        <p>Il simulatore applica gli scaglioni promozionali rilevati per la variante scelta. A quantità diverse, il subtotale e la soglia per la spedizione gratuita vengono ricalcolati. Omaggi e sconti sono soggetti alle condizioni dello store e alla disponibilità al momento dell’ordine.</p>
         <p>Le tariffe e il totale definitivo sono confermati dal negozio. <a href="https://eu.store.bambulab.com/it/policies/shipping-policy">Spedizione Bambu Lab EU</a> · <a href="https://www.3djake.it/info/spedizione-consegna-ordine">Spedizione 3DJake</a></p>
       </details>
     </section>
@@ -275,6 +276,8 @@
     const catalogueDate = document.querySelector("#catalogue-date");
     const dateTime = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" });
     const availability = { in_stock: "Disponibile", out_of_stock: "Esaurito", preorder: "Su ordinazione", unknown: "Disponibilità da verificare" };
+    const cataloguePromos = new Map();
+    let promoSnapshot = null;
     let updates = {};
     let lastPayload = "";
     let syncFailed = false;
@@ -290,19 +293,58 @@
       return { ...original, cents: latest.cents, availability: latest.availability, observedAt: latest.observedAt, restock: null };
     }
 
+    function currentPromo(id, cents) {
+      const live = cataloguePromos.get(id);
+      const snapshot = promoSnapshot?.variants?.[id];
+      const seedAt = Date.parse(promoSnapshot?.observedAt);
+      const candidate = live && (!snapshot || live.time >= seedAt) ? live
+        : snapshot ? { value: snapshot, time: seedAt } : null;
+      if (!candidate || !Number.isFinite(candidate.time) || Date.now() - candidate.time > 86400000 ||
+          candidate.value?.cents !== cents || !Array.isArray(candidate.value.tiers)) return null;
+      return candidate.value;
+    }
+
+    function promoPrice(promo, quantity, fullPrice) {
+      const tiers = promo?.tiers.filter(([minimum, cents]) => Number.isSafeInteger(minimum) && minimum > 1
+        && Number.isSafeInteger(cents) && cents > 0 && cents < fullPrice) ?? [];
+      const active = tiers.findLast(([minimum]) => quantity >= minimum);
+      const next = tiers.find(([minimum]) => minimum > quantity);
+      const unit = active?.[1] ?? fullPrice;
+      return { unit, active, next, discount: active ? Math.round((1 - unit / fullPrice) * 100) : 0 };
+    }
+
+    function promoMarkup(promo, volume, quantity) {
+      if (volume.active) {
+        const gift = promo?.gift;
+        const giftLabel = Number.isSafeInteger(gift?.quantity) && gift.quantity > 0 &&
+          Number.isSafeInteger(gift?.threshold) && gift.threshold >= 1 && quantity >= gift.threshold
+          ? ` · ${gift.quantity} omagg${gift.quantity === 1 ? "io" : "i"} fino a esaurimento` : "";
+        return `<p class="volume-promo">Sconto quantità −${volume.discount}% da ${volume.active[0]} pezzi${giftLabel}</p>`;
+      }
+      if (volume.next) {
+        const at = Math.round(volume.next[1] * 122 / 119);
+        return `<p class="volume-promo">Da ${volume.next[0]} pezzi: ${price(at)} al pezzo con IVA IT stimata</p>`;
+      }
+      return "";
+    }
+
     function calculate(product, quantity) {
       const filament = product.category === "filament";
       const bambu = currentOffer(product, "bambu");
       const jake = currentOffer(product, "jake");
-      const discount = filament && !bambu.observedAt ? (tiers.find(([minimum]) => quantity >= minimum)?.[1] ?? 0) : 0;
-      const bambuUnit = Math.round(bambu.cents * (100 - discount) / 100);
+      const id = new URL(bambu.url).searchParams.get("id");
+      const promo = currentPromo(id, bambu.cents);
+      const volume = promoPrice(promo, quantity, bambu.cents);
+      const discount = !promo && filament && !bambu.observedAt ? (tiers.find(([minimum]) => quantity >= minimum)?.[1] ?? 0) : 0;
+      const bambuUnit = Math.round(volume.unit * (100 - discount) / 100);
       const bambuSubtotal = Math.round(bambuUnit * quantity * 122 / 119);
       const jakeSubtotal = jake.cents * quantity;
       const bambuShipping = product.category === "printers" ? 1300 : filament && bambuSubtotal >= 5500 ? 0 : 1000;
       const jakeShipping = (jakeSubtotal >= 4990 ? 0 : 590) + (product.jake.surcharge ?? 0) * quantity;
       return [
         { ...bambu, shop: "Bambu Lab EU", subtotal: bambuSubtotal, shipping: bambuShipping,
-          total: bambuSubtotal + bambuShipping, estimated: true, discount, checkTiers: filament && quantity >= 4 && Boolean(bambu.observedAt) },
+          total: bambuSubtotal + bambuShipping, estimated: true, discount, volumeLabel: promoMarkup(promo, volume, quantity),
+          checkTiers: !promo && filament && quantity >= 4 && Boolean(bambu.observedAt) },
         { ...jake, shop: "3DJake", subtotal: jakeSubtotal, shipping: jakeShipping,
           total: jakeSubtotal + jakeShipping, estimated: false }
       ];
@@ -318,6 +360,7 @@
         <p class="total">${price(offer.total)} <small>${label}</small></p>
         <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
+        ${offer.volumeLabel ?? ""}
         ${offer.checkTiers ? '<p class="observed">Sconti quantità da verificare in negozio</p>' : ''}
         <a class="shop-link" href="${offer.url}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${name} su ${offer.shop}">Vedi in negozio</a>
         <p class="observed">${observed}</p>
@@ -535,8 +578,10 @@
       const stockStatus = variant?.availability;
       const label = Object.hasOwn(availability, stockStatus) ? availability[stockStatus] : availability.unknown;
       const validPrice = Number.isSafeInteger(variant?.cents) && variant.cents > 0;
-      const unit = validPrice ? Math.round(variant.cents * 122 / 119) : null;
-      const subtotal = validPrice ? Math.round(variant.cents * quantity * 122 / 119) : null;
+      const promo = validPrice ? currentPromo(variant.id, variant.cents) : null;
+      const volume = promoPrice(promo, quantity, variant?.cents ?? 0);
+      const unit = validPrice ? Math.round(volume.unit * 122 / 119) : null;
+      const subtotal = validPrice ? Math.round(volume.unit * quantity * 122 / 119) : null;
       const shipping = subtotal === null ? null : estimateShipping(item, subtotal, variant, quantity);
       const displayPrice = subtotal === null ? "Prezzo da verificare" : price(subtotal + (shipping ?? 0));
       const totalLabel = subtotal === null ? "" : shipping === null ? " · IVA IT stimata" : " · totale IT stimato";
@@ -546,7 +591,8 @@
       const timestamp = item.observedAt && Number.isFinite(Date.parse(item.observedAt)) ? dateTime.format(new Date(item.observedAt)) : null;
       return `<p class="inventory-price">${displayPrice}<small>${totalLabel}</small></p>
         ${postage ? `<p class="observed">${postage}</p>` : ""}
-        ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
+        ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
+        ${promoMarkup(promo, volume, quantity)}
         <p class="status${stockStatus === "in_stock" ? "" : " pending"}">${label}</p>
         <div class="inventory-links">
           <a class="shop-link" href="${escapeHTML(target.href)}" target="_blank" rel="noopener noreferrer">Vedi in negozio</a>
@@ -558,7 +604,7 @@
     function chooseVariant(item, words = []) {
       const chosen = selectedVariants.get(item.slug);
       return item.variants.find(entry => entry.id === chosen)
-        ?? (words.length ? item.variants.find(entry => words.every(word => normalized(item.name + " " + entry.name).includes(word))) : null)
+        ?? (words.length ? item.variants.find(entry => words.every(word => normalized(item.name + " " + entry.name + " " + entry.id).includes(word))) : null)
         ?? item.variants.find(entry => entry.availability === "in_stock")
         ?? item.variants[0];
     }
@@ -630,13 +676,21 @@
           .map(item => ({ ...item, searchText: normalized([item.name, item.slug, ...item.variants.flatMap(variant => [variant.name, variant.id])].join(" ")) }))
           .sort((a, b) => Number(Boolean(b.variants.length)) - Number(Boolean(a.variants.length)) || collator.compare(a.name, b.name));
         const withVariants = inventory.filter(item => item.variants.length).length;
+        cataloguePromos.clear();
+        for (const item of inventory) {
+          for (const variant of item.variants) {
+            if (Object.hasOwn(variant, "promo")) {
+              cataloguePromos.set(variant.id, { value: variant.promo, time: Date.parse(item.observedAt) });
+            }
+          }
+        }
         const verified = data.status === "ok" ? "Rilevazione completata" : "Rilevazione parziale";
         const date = Number.isFinite(Date.parse(data.checkedAt)) ? " (" + dateTime.format(new Date(data.checkedAt)) + ")" : "";
         inventoryCheck = `${verified}${date} · ${integerFormatter.format(withVariants)} schede con varianti`;
         inventoryPayload = payload;
         inventoryError = false;
         refreshInventoryFilters();
-        renderInventory();
+        redrawPromos();
       } catch {
         inventoryError = true;
         if (inventory.length) renderInventory();
@@ -707,6 +761,28 @@
       dialogSlug = "";
       (dialogueTrigger?.isConnected ? dialogueTrigger : inventorySearch).focus({ preventScroll: true });
     });
+
+    function redrawPromos() {
+      renderInventory();
+      if (inventoryDialog.open) refreshDialog();
+      for (const row of catalogue.querySelectorAll("[data-product]")) {
+        const product = products.find(item => item.id === row.dataset.product);
+        row.querySelector(".offers").innerHTML = renderOffers(product, amounts.get(product.id) ?? 1);
+      }
+    }
+
+    async function loadPromoSnapshot() {
+      try {
+        const response = await fetch("./promozioni.json", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data.version !== 1 || !data.variants || data.observedAt === promoSnapshot?.observedAt) return;
+        promoSnapshot = data;
+        redrawPromos();
+      } catch {
+        // The catalogue can still display promotions included in its own snapshot.
+      }
+    }
     inventoryPages.addEventListener("click", event => {
       const button = event.target.closest("[data-page]");
       if (!button) return;
@@ -728,7 +804,9 @@
 
     if (location.protocol !== "file:") {
       loadInventory();
+      loadPromoSnapshot();
       setInterval(loadInventory, 60000);
+      setInterval(loadPromoSnapshot, 60000);
     } else {
       inventoryStatus.textContent = "Apri Prezzi3D dal sito o dal server locale per caricare il catalogo.";
     }

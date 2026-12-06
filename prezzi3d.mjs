@@ -302,9 +302,9 @@ async function main() {
     if (path === "/offerte.json") {
       return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(state));
     }
-    if (path === "/catalogo.json") {
+    if (path === "/catalogo.json" || path === "/promozioni.json") {
       try {
-        const data = await readFile(new URL("./catalogo.json", import.meta.url));
+        const data = await readFile(new URL("." + path, import.meta.url));
         return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(data);
       } catch {
         return response.writeHead(404).end();
