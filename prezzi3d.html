@@ -111,14 +111,25 @@
     .spec { margin: .32rem 0 0; font-size: .875rem; color: var(--muted); }
     .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
     @media (min-width: 1100px) { .product .offers { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); } }
-    .offer { background: #f6f8f6; border: 1px solid #e8eee8; border-radius: 12px; padding: .85rem .95rem; min-width: 0; display: grid; align-content: start; }
+    .offer { background: #f6f8f6; border: 1px solid #e8eee8; border-radius: 12px; padding: .85rem .95rem; min-width: 0; display: grid; align-content: start; container-type: inline-size; }
+    .offer-details { display: grid; align-content: start; min-width: 0; }
+    @media (min-width: 486px) {
+      @supports (grid-template-rows: subgrid) {
+        .offer { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+      }
+    }
     .offers > .offer:only-child { grid-column: 1 / -1; }
     .offer.best { background: #edf5e6; border-color: #d4e5ca; }
     .shop-line { display: flex; align-items: center; min-height: 1.65rem; }
-    .shop-line strong { font-size: .95rem; }
+    .shop-line strong { font-size: .95rem; overflow-wrap: anywhere; }
     .best-label { justify-self: start; color: #214728; background: #d9eecb; border-radius: 99px; margin: .15rem 0; padding: .15rem .48rem; font-size: .75rem; font-weight: 700; }
-    .total { margin: .25rem 0 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; font-weight: 760; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+    .total { margin: .25rem 0 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; font-weight: 760; letter-spacing: -.055em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .total .amount { display: inline-block; white-space: nowrap; }
     .total small { font-size: .78rem; font-weight: 650; letter-spacing: 0; color: var(--muted); }
+    @container (max-width: 150px) {
+      .total { font-size: clamp(1.05rem, 18cqi, 1.7rem); }
+      .total small { display: block; line-height: 1.25; margin-top: .15rem; }
+    }
     .breakdown { color: var(--muted); font-size: .83rem; margin: .3rem 0; }
     .status { display: flex; align-items: center; gap: .35rem; font-size: .875rem; color: #24593a; margin: .28rem 0; font-weight: 650; }
     .status::before { content: ""; width: .43rem; height: .43rem; border-radius: 50%; background: currentColor; flex: none; }
@@ -165,8 +176,7 @@
       .offer > .shop-line { grid-column: 1; align-items: start; }
       .offer > .total { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
       .total small { display: block; margin-top: .2rem; }
-      .shop-line strong, .total small { overflow-wrap: anywhere; }
-      .offer > .shop-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.2rem; }
+      .offer-details > .shop-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.2rem; }
       .filter, .stepper button, .stepper input { min-height: 44px; }
       .stepper button { width: 44px; }
       .stepper input { width: 42px; }
@@ -6915,7 +6925,7 @@
     function offerPriceMarkup(subtotal, total) {
       if (subtotal === null) return "Prezzo da verificare";
       const label = total === null ? "solo merce" : "totale stimato";
-      return `${price(total ?? subtotal)} <small>${label}</small>`;
+      return `<span class="amount">${price(total ?? subtotal)}</span> <small>${label}</small>`;
     }
 
     function offerShopMarkup(shop) {
@@ -6939,14 +6949,16 @@
       return `<div class="offer${cheapest ? " best" : ""}">
         ${offerShopMarkup(offer.shop)}
         <p class="total">${offerPriceMarkup(offer.subtotal, offer.total)}</p>
-        <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
-        ${cheapest ? bestLabelMarkup : ""}
-        <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
-        ${showRestock ? `<p class="observed">Rientro previsto dal <time datetime="${restock}">${stockDate.format(new Date(restock))}</time></p>` : ""}
-        ${offer.volumeLabel ?? ""}
-        ${offer.checkTiers ? '<p class="observed">Sconti quantità da verificare in negozio</p>' : ''}
-        ${offer.url ? `<a class="shop-link" href="${escapeHTML(offer.url)}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${escapeHTML(name)} su ${offer.shop}">Vedi in negozio</a>` : ""}
-        <p class="observed">${observed}</p>
+        <div class="offer-details">
+          <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
+          ${cheapest ? bestLabelMarkup : ""}
+          <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
+          ${showRestock ? `<p class="observed">Rientro previsto dal <time datetime="${restock}">${stockDate.format(new Date(restock))}</time></p>` : ""}
+          ${offer.volumeLabel ?? ""}
+          ${offer.checkTiers ? '<p class="observed">Sconti quantità da verificare in negozio</p>' : ''}
+          ${offer.url ? `<a class="shop-link" href="${escapeHTML(offer.url)}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${escapeHTML(name)} su ${offer.shop}">Vedi in negozio</a>` : ""}
+          <p class="observed">${observed}</p>
+        </div>
       </div>`;
     }
 
@@ -7245,8 +7257,7 @@
       const matched = comparisonVariants.get(variant?.id);
       const observed = observationMarkup(matched ? "bambu" : null, observedAt);
       const priceClass = comparisonPricing ? "total" : "inventory-price";
-      return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
-        ${postage ? `<p class="${comparisonPricing ? "breakdown" : "observed"}">${postage}</p>` : ""}
+      const details = `${postage ? `<p class="${comparisonPricing ? "breakdown" : "observed"}">${postage}</p>` : ""}
         ${cheapest ? bestLabelMarkup : ""}
         ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
         ${promoMarkup(promo, volume, quantity)}
@@ -7256,6 +7267,8 @@
           ${matched ? `<a class="shop-link" data-compare="${matched.id}" href="#${matched.group ?? matched.id}-title">Confronta i negozi</a>` : ""}
         </div>
         ${observed ? `<p class="observed">${observed}</p>` : ""}`;
+      return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
+        ${comparisonPricing ? `<div class="offer-details">${details}</div>` : details}`;
     }
 
     function chooseVariant(item, words = []) {
