@@ -50,7 +50,7 @@ export function readJakeOffer(html, expected, tariff, stock) {
     let node;
     try { node = JSON.parse(json); } catch { continue; }
     if (node?.["@type"] !== "Product" || node.brand?.name !== "Bambu Lab" ||
-        String(node.gtin13) !== expected.ean || node.sku !== "BL-" + expected.mpn) continue;
+        (expected.ean && String(node.gtin13) !== expected.ean) || node.sku !== "BL-" + expected.mpn) continue;
     const offer = node.offers;
     const price = cents(offer?.price);
     const availability = stock(offer?.availability);
