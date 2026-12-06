@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { resolve } from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { syncJake } from "./3djake.mjs";
 import { storeItaliaPage, syncStoreItalia } from "./3dstoreitalia.mjs";
@@ -9,6 +10,7 @@ import { syncDiTaly } from "./3ditalyshop.mjs";
 import { syncGalaxus } from "./galaxus.mjs";
 import { syncCrea } from "./crea3d.mjs";
 import { removedOffer } from "./offerta-rimossa.mjs";
+import { retryDelay } from "./attesa-richieste.mjs";
 
 const page = fileURLToPath(new URL("./prezzi3d.html", import.meta.url));
 const initialOffers = fileURLToPath(new URL("./offerte.json", import.meta.url));
@@ -81,6 +83,7 @@ async function download(url, accept, limit, expectedOrigin, requestAgent = userA
   if (!response.ok || !response.body) {
     const error = new Error("Risorsa irraggiungibile");
     error.status = response.status;
+    error.retryAfter = response.headers.get("retry-after");
     throw error;
   }
   const chunks = [];
@@ -134,22 +137,40 @@ async function syncBambu(products) {
     groups.set(url.href, group);
   }
   const updates = {};
+  let interval = 2500;
+  let nextRequestAt = 0;
+  let retried = false;
   for (const [url, group] of groups) {
-    try {
-      const html = await readStorePage(url, "https://eu.store.bambulab.com");
-      const variants = readBambuVariants(html);
-      if (!variants.size) {
-        const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1].replace(/\s+/g, " ").trim().slice(0, 100);
-        console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata (HTML ${Buffer.byteLength(html)} byte, titolo: ${title || "assente"})`);
+    while (true) {
+      const wait = nextRequestAt - Date.now();
+      if (wait > 0) await pause(wait);
+      nextRequestAt = Date.now() + interval;
+      try {
+        const html = await readStorePage(url, "https://eu.store.bambulab.com");
+        const variants = readBambuVariants(html);
+        if (!variants.size) {
+          const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1].replace(/\s+/g, " ").trim().slice(0, 100);
+          console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata (HTML ${Buffer.byteLength(html)} byte, titolo: ${title || "assente"})`);
+        }
+        for (const { id, sku } of group) {
+          if (variants.has(sku)) updates[id] = variants.get(sku);
+        }
+      } catch (error) {
+        const removed = removedOffer(error);
+        if (removed) for (const {id} of group) updates[id] = removed;
+        const code = error.status ? `HTTP ${error.status}` : error.cause?.code ?? error.message;
+        console.warn(`Bambu Lab EU  ${new URL(url).pathname}  ${code}`);
+        if (error.status === 429) {
+          const delay = retryDelay(error.retryAfter);
+          if (retried || delay > 90000) return updates;
+          retried = true;
+          interval *= 2;
+          nextRequestAt = Date.now() + delay;
+          console.warn(`Bambu Lab EU  pausa di ${Math.ceil(delay / 1000)} secondi per il limite dello store`);
+          continue;
+        }
       }
-      for (const { id, sku } of group) {
-        if (variants.has(sku)) updates[id] = variants.get(sku);
-      }
-    } catch (error) {
-      const removed = removedOffer(error);
-      if (removed) for (const {id} of group) updates[id] = removed;
-      const code = error.status ? `HTTP ${error.status}` : error.cause?.code ?? error.message;
-      console.warn(`Bambu Lab EU  ${new URL(url).pathname}  ${code}`);
+      break;
     }
   }
   return updates;

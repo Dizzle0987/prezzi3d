@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as pause } from "node:timers/promises";
 import { checkedPrice, stock } from "./prezzi3d.mjs";
+import { retryDelay } from "./attesa-richieste.mjs";
 
 const origin = "https://eu.store.bambulab.com";
 const dataFile = resolve(process.env.PREZZI3D_CATALOG_FILE || fileURLToPath(new URL("./catalogo.json", import.meta.url)));
@@ -210,13 +211,6 @@ async function fetchProduct(slug) {
 function placeholder(slug) {
   const name = productName(slug);
   return { slug, name, category: classify(slug, name), image: null, variants: [] };
-}
-
-function retryDelay(retryAfter) {
-  const parsed = /^\d+$/.test(retryAfter ?? "")
-    ? Number(retryAfter) * 1000
-    : Date.parse(retryAfter ?? "") - Date.now();
-  return Number.isFinite(parsed) ? Math.max(1000, parsed) : 60000;
 }
 
 async function atomicSave(data, file) {
