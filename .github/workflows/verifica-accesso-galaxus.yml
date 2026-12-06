@@ -1,0 +1,21 @@
+name: Verifica accesso Galaxus dai runner
+on:
+  push:
+    branches: [diagnosi-galaxus-runner]
+permissions: {}
+jobs:
+  accesso:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Leggi la guida e una scheda italiana
+        shell: bash
+        run: |
+          for url in 'https://www.galaxus.it/it/guide/28' 'https://www.galaxus.it/it/s1/product/bambu-lab-x2d-combo-256-x-256-x-260-mm-stampante-3d-69464806'; do
+            curl --silent --show-error --location --max-time 25 -H 'Accept: text/html' -H 'Accept-Language: it-IT,it;q=0.9' --output response.html --write-out '%{http_code} %{content_type} %{url_effective}\n' "$url"
+            node -e 'const s=require("fs").readFileSync("response.html","utf8"); console.log("scheda:",s.includes("__NEXT_DATA__"),"tariffa:",s.includes("spediti gratuitamente in Italia"))'
+          done
