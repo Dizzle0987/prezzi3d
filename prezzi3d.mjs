@@ -89,8 +89,12 @@ async function syncBambu(products) {
   for (const [url, group] of groups) {
     try {
       const bytes = await download(url, "text/html", maxPageBytes);
-      const variants = readBambuVariants(bytes.toString("utf8"));
-      if (!variants.size) console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata`);
+      const html = bytes.toString("utf8");
+      const variants = readBambuVariants(html);
+      if (!variants.size) {
+        const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1].replace(/\s+/g, " ").trim().slice(0, 100);
+        console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata (HTML ${bytes.length} byte, titolo: ${title || "assente"})`);
+      }
       for (const { id, sku } of group) {
         if (variants.has(sku)) updates[id] = variants.get(sku);
       }
