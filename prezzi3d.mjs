@@ -95,6 +95,11 @@ async function readStorePage(url, origin, requestAgent) {
   return bytes.toString("utf8");
 }
 
+async function readStoreJSON(url, origin) {
+  const bytes = await download(url, "application/json", maxPageBytes, origin, null);
+  return JSON.parse(bytes.toString("utf8"));
+}
+
 async function syncFeatured() {
   const origin = "https://eu.store.bambulab.com";
   const home = await readStorePage(origin + "/it?skr=yes", origin);
@@ -200,7 +205,7 @@ async function refresh(state, products) {
     ["bambu", syncBambu, products.filter(product => product.bambu)],
     ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
     ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
-    ["ditaly", products => syncDiTaly(products, publicPage, checkedPrice, stock), products.filter(product => product.ditaly)],
+    ["ditaly", products => syncDiTaly(products, publicPage, readStoreJSON, checkedPrice, stock), products.filter(product => product.ditaly)],
     ["galaxus", products => syncGalaxus(products, publicPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)]
   ];
   const outcomes = await Promise.allSettled([...sources.map(([, sync, targets]) => sync(targets)), syncFeatured()]);

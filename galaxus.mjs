@@ -23,7 +23,7 @@ export function readGalaxusOffer(html, expected, tariff, checkedPrice, stock) {
       typeof product.relativeUrl !== "string" || !product.relativeUrl.startsWith("/it/s1/product/")) return null;
   const url = new URL(product.relativeUrl, origin);
   if (url.origin !== origin || !url.pathname.endsWith("-" + expected.id)) return null;
-  if (!product.canAddToCart && !product.price && product.priceHistory?.summary?.reason === "CURRENTLY_NOT_AVAILABLE") {
+  if (product.canAddToCart === false && product.priceHistory?.summary?.reason === "CURRENTLY_NOT_AVAILABLE") {
     return { cents: null, availability: "out_of_stock", shipping: null, url: url.href };
   }
   // The standard Italian tariff is applied to Galaxus retail offers.
