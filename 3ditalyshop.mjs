@@ -1,3 +1,5 @@
+import { removedOffer } from "./offerta-rimossa.mjs";
+
 const origin = "https://www.3ditalyshop.it";
 const standardVatPercent = 22;
 
@@ -92,6 +94,8 @@ export async function syncDiTaly(products, readPage, readJSON, checkedPrice, sto
         if (offer) updates[product.id] = offer;
         else console.warn(`3DiTALY Shop  ${product.id}  offerta non riconosciuta`);
       } catch (error) {
+        const removed = removedOffer(error);
+        if (removed) updates[product.id] = removed;
         console.warn(`3DiTALY Shop  ${product.id}  ${error.status ? "HTTP " + error.status : error.cause?.code ?? error.message}`);
         if (error.status === 403 || error.status === 429) stopped = true;
       }

@@ -1,3 +1,5 @@
+import { removedOffer } from "./offerta-rimossa.mjs";
+
 const origin = "https://www.3djake.it";
 const shippingURL = origin + "/info/spedizione-consegna-ordine";
 const italianMonths = [
@@ -96,6 +98,8 @@ export async function syncJake(products, readPage, stock) {
         if (offer) updates[id] = offer;
         if (!offer || !offer.shipping) console.warn(`3DJake  ${id}  ${offer ? "spedizione da verificare" : "offerta non riconosciuta"}`);
       } catch (error) {
+        const removed = removedOffer(error);
+        if (removed) updates[id] = removed;
         reportFailure(jake.url, error);
       }
     }

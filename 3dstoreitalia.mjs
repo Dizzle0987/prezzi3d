@@ -1,3 +1,5 @@
+import { removedOffer } from "./offerta-rimossa.mjs";
+
 const origin = "https://www.3dstoreitalia.com";
 const productPages = {
   a1: "bambulab-a1-3d-printer",
@@ -79,6 +81,8 @@ export async function syncStoreItalia(products, readPage, checkedPrice, stock) {
         if (!offers[product.id]) console.warn(`3D Store Italia  ${product.id}  variante non riconosciuta`);
       }
     } catch (error) {
+      const removed = removedOffer(error);
+      if (removed) for (const {id} of group) updates[id] = removed;
       console.warn(`3D Store Italia  ${page}  ${error.status ? "HTTP " + error.status : error.cause?.code ?? error.message}`);
       if (error.status === 403 || error.status === 429) break;
     }
