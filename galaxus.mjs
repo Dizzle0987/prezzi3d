@@ -51,23 +51,27 @@ export function readGalaxusOffer(html, expected, tariff, checkedPrice, stock) {
   return { cents, availability, shipping: tariff, minimum: Number.isSafeInteger(minimum) && minimum > 1 ? minimum : 1, url: url.href };
 }
 
-export async function syncGalaxus(products, readPage, checkedPrice, stock) {
+export async function syncGalaxus(products, readPage, checkedPrice, stock, previousTariff) {
   const results = {};
   const pending = [...products];
   let stopped = false;
+  let guideDenied = false;
   let tariff;
   const reportFailure = (label, error) => {
-    if (error.status === 403 || error.status === 429) stopped = true;
     console.warn(`Galaxus Italia  ${label}  ${error.status ? "HTTP " + error.status : error.cause?.code ?? error.message}`);
   };
   try {
     tariff = readGalaxusTariff(await readPage(shippingURL, origin), checkedPrice);
-    if (!tariff) console.warn("Galaxus Italia  tariffa standard italiana non riconosciuta");
+    if (tariff) tariff.observedAt = new Date().toISOString();
+    else console.warn("Galaxus Italia  tariffa standard italiana non riconosciuta");
   } catch (error) {
     reportFailure("spedizione", error);
+    if (error.status === 429) stopped = true;
+    guideDenied = error.status === 403;
   }
-  async function worker() {
-    while (!stopped && pending.length) {
+  tariff ??= previousTariff ?? null;
+  async function worker(limit = Infinity) {
+    while (!stopped && pending.length && limit-- > 0) {
       const {id, galaxus} = pending.shift();
       try {
         if (new URL(galaxus.url).origin !== origin) continue;
@@ -75,10 +79,13 @@ export async function syncGalaxus(products, readPage, checkedPrice, stock) {
         if (offer) results[id] = offer;
         else console.warn(`Galaxus Italia  ${id}  offerta diretta non riconosciuta`);
       } catch (error) {
+        if (error.status === 403 || error.status === 429) stopped = true;
         reportFailure(id, error);
       }
     }
   }
+  // Verify a single product page before proceeding when the shipping guide denies access.
+  if (guideDenied) await worker(1);
   await Promise.all([worker(), worker()]);
   return results;
 }

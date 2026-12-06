@@ -193,12 +193,15 @@ async function saveCache(state) {
 
 async function refresh(state, products) {
   const publicPage = (url, origin) => readStorePage(url, origin, null);
+  const recentGalaxusTariff = Object.values(state.offers.galaxus).filter(offer => offer.shipping)
+    .map(offer => ({ ...offer.shipping, observedAt: offer.shipping.observedAt ?? offer.observedAt }))
+    .find(tariff => Date.now() - Date.parse(tariff.observedAt) < 86400000);
   const sources = [
     ["bambu", syncBambu, products],
     ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
     ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
     ["ditaly", products => syncDiTaly(products, publicPage, checkedPrice, stock), products.filter(product => product.ditaly)],
-    ["galaxus", products => syncGalaxus(products, publicPage, checkedPrice, stock), products.filter(product => product.galaxus)]
+    ["galaxus", products => syncGalaxus(products, publicPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)]
   ];
   const outcomes = await Promise.allSettled([...sources.map(([, sync, targets]) => sync(targets)), syncFeatured()]);
   const next = structuredClone(state);
