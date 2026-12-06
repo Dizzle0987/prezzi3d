@@ -162,9 +162,8 @@
       .offer { padding: .65rem .7rem; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .45rem; }
       .offer > * { grid-column: 1 / -1; }
       .offer > .shop-line { grid-column: 1; align-content: start; }
-      .offer > .total, .offer > .inventory-price { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
+      .offer > .total { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
       .total small { display: block; margin-top: .2rem; }
-      .offer > .inventory-price small { display: block; }
       .shop-line strong, .total small { overflow-wrap: anywhere; }
       .offer > .shop-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.2rem; }
       .filter, .stepper button, .stepper input { min-height: 44px; }
@@ -1393,7 +1392,7 @@
       return subtotal >= 5500 ? 0 : 1000;
     }
 
-    function inventoryOffer(item, variant, quantity = 1) {
+    function inventoryOffer(item, variant, quantity = 1, inComparison = false) {
       if (item.saleChannel === "dealers") {
         return '<p class="status pending">Vendita tramite rivenditori autorizzati</p><a class="shop-link" href="https://bambulab.com/dealer" target="_blank" rel="noopener noreferrer">Cerca un rivenditore Bambu Lab</a>';
       }
@@ -1413,8 +1412,9 @@
         price(subtotal) + " merce · " + (shipping === 0 ? "Spedizione gratis" : price(shipping) + " sped.");
       const matched = comparisonVariants.get(variant?.id);
       const timestamp = item.observedAt && Number.isFinite(Date.parse(item.observedAt)) ? dateTime.format(new Date(item.observedAt)) : null;
-      return `<p class="inventory-price">${offerPriceMarkup(subtotal, total)}</p>
-        ${postage ? `<p class="observed">${postage}</p>` : ""}
+      const priceClass = inComparison ? (validPrice ? "total" : "total price-unavailable") : "inventory-price";
+      return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
+        ${postage ? `<p class="${inComparison ? "breakdown" : "observed"}">${postage}</p>` : ""}
         ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
         ${promoMarkup(promo, volume, quantity)}
         <p class="status${stockStatus === "in_stock" ? "" : " pending"}">${label}</p>
@@ -1547,12 +1547,8 @@
         dialogDecrease.disabled = quantity === 1;
         dialogIncrease.disabled = quantity === maxQuantity;
         const matched = comparisonVariants.get(variant?.id);
-        const bambu = inventoryOffer(item, variant, quantity);
-        if (!matched) {
-          dialogOffer.innerHTML = bambu;
-          return;
-        }
-        const retailers = calculateRetailers(matched, quantity);
+        const retailers = matched ? calculateRetailers(matched, quantity) : [];
+        const bambu = inventoryOffer(item, variant, quantity, retailers.length > 0);
         if (!retailers.length) {
           dialogOffer.innerHTML = bambu;
           return;
