@@ -325,7 +325,7 @@ async function updateCatalog(file) {
   const withData = visible.filter(item => item.variants.length);
   const status = discoveryFailed || errors || limited || unresolved ? (updated ? "partial" : "error") : "ok";
   await atomicSave({
-    version: 1, status, checkedAt: new Date().toISOString(), indexed: slugs.length,
+    version: 1, status, startedAt, checkedAt: new Date().toISOString(), indexed: slugs.length,
     updated, unresolved, errors, notFound, throttled, stopped: limited, discoveryFailed, items: visible
   }, file);
   console.log(`Catalogo UE: ${visible.length} schede, ${withData.reduce((count, item) => count + item.variants.length, 0)} varianti, ${updated} schede aggiornate, ${unresolved} senza dati strutturati, ${errors} errori, ${notFound} rimosse.`);

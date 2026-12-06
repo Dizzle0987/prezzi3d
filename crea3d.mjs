@@ -1,4 +1,5 @@
 import { removedOffer } from "./offerta-rimossa.mjs";
+import { setTimeout as pause } from "node:timers/promises";
 
 const origin = "https://www.crea3d.com";
 const shippingURL = origin + "/it/content/2-spedizione-e-reso";
@@ -75,18 +76,25 @@ export async function syncCrea(products, readPage, checkedPrice, stock) {
   } catch (error) {
     console.warn(`Crea3D  spedizione in Italia  ${error.status ?? error.message}`);
   }
-  for (const {id, crea} of products) {
-    try {
-      if (new URL(crea.url).origin !== origin) continue;
-      const offer = readCreaOffer(await readPage(crea.url, origin), crea, shipping, checkedPrice, stock);
-      if (offer) updates[id] = offer;
-      else console.warn(`Crea3D  ${id}  offerta non riconosciuta`);
-    } catch (error) {
-      const removed = removedOffer(error);
-      if (removed) updates[id] = removed;
-      console.warn(`Crea3D  ${id}  ${error.status ?? error.message}`);
-      if (error.status === 403 || error.status === 429) break;
+  const pending = [...products];
+  let stopped = false;
+  async function worker() {
+    while (!stopped && pending.length) {
+      const {id, crea} = pending.shift();
+      try {
+        if (new URL(crea.url).origin !== origin) continue;
+        const offer = readCreaOffer(await readPage(crea.url, origin), crea, shipping, checkedPrice, stock);
+        if (offer) updates[id] = offer;
+        else console.warn(`Crea3D  ${id}  offerta non riconosciuta`);
+      } catch (error) {
+        const removed = removedOffer(error);
+        if (removed) updates[id] = removed;
+        console.warn(`Crea3D  ${id}  ${error.status ?? error.message}`);
+        if (error.status === 403 || error.status === 429) stopped = true;
+      }
+      if (!stopped && pending.length) await pause(650);
     }
   }
+  await Promise.all([worker(), worker()]);
   return updates;
 }

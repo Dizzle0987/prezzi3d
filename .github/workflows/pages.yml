@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
   prepara:
     name: Rileva le offerte
     runs-on: ubuntu-latest
-    timeout-minutes: 125
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,21 +30,11 @@ jobs:
           path: .price-cache
           key: prezzi3d-catalogo-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: prezzi3d-catalogo-v1-
-      - name: Aggiorna prezzi e disponibilità
-        env:
-          PREZZI3D_DATA_FILE: .price-cache/offerte.json
-        run: |
-          mkdir -p .price-cache
-          if [ ! -s "$PREZZI3D_DATA_FILE" ]; then
-            cp offerte.json "$PREZZI3D_DATA_FILE"
-          fi
-          if ! node prezzi3d.mjs --sync; then
-            echo "::warning::Rilevazione incompleta. Il portale mostrerà gli ultimi dati validi e lo stato delle fonti."
-          fi
       - name: Aggiorna il catalogo Bambu Lab EU
         env:
           PREZZI3D_CATALOG_FILE: .price-cache/catalogo.json
         run: |
+          mkdir -p .price-cache
           if [ ! -s "$PREZZI3D_CATALOG_FILE" ]; then
             cp catalogo.json "$PREZZI3D_CATALOG_FILE"
           fi
@@ -52,6 +42,17 @@ jobs:
             node catalogo-bambu.mjs --reuse-snapshot
           elif ! node catalogo-bambu.mjs; then
             echo "::warning::Catalogo parziale. Le varianti non aggiornate conservano l'ultima rilevazione."
+          fi
+      - name: Aggiorna prezzi e disponibilità
+        env:
+          PREZZI3D_DATA_FILE: .price-cache/offerte.json
+          PREZZI3D_COMPARISON_CATALOG_FILE: .price-cache/catalogo.json
+        run: |
+          if [ ! -s "$PREZZI3D_DATA_FILE" ]; then
+            cp offerte.json "$PREZZI3D_DATA_FILE"
+          fi
+          if ! node prezzi3d.mjs --sync; then
+            echo "::warning::Rilevazione incompleta. Il portale mostrerà gli ultimi dati validi e lo stato delle fonti."
           fi
       - name: Salva i dati per la prossima esecuzione
         uses: actions/cache/save@v4
