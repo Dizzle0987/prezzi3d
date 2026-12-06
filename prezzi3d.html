@@ -39,7 +39,7 @@
     .hero figure { margin: 0; display: grid; place-items: center; position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 42% 42%, #f1ffd6, #cae99c 75%); }
     .hero figure::before, .hero figure::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border: 1px solid #254b3233; border-radius: 50%; width: 83%; }
     .hero figure::after { width: 69%; }
-    .hero img { display: block; position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; mix-blend-mode: multiply; }
+    .hero img { display: block; position: absolute; width: 100%; height: 100%; object-fit: contain; padding: .6rem .6rem 1.8rem; mix-blend-mode: multiply; }
     .hero figcaption { position: absolute; bottom: .7rem; right: 1rem; color: #284534; font-size: .78rem; border-radius: 999px; padding: .2rem .55rem; background: #e6f4ce; }
     section { margin-top: 2.2rem; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
@@ -169,8 +169,8 @@
         <p>Confronta il totale e la disponibilità su Bambu Lab EU e 3DJake.</p>
       </div>
       <figure>
-        <img src="https://store.bblcdn.eu/s8/default/6e582330b3a747e2b3823ecc86397105/A1-mini.png" alt="Stampante 3D Bambu Lab A1 mini accanto all’AMS lite" width="3200" height="3200">
-        <figcaption>Bambu Lab A1 mini Combo</figcaption>
+        <img id="featured-image" src="https://store.bblcdn.eu/s8/qktwm/e1025dc558734e55bc95810298c02256/1-1-compressed.jpg" alt="Bambu Lab P3C" width="640" height="640">
+        <figcaption id="featured-name">Bambu Lab P3C</figcaption>
       </figure>
     </div>
 
@@ -234,35 +234,257 @@
   <script id="catalogue-data" type="application/json">
     [
       {
-        "id": "a1-mini", "category": "printers", "name": "A1 mini", "spec": "Stampante sola",
-        "bambu": { "cents": 17900, "url": "https://eu.store.bambulab.com/it/products/a1-mini?id=599117891173982224" },
-        "jake": { "cents": 18352, "restock": "22 dicembre", "surcharge": 1200, "ean": "6975337036173", "mpn": "PF002-M-EU", "url": "https://www.3djake.it/bambu-lab/a1-mini" }
+        "id": "a1", "category": "printers", "name": "A1", "spec": "Stampante sola",
+        "bambu": {"cents":23900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a1?id=599117150694776840"},
+        "jake": {"ean":"6977252425360","mpn":"PF002-A-EU2","url":"https://www.3djake.it/bambu-lab/a1"}
       },
       {
         "id": "a1-combo", "category": "printers", "name": "A1 Combo", "spec": "Stampante con AMS lite",
-        "bambu": { "cents": 33900, "url": "https://eu.store.bambulab.com/it/products/a1?id=599117150694776844" },
-        "jake": { "cents": 34757, "restock": "22 dicembre", "surcharge": 1200, "ean": "6977252425391", "mpn": "PF002-A+SA005-EU2", "url": "https://www.3djake.it/bambu-lab/a1-combo?sai=23018" }
+        "bambu": {"cents":33900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a1?id=599117150694776844"},
+        "jake": {"ean":"6977252425391","mpn":"PF002-A+SA005-EU2","url":"https://www.3djake.it/bambu-lab/a1-combo"}
       },
       {
-        "id": "pla-refill", "category": "filament", "name": "PLA Basic", "spec": "Nero · Refill · 1 kg",
-        "bambu": { "cents": 1699, "url": "https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43923829129435" },
-        "jake": { "cents": 1729, "ean": "6975337031178", "mpn": "A00-K0-1.75-1000-SPLFREE", "url": "https://www.3djake.it/bambu-lab/pla-basic-black?sai=23939" }
+        "id": "a1-mini", "category": "printers", "name": "A1 mini", "spec": "Stampante sola",
+        "bambu": {"cents":17900,"url":"https://eu.store.bambulab.com/it/products/a1-mini?id=599117891173982224"},
+        "jake": {"ean":"6975337036173","mpn":"PF002-M-EU","url":"https://www.3djake.it/bambu-lab/a1-mini"}
       },
       {
-        "id": "pla-bobina", "category": "filament", "name": "PLA Basic con bobina", "spec": "Nero · Bobina inclusa · 1 kg",
-        "bambu": { "cents": 1999, "url": "https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992830017755" },
-        "jake": { "cents": 2049, "ean": "6975337031383", "mpn": "A00-K0-1.75-1000-SPL", "url": "https://www.3djake.it/bambu-lab/pla-basic-black?sai=23885" }
+        "id": "pla-refill", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Nero", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43923829129435"},
+        "jake": {"ean":"6975337031178","mpn":"A00-K0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23939"}
+      },
+      {
+        "id": "pla-refill-10300", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Arancione", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327879387"},
+        "jake": {"ean":"6975337030898","mpn":"A00-A0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-orange?sai=23954"}
+      },
+      {
+        "id": "pla-refill-10301", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Arancione zucca", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636029530460"},
+        "jake": {"ean":"6977252426954","mpn":"A00-A1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-pumpkin-orange"}
+      },
+      {
+        "id": "pla-refill-10102", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Argento", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328010459"},
+        "jake": {"ean":"6975337030218","mpn":"A00-D1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-silver?sai=23942"}
+      },
+      {
+        "id": "pla-refill-10201", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Beige", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327977691"},
+        "jake": {"ean":"6975337030201","mpn":"A00-P0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-beige"}
+      },
+      {
+        "id": "pla-refill-10100", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Bianco giada", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327846619"},
+        "jake": {"ean":"6975337030164","mpn":"A00-W1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23936"}
+      },
+      {
+        "id": "pla-refill-10601", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Blu", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327912155"},
+        "jake": {"ean":"6975337032038","mpn":"A00-B9-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-blue?sai=23948"}
+      },
+      {
+        "id": "pla-refill-10604", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Blu cobalto", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636029006172"},
+        "jake": {"ean":"6977252426961","mpn":"A00-B3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cobalt-blue"}
+      },
+      {
+        "id": "pla-refill-10602", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Blu Grigio", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328075995"},
+        "jake": {"ean":"6975337030232","mpn":"A00-B1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-blue-gray?sai=23963"}
+      },
+      {
+        "id": "pla-refill-10801", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Bronzo", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794655101276"},
+        "jake": {"ean":"6975337037361","mpn":"A00-Y3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-bronze?sai=23684"}
+      },
+      {
+        "id": "pla-refill-10603", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Ciano", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794657329500"},
+        "jake": {"ean":"6975337037385","mpn":"A00-B8-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23675"}
+      },
+      {
+        "id": "pla-refill-10204", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Fucsia", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636028285276"},
+        "jake": {"ean":"6977252426978","mpn":"A00-R3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-hot-pink"}
+      },
+      {
+        "id": "pla-refill-10400", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Giallo", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328043227"},
+        "jake": {"ean":"6975337030225","mpn":"A00-Y0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-yellow?sai=23951"}
+      },
+      {
+        "id": "pla-refill-10402", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Giallo girasole", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636014031196"},
+        "jake": {"ean":"6977252427197","mpn":"A00-Y2-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-sunflower-yellow"}
+      },
+      {
+        "id": "pla-refill-10103", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Grigio", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327944923"},
+        "jake": {"ean":"6975337030195","mpn":"A00-D0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23957"}
+      },
+      {
+        "id": "pla-refill-10104", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Grigio chiaro", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49299256148316"},
+        "jake": {"ean":"6975337039082","mpn":"A00-D2-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-light-gray"}
+      },
+      {
+        "id": "pla-refill-10105", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Grigio scuro", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49299261423964"},
+        "jake": {"ean":"6975337039075","mpn":"A00-D3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-dark-gray"}
+      },
+      {
+        "id": "pla-refill-10202", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Magenta", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794655068508"},
+        "jake": {"ean":"6975337037392","mpn":"A00-P6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-magenta?sai=23678"}
+      },
+      {
+        "id": "pla-refill-10800", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Marrone", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328207067"},
+        "jake": {"ean":"6975337030263","mpn":"A00-N0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-brown"}
+      },
+      {
+        "id": "pla-refill-10802", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Marrone cacao", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636027236700"},
+        "jake": {"ean":"6977252426985","mpn":"A00-N1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cocoa-brown?sai=28758"}
+      },
+      {
+        "id": "pla-refill-10401", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Oro", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794656706908"},
+        "jake": {"ean":"6975337037354","mpn":"A00-Y4-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-gold?sai=23681"}
+      },
+      {
+        "id": "pla-refill-10203", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Rosa", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328141531"},
+        "jake": {"ean":"6975337030249","mpn":"A00-P1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-pink?sai=23966"}
+      },
+      {
+        "id": "pla-refill-10200", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Rosso", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328239835"},
+        "jake": {"ean":"6975337030270","mpn":"A00-R0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23945"}
+      },
+      {
+        "id": "pla-refill-10205", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Rosso bordeaux", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636008395100"},
+        "jake": {"ean":"6977252427203","mpn":"A00-R2-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-maroon-red"}
+      },
+      {
+        "id": "pla-refill-10605", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Turchese", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636016783708"},
+        "jake": {"ean":"6977252427210","mpn":"A00-B5-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-turquoise"}
+      },
+      {
+        "id": "pla-refill-10501", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Verde bambù", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794655461724"},
+        "jake": {"ean":"6975337035817","mpn":"A00-G6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23975"}
+      },
+      {
+        "id": "pla-refill-10503", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Verde brillante", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636024353116"},
+        "jake": {"ean":"6977252426992","mpn":"A00-G3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-bright-green"}
+      },
+      {
+        "id": "pla-refill-10502", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Verde vischio", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794656477532"},
+        "jake": {"ean":"6975337035787","mpn":"A00-G2-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-mistletoe-green?sai=23972"}
+      },
+      {
+        "id": "pla-refill-10700", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Viola", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794657362268"},
+        "jake": {"ean":"6975337037378","mpn":"A00-P5-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-purple"}
+      },
+      {
+        "id": "pla-refill-10701", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Viola indaco", "spec": "Refill · 1 kg",
+        "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636021436764"},
+        "jake": {"ean":"6977252427227","mpn":"A00-P2-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-indigo-purple"}
+      },
+      {
+        "id": "pla-bobina", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992830017755"},
+        "jake": {"ean":"6975337031383","mpn":"A00-K0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23885"}
+      },
+      {
+        "id": "pla-bobina-10100", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Bianco giada", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992829919451"},
+        "jake": {"ean":"6975337031024","mpn":"A00-W1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23882"}
+      },
+      {
+        "id": "pla-bobina-10601", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46738546622812"},
+        "jake": {"ean":"6975337032533","mpn":"A00-B9-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-blue?sai=23894"}
+      },
+      {
+        "id": "pla-bobina-10603", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Ciano", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=54004785217884"},
+        "jake": {"ean":"6975337032052","mpn":"A00-B8-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23930"}
+      },
+      {
+        "id": "pla-bobina-10103", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Grigio", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46956524241244"},
+        "jake": {"ean":"6975337032328","mpn":"A00-D0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23903"}
+      },
+      {
+        "id": "pla-bobina-10802", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Marrone cacao", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=53951748702556"},
+        "jake": {"ean":"6977252429108","mpn":"A00-N1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cocoa-brown?sai=36238"}
+      },
+      {
+        "id": "pla-bobina-10200", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992829952219"},
+        "jake": {"ean":"6975337031413","mpn":"A00-R0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23891"}
+      },
+      {
+        "id": "pla-bobina-10501", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde bambù", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46673378607452"},
+        "jake": {"ean":"6975337033684","mpn":"A00-G6-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23876"}
+      },
+      {
+        "id": "pla-bobina-10502", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde vischio", "spec": "Bobina inclusa · 1 kg",
+        "bambu": {"cents":1999,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=599083438524203008"},
+        "jake": {"ean":"6975337035046","mpn":"A00-G2-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-mistletoe-green?sai=23879"}
+      },
+      {
+        "id": "a1-hotend-02-inox", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Inox da 0,2 mm", "spec": "Ricambio originale Bambu Lab",
+        "bambu": {"cents":1199,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595674"},
+        "jake": {"ean":"6975337034971","mpn":"FAH018","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23180"}
+      },
+      {
+        "id": "a1-hotend-04-inox", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Inox da 0,4 mm", "spec": "Ricambio originale Bambu Lab",
+        "bambu": {"cents":999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595681"},
+        "jake": {"ean":"6975337034315","mpn":"FAH007","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23183"}
+      },
+      {
+        "id": "a1-hotend-04-temprato", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Temprato da 0,4 mm", "spec": "Ricambio originale Bambu Lab",
+        "bambu": {"cents":1199,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595653"},
+        "jake": {"ean":"6975337034995","mpn":"FAH019","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23171"}
+      },
+      {
+        "id": "a1-hotend-06-temprato", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Temprato da 0,6 mm", "spec": "Ricambio originale Bambu Lab",
+        "bambu": {"cents":1199,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595660"},
+        "jake": {"ean":"6975337034988","mpn":"FAH020","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23174"}
+      },
+      {
+        "id": "a1-hotend-08-temprato", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Temprato da 0,8 mm", "spec": "Ricambio originale Bambu Lab",
+        "bambu": {"cents":1199,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595667"},
+        "jake": {"ean":"6975337034964","mpn":"FAH021","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23177"}
       },
       {
         "id": "ams-ht", "category": "accessories", "name": "AMS HT", "spec": "Unità senza kit",
-        "bambu": { "cents": 10900, "url": "https://eu.store.bambulab.com/it/products/ams-ht?id=692625462546800651" },
-        "jake": { "cents": 11175, "ean": "6937285502407", "mpn": "SA008-EU", "url": "https://www.3djake.it/bambu-lab/ams-ht?sai=34073" }
+        "bambu": {"cents":10900,"url":"https://eu.store.bambulab.com/it/products/ams-ht?id=692625462546800651"},
+        "jake": {"ean":"6937285502407","mpn":"SA008-EU","url":"https://www.3djake.it/bambu-lab/ams-ht"}
       }
     ]
   </script>
   <script>
     const categoryNames = { printers: "Stampanti", filament: "Filamenti", accessories: "Accessori" };
     const products = JSON.parse(document.querySelector("#catalogue-data").textContent);
+    const comparisonGroups = new Map();
+    for (const product of products) {
+      const key = product.group ?? product.id;
+      if (!comparisonGroups.has(key)) comparisonGroups.set(key, []);
+      comparisonGroups.get(key).push(product);
+    }
+    const comparisonSelection = new Map();
     const maxQuantity = 99;
     const tiers = [[14, 47], [10, 43], [6, 35], [4, 25]];
     const euros = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
@@ -287,10 +509,11 @@
       const original = product[store];
       const latest = updates[store]?.[product.id];
       if (!latest || !Number.isSafeInteger(latest.cents) || latest.cents <= 0 ||
-          !Object.hasOwn(availability, latest.availability) || !Number.isFinite(Date.parse(latest.observedAt))) {
-        return { ...original, availability: original.restock ? "preorder" : "in_stock" };
+          !Object.hasOwn(availability, latest.availability) || !Number.isFinite(Date.parse(latest.observedAt)) ||
+          (store === "jake" && !Object.hasOwn(latest, "shipping"))) {
+        return { ...original, availability: original.availability ?? (store === "jake" ? "unknown" : "in_stock") };
       }
-      return { ...original, cents: latest.cents, availability: latest.availability, observedAt: latest.observedAt, restock: null };
+      return { ...original, ...latest };
     }
 
     function currentPromo(id, cents) {
@@ -328,58 +551,76 @@
       return "";
     }
 
+    function calculateJake(product, quantity) {
+      const offer = currentOffer(product, "jake");
+      const subtotal = offer.cents ? offer.cents * quantity : null;
+      const tariff = offer.shipping;
+      const shipping = subtotal !== null && tariff
+        ? (subtotal >= tariff.freeFrom ? 0 : tariff.standard) + tariff.surcharge * quantity : null;
+      return { ...offer, shop: "3DJake", subtotal, shipping, total: shipping === null ? null : subtotal + shipping, estimated: true };
+    }
+
     function calculate(product, quantity) {
       const filament = product.category === "filament";
       const bambu = currentOffer(product, "bambu");
-      const jake = currentOffer(product, "jake");
       const id = new URL(bambu.url).searchParams.get("id");
       const promo = currentPromo(id, bambu.cents);
       const volume = promoPrice(promo, quantity, bambu.cents);
       const discount = !promo && filament && !bambu.observedAt ? (tiers.find(([minimum]) => quantity >= minimum)?.[1] ?? 0) : 0;
       const bambuUnit = Math.round(volume.unit * (100 - discount) / 100);
       const bambuSubtotal = Math.round(bambuUnit * quantity * 122 / 119);
-      const jakeSubtotal = jake.cents * quantity;
       const bambuShipping = product.category === "printers" ? 1300 : filament && bambuSubtotal >= 5500 ? 0 : 1000;
-      const jakeShipping = (jakeSubtotal >= 4990 ? 0 : 590) + (product.jake.surcharge ?? 0) * quantity;
       return [
         { ...bambu, shop: "Bambu Lab EU", subtotal: bambuSubtotal, shipping: bambuShipping,
           total: bambuSubtotal + bambuShipping, estimated: true, discount, volumeLabel: promoMarkup(promo, volume, quantity),
           checkTiers: !promo && filament && quantity >= 4 && Boolean(bambu.observedAt) },
-        { ...jake, shop: "3DJake", subtotal: jakeSubtotal, shipping: jakeShipping,
-          total: jakeSubtotal + jakeShipping, estimated: false }
+        calculateJake(product, quantity)
       ];
     }
 
     function offerMarkup(offer, cheapest, name) {
       const label = offer.estimated ? "stimato" : "calcolato";
-      const status = offer.restock ? "In arrivo dal " + offer.restock : availability[offer.availability];
-      const shipping = offer.shipping === 0 ? "Spedizione gratis" : price(offer.shipping) + " sped.";
-      const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt)) : "Dati pilota · 06/12/2026";
+      const status = availability[offer.availability];
+      const shipping = offer.shipping === null ? "Spedizione da verificare" :
+        offer.shipping === 0 ? "Spedizione gratis" : price(offer.shipping) + " sped.";
+      const total = offer.total === null ? (offer.subtotal === null ? "Prezzo da verificare" : price(offer.subtotal)) : price(offer.total);
+      const totalNote = offer.total === null ? (offer.subtotal === null ? "" : "solo merce") : label;
+      const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt))
+        : offer.subtotal === null ? "In attesa di rilevazione" : "Dati iniziali";
       return `<div class="offer${cheapest ? " best" : ""}">
         <div class="shop-line"><strong>${offer.shop}</strong>${cheapest ? '<span class="best-label">Totale più basso</span>' : ""}</div>
-        <p class="total">${price(offer.total)} <small>${label}</small></p>
-        <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
+        <p class="total">${total} <small>${totalNote}</small></p>
+        ${offer.subtotal === null ? "" : `<p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>`}
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
         ${offer.volumeLabel ?? ""}
         ${offer.checkTiers ? '<p class="observed">Sconti quantità da verificare in negozio</p>' : ''}
-        <a class="shop-link" href="${offer.url}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${name} su ${offer.shop}">Vedi in negozio</a>
+        <a class="shop-link" href="${escapeHTML(offer.url)}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${escapeHTML(name)} su ${offer.shop}">Vedi in negozio</a>
         <p class="observed">${observed}</p>
       </div>`;
     }
 
     function renderOffers(product, quantity) {
       const [bambu, jake] = calculate(product, quantity);
-      const comparable = Boolean(bambu.observedAt) === Boolean(jake.observedAt)
-        && [bambu, jake].every(offer => offer.availability === "in_stock" || offer.availability === "preorder");
+      const comparable = [bambu, jake].every(offer => offer.total !== null &&
+        Date.now() - Date.parse(offer.observedAt) < 86400000 &&
+        (offer.availability === "in_stock" || offer.availability === "preorder"));
       return offerMarkup(bambu, comparable && bambu.total < jake.total, product.name)
         + offerMarkup(jake, comparable && jake.total < bambu.total, product.name);
     }
 
     function renderCatalogue(category) {
-      const visible = products.filter(product => category === "all" || product.category === category);
-      results.textContent = visible.length === 1 ? "1 prodotto · 2 negozi" : visible.length + " prodotti · 2 negozi";
-      catalogue.innerHTML = visible.map(product => {
+      const visible = Array.from(comparisonGroups.entries()).filter(([, variants]) =>
+        category === "all" || variants[0].category === category);
+      const count = visible.reduce((sum, [, variants]) => sum + variants.length, 0);
+      results.textContent = count + (count === 1 ? " variante" : " varianti") + " · 2 negozi";
+      catalogue.innerHTML = visible.map(([group, variants]) => {
+        const product = variants.find(entry => entry.id === comparisonSelection.get(group)) ?? variants[0];
         const quantity = amounts.get(product.id) ?? 1;
+        const variantControl = variants.length > 1 ? `<label class="inventory-variant">
+          <span class="sr-only">Variante per ${product.name}</span>
+          <select class="variant-select" id="${group}-variant" data-comparison-group="${group}">${variants.map(variant =>
+            `<option value="${variant.id}"${variant.id === product.id ? " selected" : ""}>${escapeHTML(variant.option)}</option>`).join("")}</select>
+        </label>` : "";
         const quantityControl = product.category === "filament" ? `
           <div class="qty">
             <label for="${product.id}-qty">Quantità</label>
@@ -389,11 +630,12 @@
               <button type="button" data-step="1" aria-label="Aumenta quantità per ${product.name}" ${quantity === maxQuantity ? "disabled" : ""}>+</button>
             </div>
           </div>` : "";
-        return `<article class="product" data-product="${product.id}" aria-labelledby="${product.id}-title">
+        return `<article class="product" data-product="${product.id}" aria-labelledby="${group}-title">
           <div class="product-info">
             <p class="category">${categoryNames[product.category]}</p>
-            <h3 id="${product.id}-title">${product.name}</h3>
+            <h3 id="${group}-title">${product.name}</h3>
             <p class="spec">${product.spec}</p>
+            ${variantControl}
             ${quantityControl}
           </div>
           <div class="offers" aria-label="Totali spediti">${renderOffers(product, quantity)}</div>
@@ -411,7 +653,8 @@
       row.querySelector('[data-step="1"]').disabled = clamped === maxQuantity;
       row.querySelector(".offers").innerHTML = renderOffers(product, clamped);
       const [bambu, jake] = calculate(product, clamped);
-      announcement.textContent = `${product.name}, ${clamped}. Totale Bambu Lab EU ${price(bambu.total)}. Totale 3DJake ${price(jake.total)}.`;
+      const jakeTotal = jake.total === null ? "da verificare" : price(jake.total);
+      announcement.textContent = `${product.name}, ${clamped}. Totale Bambu Lab EU ${price(bambu.total)}. Totale 3DJake ${jakeTotal}.`;
     }
 
     filters.addEventListener("click", event => {
@@ -439,6 +682,13 @@
 
     catalogue.addEventListener("change", event => {
       const input = event.target;
+      const group = input.dataset.comparisonGroup;
+      if (group) {
+        comparisonSelection.set(group, input.value);
+        renderCatalogue(filters.querySelector("[aria-pressed=true]").dataset.category);
+        document.getElementById(group + "-variant").focus({ preventScroll: true });
+        return;
+      }
       if (!input.matches("input")) return;
       const row = input.closest("[data-product]");
       const value = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : amounts.get(row.dataset.product) ?? 1;
@@ -452,7 +702,6 @@
         ok: "rilevazione riuscita",
         partial: "rilevazione parziale",
         pending: "prima rilevazione in corso",
-        missing: "feed Awin da collegare",
         error: "aggiornamento non riuscito"
       };
       const parts = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"]].map(([key, name]) => {
@@ -479,6 +728,13 @@
         lastPayload = payload;
         syncFailed = false;
         updates = data.offers;
+        if (typeof data.featured?.name === "string" && typeof data.featured.image === "string" &&
+            data.featured.image.startsWith("https://store.bblcdn.eu/")) {
+          const image = document.querySelector("#featured-image");
+          image.src = data.featured.image;
+          image.alt = data.featured.name;
+          document.querySelector("#featured-name").textContent = data.featured.name;
+        }
         catalogueDate.textContent = "Rilevazioni per negozio";
         showSyncStatus(data.sources);
         for (const row of catalogue.querySelectorAll("[data-product]")) {
@@ -488,6 +744,7 @@
           offers.innerHTML = renderOffers(product, amounts.get(product.id) ?? 1);
           offers.querySelectorAll("a")[linkIndex]?.focus({ preventScroll: true });
         }
+        if (inventoryDialog.open) refreshDialog();
       } catch {
         syncStatus.textContent = lastPayload
           ? "Aggiornamento locale irraggiungibile. Sono visibili gli ultimi dati ricevuti."
@@ -523,7 +780,7 @@
     const dialogOffer = document.querySelector("#dialog-offer");
     const pageSize = 24;
     const selectedVariants = new Map();
-    const pilotVariants = new Map(products.map(product => [new URL(product.bambu.url).searchParams.get("id"), product.id]));
+    const comparisonVariants = new Map(products.map(product => [new URL(product.bambu.url).searchParams.get("id"), product]));
     const collator = new Intl.Collator("it", { numeric: true, sensitivity: "base" });
     const integerFormatter = new Intl.NumberFormat("it-IT");
     let inventory = [];
@@ -587,7 +844,7 @@
       const totalLabel = subtotal === null ? "" : shipping === null ? " · IVA IT stimata" : " · totale IT stimato";
       const postage = subtotal === null ? "" : shipping === null ? "Spedizione da verificare" :
         price(subtotal) + " merce · " + (shipping === 0 ? "Spedizione gratis" : price(shipping) + " sped.");
-      const pilot = pilotVariants.get(variant?.id);
+      const matched = comparisonVariants.get(variant?.id);
       const timestamp = item.observedAt && Number.isFinite(Date.parse(item.observedAt)) ? dateTime.format(new Date(item.observedAt)) : null;
       return `<p class="inventory-price">${displayPrice}<small>${totalLabel}</small></p>
         ${postage ? `<p class="observed">${postage}</p>` : ""}
@@ -596,7 +853,7 @@
         <p class="status${stockStatus === "in_stock" ? "" : " pending"}">${label}</p>
         <div class="inventory-links">
           <a class="shop-link" href="${escapeHTML(target.href)}" target="_blank" rel="noopener noreferrer">Vedi in negozio</a>
-          ${pilot ? `<a class="shop-link" href="#${pilot}-title">Confronta 3DJake</a>` : ""}
+          ${matched ? `<a class="shop-link" data-compare="${matched.id}" href="#${matched.group ?? matched.id}-title">Confronta 3DJake</a>` : ""}
         </div>
         ${timestamp ? `<p class="observed">Rilevato ${timestamp}</p>` : ""}`;
     }
@@ -720,7 +977,11 @@
       const variant = item.variants.find(entry => entry.id === dialogVariant.value);
       const quantity = dialogQuantity.valueAsNumber;
       if (Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity) {
-        dialogOffer.innerHTML = inventoryOffer(item, variant, quantity);
+        const matched = comparisonVariants.get(variant?.id);
+        const bambu = inventoryOffer(item, variant, quantity);
+        dialogOffer.innerHTML = matched
+          ? `<div class="offers" aria-label="Totali spediti"><div class="offer"><strong>Bambu Lab EU</strong>${bambu}</div>${offerMarkup(calculateJake(matched, quantity), false, matched.name)}</div>`
+          : bambu;
       }
     }
 
@@ -792,14 +1053,19 @@
       document.querySelector("#inventory-title").scrollIntoView();
     });
     document.addEventListener("click", event => {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link || ![...pilotVariants.values()].some(id => link.hash === "#" + id + "-title")) return;
+      const link = event.target.closest("a[data-compare]");
+      if (!link) return;
+      const product = products.find(entry => entry.id === link.dataset.compare);
+      if (!product) return;
+      comparisonSelection.set(product.group ?? product.id, product.id);
       if (inventoryDialog.open) inventoryDialog.close();
+      let filter = filters.querySelector("[aria-pressed=true]");
       if (!document.getElementById(link.hash.slice(1))) {
-        filters.querySelector("[aria-pressed=true]").setAttribute("aria-pressed", "false");
-        filters.querySelector('[data-category="all"]').setAttribute("aria-pressed", "true");
-        renderCatalogue("all");
+        filter.setAttribute("aria-pressed", "false");
+        filter = filters.querySelector('[data-category="all"]');
+        filter.setAttribute("aria-pressed", "true");
       }
+      renderCatalogue(filter.dataset.category);
     });
 
     if (location.protocol !== "file:") {
