@@ -114,9 +114,9 @@
     .offer { background: #f6f8f6; border: 1px solid #e8eee8; border-radius: 12px; padding: .85rem .95rem; min-width: 0; display: grid; align-content: start; }
     .offers > .offer:only-child { grid-column: 1 / -1; }
     .offer.best { background: #edf5e6; border-color: #d4e5ca; }
-    .shop-line { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem; min-height: 1.65rem; }
+    .shop-line { display: flex; align-items: center; min-height: 1.65rem; }
     .shop-line strong { font-size: .95rem; }
-    .best-label { color: #214728; background: #d9eecb; border-radius: 99px; padding: .15rem .48rem; font-size: .75rem; font-weight: 700; }
+    .best-label { justify-self: start; color: #214728; background: #d9eecb; border-radius: 99px; margin: .15rem 0; padding: .15rem .48rem; font-size: .75rem; font-weight: 700; }
     .total { margin: .25rem 0 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; font-weight: 760; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
     .total small { font-size: .78rem; font-weight: 650; letter-spacing: 0; color: var(--muted); }
     .breakdown { color: var(--muted); font-size: .83rem; margin: .3rem 0; }
@@ -162,7 +162,7 @@
       .offers { grid-template-columns: 1fr; gap: .35rem; }
       .offer { padding: .65rem .7rem; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .45rem; }
       .offer > * { grid-column: 1 / -1; }
-      .offer > .shop-line { grid-column: 1; align-content: start; }
+      .offer > .shop-line { grid-column: 1; align-items: start; }
       .offer > .total { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
       .total small { display: block; margin-top: .2rem; }
       .shop-line strong, .total small { overflow-wrap: anywhere; }
@@ -6918,9 +6918,11 @@
       return `${price(total ?? subtotal)} <small>${label}</small>`;
     }
 
-    function offerShopMarkup(shop, cheapest) {
-      return `<div class="shop-line"><strong>${shop}</strong>${cheapest ? '<span class="best-label">Totale più basso</span>' : ""}</div>`;
+    function offerShopMarkup(shop) {
+      return `<div class="shop-line"><strong>${shop}</strong></div>`;
     }
+
+    const bestLabelMarkup = '<p class="best-label">Totale più basso</p>';
 
     function offerMarkup(offer, cheapest, name) {
       const status = availability[offer.availability];
@@ -6935,9 +6937,10 @@
           : price(offer.shipping) + " sped.";
       const observed = observationMarkup(offer.store, offer.observedAt, "Dati iniziali");
       return `<div class="offer${cheapest ? " best" : ""}">
-        ${offerShopMarkup(offer.shop, cheapest)}
+        ${offerShopMarkup(offer.shop)}
         <p class="total">${offerPriceMarkup(offer.subtotal, offer.total)}</p>
         <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
+        ${cheapest ? bestLabelMarkup : ""}
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
         ${showRestock ? `<p class="observed">Rientro previsto dal <time datetime="${restock}">${stockDate.format(new Date(restock))}</time></p>` : ""}
         ${offer.volumeLabel ?? ""}
@@ -7227,7 +7230,7 @@
         observedAt: variant?.observedAt ?? item.observedAt };
     }
 
-    function inventoryOffer(item, variant, quantity = 1, comparisonPricing) {
+    function inventoryOffer(item, variant, quantity = 1, comparisonPricing, cheapest = false) {
       if (item.saleChannel === "dealers") {
         return '<p class="status pending">Vendita tramite rivenditori autorizzati</p><a class="shop-link" href="https://bambulab.com/dealer" target="_blank" rel="noopener noreferrer">Cerca un rivenditore Bambu Lab</a>';
       }
@@ -7244,6 +7247,7 @@
       const priceClass = comparisonPricing ? "total" : "inventory-price";
       return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
         ${postage ? `<p class="${comparisonPricing ? "breakdown" : "observed"}">${postage}</p>` : ""}
+        ${cheapest ? bestLabelMarkup : ""}
         ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
         ${promoMarkup(promo, volume, quantity)}
         <p class="status${stockStatus === "in_stock" ? "" : " pending"}">${label}</p>
@@ -7393,7 +7397,7 @@
         const pricing = inventoryPricing(item, selection, quantity);
         const cheapest = lowestTotal([pricing, ...retailers]);
         const bambu = hasPrice(pricing)
-          ? `<div class="offer${cheapest === pricing ? " best" : ""}">${offerShopMarkup(storeNames.bambu, cheapest === pricing)}${inventoryOffer(item, selection, quantity, pricing)}</div>`
+          ? `<div class="offer${cheapest === pricing ? " best" : ""}">${offerShopMarkup(storeNames.bambu)}${inventoryOffer(item, selection, quantity, pricing, cheapest === pricing)}</div>`
           : "";
         const external = retailers.map(offer => offerMarkup(offer, cheapest === offer, matched.name)).join("");
         dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi">${bambu}${external}</div>`;
