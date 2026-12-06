@@ -60,7 +60,11 @@ async function download(url, accept, limit) {
     headers: { "user-agent": userAgent, accept, "accept-language": "it-IT,it;q=0.9" },
     signal: AbortSignal.timeout(25000)
   });
-  if (!response.ok || !response.body) throw new Error("Risorsa irraggiungibile");
+  if (!response.ok || !response.body) {
+    const error = new Error("Risorsa irraggiungibile");
+    error.status = response.status;
+    throw error;
+  }
   const chunks = [];
   let bytes = 0;
   for await (const chunk of response.body) {
@@ -86,11 +90,13 @@ async function syncBambu(products) {
     try {
       const bytes = await download(url, "text/html", maxPageBytes);
       const variants = readBambuVariants(bytes.toString("utf8"));
+      if (!variants.size) console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata`);
       for (const { id, sku } of group) {
         if (variants.has(sku)) updates[id] = variants.get(sku);
       }
-    } catch {
-      // Other product pages can still update independently.
+    } catch (error) {
+      const code = error.status ? `HTTP ${error.status}` : error.cause?.code ?? error.name;
+      console.warn(`Bambu Lab EU  ${new URL(url).pathname}  ${code}`);
     }
   }
   return updates;
