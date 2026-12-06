@@ -1,0 +1,241 @@
+import { readFile, writeFile, rename, rm } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { setTimeout as pause } from "node:timers/promises";
+import { checkedPrice, stock } from "./prezzi3d.mjs";
+
+const origin = "https://eu.store.bambulab.com";
+const dataFile = resolve(process.env.PREZZI3D_CATALOG_FILE || fileURLToPath(new URL("./catalogo.json", import.meta.url)));
+const headers = { "accept-language": "it-IT,it;q=0.9", "user-agent": "Prezzi3D/0.3 (Italian product comparison)" };
+const maxPageBytes = 6 * 1024 * 1024;
+
+function locations(xml) {
+  return [...xml.matchAll(/<loc>\s*([^<>]+?)\s*<\/loc>/g)].map(([, value]) => value.replaceAll("&amp;", "&"));
+}
+
+function italianSlugs(xml) {
+  const slugs = new Set();
+  for (const value of locations(xml)) {
+    const url = URL.parse(value);
+    if (url?.origin !== origin) continue;
+    const match = /^\/it\/products\/([^/]+)\/?$/.exec(url.pathname);
+    if (match) slugs.add(match[1]);
+  }
+  return [...slugs];
+}
+
+async function fetchStore(url, accept) {
+  const response = await fetch(url, { headers: { ...headers, accept }, signal: AbortSignal.timeout(18000) });
+  if (!response.ok || new URL(response.url).origin !== origin) {
+    const error = new Error("Risposta non utilizzabile dallo store UE");
+    error.status = response.status;
+    throw error;
+  }
+  return response;
+}
+
+async function discover() {
+  const index = await fetchStore(origin + "/sitemap.xml", "application/xml");
+  const feeds = locations(await index.text()).filter(value => {
+    const url = URL.parse(value);
+    return url?.origin === origin && /^\/sitemap_products(?:_\d+)?\.xml$/.test(url.pathname);
+  });
+  if (!feeds.length) throw new Error("Sitemap prodotti assente");
+  const results = new Set();
+  for (const url of feeds) {
+    const sitemap = await fetchStore(url, "application/xml");
+    for (const slug of italianSlugs(await sitemap.text())) results.add(slug);
+  }
+  if (!results.size) throw new Error("Sitemap senza prodotti italiani");
+  return [...results];
+}
+
+function classify(slug, name, variants = []) {
+  const key = slug.toLowerCase();
+  const label = name.toLowerCase();
+  if (/^(a1(?:-mini)?|a2l|p[123][psc]|x1[ce]?|x2d|h[23][dsc]|bambu-lab-(?:x1|p1|a1)[-\w]*)(?:-(?:refurbished|refurb|combo|printer))?$/.test(key) ||
+      /^(?:bambu lab )?(?:stampante 3d|3d printer).*\b(?:a1|a2l|p[123][sc]|x[12][cd]|h[23][dsc])\b/.test(label)) return "printers";
+  if (/^(?:r1|s1|e1|smoke-purifier)$/.test(key) || /laser|engraving|scanner|incisione|plywood|acrylic|crafting/.test(key)) return "laser";
+  if (/^(?:bambu-lab-)?ams(?:-(?:lite|ht|2-pro|3p|3h))?$/.test(key) || /^(?:bambu-station|filament-dryer)/.test(key)) return "ams";
+  if (/^(?:pla|petg|abs|asa|tpu|pc|pa6|paht|ppa|pet-cf|pva|hips|support-for-pla|support-for-abs|support-for-pa)(?:-|$)/.test(key) &&
+      !/plate|wiper|scraper|holder|nozzle/.test(key) ||
+      variants.some(variant => /(?:ricarica|filamento con bobina|refill|filament with spool)\s*\/\s*[\d,.]+\s*kg/i.test(variant.name))) return "filament";
+  if (/maker|cyberbrick|fastener|magnet|bearing|washer|dowel|screws?|nuts?|electronic|led-(?:strip|kit)|battery|sticker|ornament|model-kit/.test(key)) return "maker";
+  if (/hotend|nozzle|build-plate|pei|self-adhesive|cover|sensor|extruder|motor|belt|gear|cable|connector|frame|bracket|coupler|pulley|fan|heatbed|heating-unit|toolhead|board|shaft|bushing|assy|assembly|replacement|spare/.test(key)) return "parts";
+  if (/gift-card|subscription|membership|warranty|protection-plan|service-fee/.test(key)) return "digital";
+  return "accessories";
+}
+
+function productName(slug) {
+  try { slug = decodeURIComponent(slug); } catch { /* use the published slug */ }
+  return slug.replaceAll("-", " ").replace(/^./u, letter => letter.toLocaleUpperCase("it"));
+}
+
+function parseProduct(html, slug) {
+  for (const [, json] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let node;
+    try { node = JSON.parse(json); } catch { continue; }
+    if (!node?.name || !["Product", "ProductGroup"].includes(node["@type"])) continue;
+    const group = node["@type"] === "ProductGroup";
+    const variants = new Map();
+    for (const variant of group ? node.hasVariant ?? [] : [node]) {
+      if (!variant?.name) continue;
+      const offer = Array.isArray(variant.offers) ? variant.offers.find(item => item.priceCurrency === "EUR") : variant.offers;
+      if (offer?.priceCurrency && offer.priceCurrency !== "EUR") continue;
+      const id = String(variant.sku ?? URL.parse(offer?.url ?? "")?.searchParams.get("id") ?? "");
+      if (group && !id) continue;
+      const prefix = node.name + " - ";
+      const name = variant.name.startsWith(prefix) ? variant.name.slice(prefix.length) : variant.name;
+      variants.set(id, {
+        id,
+        name: name === node.name ? "Standard" : name,
+        cents: checkedPrice(offer?.price, offer?.priceCurrency),
+        availability: stock(offer?.availability)
+      });
+    }
+    if (!variants.size) continue;
+    const list = [...variants.values()];
+    const candidate = Array.isArray(node.image) ? node.image[0] : node.image ?? node.hasVariant?.[0]?.image;
+    const image = typeof candidate === "string" && candidate.startsWith("https://store.bblcdn.eu/") ? candidate : null;
+    return { slug, name: node.name, category: classify(slug, node.name, list), image, variants: list };
+  }
+  return null;
+}
+
+async function fetchProduct(slug) {
+  const url = new URL("/it/products/" + slug, origin);
+  url.searchParams.set("skr", "yes");
+  const response = await fetchStore(url, "text/html");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let html = "";
+  let previousOffset = 0;
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return parseProduct(html + decoder.decode(), slug);
+      size += value.byteLength;
+      if (size > maxPageBytes) throw new Error("Scheda troppo grande");
+      html += decoder.decode(value, { stream: true });
+      const script = html.indexOf("application/ld+json", previousOffset);
+      if (script !== -1 && html.indexOf("</script>", script) !== -1) {
+        const product = parseProduct(html.slice(0, html.indexOf("</script>", script) + 9), slug);
+        if (product) return product;
+        previousOffset = script + 19;
+      }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
+
+function placeholder(slug) {
+  const name = productName(slug);
+  return { slug, name, category: classify(slug, name), image: null, variants: [] };
+}
+
+async function atomicSave(data, file) {
+  const temp = file + "." + randomUUID() + ".tmp";
+  try {
+    await writeFile(temp, JSON.stringify(data) + "\n", { flag: "wx" });
+    await rename(temp, file);
+  } finally {
+    await rm(temp, { force: true });
+  }
+}
+
+async function previousData(file) {
+  try {
+    const parsed = JSON.parse(await readFile(file, "utf8"));
+    if (parsed.version === 1 && Array.isArray(parsed.items)) return parsed;
+  } catch (error) {
+    if (error.code !== "ENOENT") console.warn("Catalogo precedente illeggibile.");
+  }
+  return { version: 1, items: [] };
+}
+
+async function updateCatalog(file) {
+  const previous = await previousData(file);
+  const startedAt = new Date().toISOString();
+  let slugs;
+  try {
+    slugs = await discover();
+    if (previous.items.length && slugs.length < previous.items.length * 0.75) {
+      throw new Error("Sitemap insolitamente ridotta");
+    }
+  } catch (error) {
+    console.warn("Sitemap UE non disponibile. Conservato il catalogo precedente.");
+    await atomicSave({ ...previous, status: "error", checkedAt: startedAt }, file);
+    return 1;
+  }
+
+  const previousItems = new Map(previous.items.map(item => [item.slug, item]));
+  const items = slugs.map(slug => previousItems.get(slug) ?? placeholder(slug));
+  let index = 0;
+  let nextRequestAt = 0;
+  let limited = false;
+  let updated = 0;
+  let errors = 0;
+  let forbidden = 0;
+  let unresolved = 0;
+  let notFound = 0;
+  console.log(`Sitemap italiana: ${items.length} schede.`);
+
+  async function worker() {
+    while (!limited && index < items.length) {
+      const position = index++;
+      const item = items[position];
+      // Avoid bursts while allowing slow responses to finish in parallel.
+      const now = Date.now();
+      nextRequestAt = Math.max(now, nextRequestAt);
+      const wait = nextRequestAt - now;
+      nextRequestAt += 350;
+      if (wait) await pause(wait);
+      if (limited) return;
+      try {
+        const product = await fetchProduct(item.slug);
+        if (product) {
+          items[position] = { ...product, observedAt: new Date().toISOString() };
+          updated++;
+        } else {
+          unresolved++;
+        }
+      } catch (error) {
+        if (error.status === 404 || error.status === 410) {
+          items[position] = { ...placeholder(item.slug), removed: true };
+          notFound++;
+        } else {
+          errors++;
+          if (errors <= 5) console.warn(`Scheda ${item.slug}: ${error.status ? "HTTP " + error.status : error.name}.`);
+        }
+        if (error.status === 403) forbidden++;
+        if (error.status === 429 || forbidden >= 3) limited = true;
+      }
+      if ((updated + unresolved + errors + notFound) % 100 === 0) {
+        console.log(`Schede elaborate: ${updated + unresolved + errors + notFound}/${items.length}.`);
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: 4 }, worker));
+  const visible = items.filter(item => !item.removed);
+  const withData = visible.filter(item => item.variants.length);
+  const status = errors || limited || unresolved ? (updated ? "partial" : "error") : "ok";
+  await atomicSave({
+    version: 1, status, checkedAt: new Date().toISOString(), indexed: slugs.length,
+    updated, unresolved, errors, notFound, stopped: limited, items: visible
+  }, file);
+  console.log(`Catalogo UE: ${visible.length} schede, ${withData.reduce((count, item) => count + item.variants.length, 0)} varianti, ${updated} schede aggiornate, ${unresolved} senza dati strutturati, ${errors} errori, ${notFound} rimosse.`);
+  return status === "ok" ? 0 : 1;
+}
+
+export { classify, fetchProduct, italianSlugs, parseProduct };
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await updateCatalog(dataFile).catch(error => {
+    console.error("Impossibile salvare il catalogo UE:", error.message);
+    return 1;
+  });
+}

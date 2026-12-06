@@ -295,12 +295,20 @@ async function main() {
     return;
   }
   const port = Number(process.env.PREZZI3D_PORT || 4173);
-  const server = createServer((request, response) => {
+  const server = createServer(async (request, response) => {
     const path = request.url?.split("?")[0];
     response.setHeader("Cache-Control", "no-store");
     if (request.method !== "GET") return response.writeHead(405, { Allow: "GET" }).end();
     if (path === "/offerte.json") {
       return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(state));
+    }
+    if (path === "/catalogo.json") {
+      try {
+        const data = await readFile(new URL("./catalogo.json", import.meta.url));
+        return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(data);
+      } catch {
+        return response.writeHead(404).end();
+      }
     }
     if (path === "/" || path === "/prezzi3d.html") {
       return response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(html);
