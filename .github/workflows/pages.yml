@@ -65,7 +65,7 @@ jobs:
           cp .price-cache/offerte.json _site/offerte.json
           cp .price-cache/catalogo.json _site/catalogo.json
           cp promozioni.json _site/promozioni.json
-          cp logo-prezzi3d.png _site/logo-prezzi3d.png
+          cp manifest.webmanifest service-worker.js installazione.js logo-prezzi3d*.png _site/
       - name: Carica il portale
         uses: actions/upload-pages-artifact@v4
         with:
