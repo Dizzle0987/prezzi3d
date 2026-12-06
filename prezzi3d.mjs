@@ -55,7 +55,7 @@ function readBambuVariants(html) {
   return variants;
 }
 
-async function download(url, accept, limit) {
+async function download(url, accept, limit, expectedOrigin) {
   const response = await fetch(url, {
     headers: { "user-agent": userAgent, accept, "accept-language": "it-IT,it;q=0.9" },
     signal: AbortSignal.timeout(25000)
@@ -64,6 +64,9 @@ async function download(url, accept, limit) {
     const error = new Error("Risorsa irraggiungibile");
     error.status = response.status;
     throw error;
+  }
+  if (expectedOrigin && new URL(response.url).origin !== expectedOrigin) {
+    throw new Error("Mercato diverso da quello richiesto");
   }
   const chunks = [];
   let bytes = 0;
@@ -81,6 +84,8 @@ async function syncBambu(products) {
     const url = new URL(product.bambu.url);
     const sku = url.searchParams.get("id");
     url.search = "";
+    // The store's country selector adds this parameter when choosing Europe.
+    url.searchParams.set("skr", "yes");
     const group = groups.get(url.href) ?? [];
     group.push({ id: product.id, sku });
     groups.set(url.href, group);
@@ -88,7 +93,7 @@ async function syncBambu(products) {
   const updates = {};
   for (const [url, group] of groups) {
     try {
-      const bytes = await download(url, "text/html", maxPageBytes);
+      const bytes = await download(url, "text/html", maxPageBytes, "https://eu.store.bambulab.com");
       const html = bytes.toString("utf8");
       const variants = readBambuVariants(html);
       if (!variants.size) {
@@ -99,7 +104,7 @@ async function syncBambu(products) {
         if (variants.has(sku)) updates[id] = variants.get(sku);
       }
     } catch (error) {
-      const code = error.status ? `HTTP ${error.status}` : error.cause?.code ?? error.name;
+      const code = error.status ? `HTTP ${error.status}` : error.cause?.code ?? error.message;
       console.warn(`Bambu Lab EU  ${new URL(url).pathname}  ${code}`);
     }
   }
