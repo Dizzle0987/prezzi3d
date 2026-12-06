@@ -576,6 +576,26 @@
         "cents": 1699,
         "availability": "out_of_stock",
         "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "x2d-combo": {
+        "cents": 78900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "ams-2-pro": {
+        "cents": 21900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "textured-pei-p2s": {
+        "cents": 3599,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "s1": {
+        "cents": 169900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T18:53:37.297Z"
       }
     },
     "jake": {
@@ -1428,6 +1448,46 @@
           "surcharge": 0
         },
         "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "x2d-combo": {
+        "cents": 80896,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1600
+        },
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "ams-2-pro": {
+        "cents": 22454,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1200
+        },
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "textured-pei-p2s": {
+        "cents": 5099,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "s1": {
+        "cents": 177199,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T18:53:37.297Z"
       }
     },
     "italia": {
@@ -2005,6 +2065,99 @@
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240356183",
         "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "x2d-combo": {
+        "cents": 94900,
+        "availability": "out_of_stock",
+        "shipping": {
+          "freeUntil": "2026-12-21"
+        },
+        "url": "https://www.3dstoreitalia.com/products/bambu-lab-x2d-combo?variant=53328793829719",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-b0": {
+        "cents": 2750,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724655959",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-r0": {
+        "cents": 2750,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724623191",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-y0": {
+        "cents": 2750,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724787031",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-g0": {
+        "cents": 2750,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724819799",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-a0": {
+        "cents": 2750,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724852567",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-k0": {
+        "cents": 2750,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724688727",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-refill-k0": {
+        "cents": 2450,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=51587527934295",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-w0": {
+        "cents": 2750,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724721495",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-refill-w0": {
+        "cents": 2450,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=51587528393047",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-d0": {
+        "cents": 2750,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724754263",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-refill-d0": {
+        "cents": 2450,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=51587531571543",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-g2": {
+        "cents": 2254,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambu-lab-petg-hf-forest-green-1-kg-con-bobina?variant=54853623578967",
+        "observedAt": "2026-12-06T18:53:37.297Z"
       }
     },
     "ditaly": {
@@ -2087,6 +2240,46 @@
         "availability": "out_of_stock",
         "url": "https://www.3ditalyshop.it/prodotto/ricambi/accessori-bambu-lab/bambulab-ams-ht/",
         "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "x2d-combo": {
+        "cents": 107238,
+        "netCents": 87900,
+        "vatPercent": 22,
+        "availability": "preorder",
+        "url": "https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-x2d-combo/",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-b0": {
+        "cents": 2930,
+        "netCents": 2402,
+        "vatPercent": 22,
+        "availability": "out_of_stock",
+        "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-blue/",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-r0": {
+        "cents": 2930,
+        "netCents": 2402,
+        "vatPercent": 22,
+        "availability": "out_of_stock",
+        "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-red/",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-w0": {
+        "cents": 2930,
+        "netCents": 2402,
+        "vatPercent": 22,
+        "availability": "out_of_stock",
+        "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-white/",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-d0": {
+        "cents": 2930,
+        "netCents": 2402,
+        "vatPercent": 22,
+        "availability": "out_of_stock",
+        "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-gray/",
+        "observedAt": "2026-12-06T18:53:37.297Z"
       }
     },
     "galaxus": {
@@ -2421,6 +2614,51 @@
         "shipping": null,
         "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-beige-scuro-1-kg-refill-petg-1000-g-175-mm-filamenti-stampa-3d-73916353",
         "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "x2d-combo": {
+        "cents": 84900,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390,
+          "observedAt": "2026-12-06T18:53:37.297Z"
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-x2d-combo-256-x-256-x-260-mm-stampante-3d-69464806",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "ams-2-pro": {
+        "cents": 29900,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390,
+          "observedAt": "2026-12-06T18:53:37.297Z"
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-ams-2-pro-accessori-accessori-3d-56948509",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-r0": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-hf-petg-1000-g-175-mm-filamenti-stampa-3d-53993552",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-g0": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-hf-petg-1000-g-filamenti-stampa-3d-53798907",
+        "observedAt": "2026-12-06T18:53:37.297Z"
+      },
+      "petg-hf-bobina-k0": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-hf-petg-1000-g-175-mm-filamenti-stampa-3d-54230233",
+        "observedAt": "2026-12-06T18:53:37.297Z"
       }
     }
   },

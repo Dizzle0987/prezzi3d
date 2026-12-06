@@ -2,13 +2,15 @@ const origin = "https://www.3ditalyshop.it";
 const standardVatPercent = 22;
 
 export function readDiTalyOffer(html, expected, checkedPrice, stock) {
+  const mpn = expected.ditaly.mpn ?? expected.jake?.mpn;
+  if (!mpn) return null;
   for (const [, json] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     let node;
     try { node = JSON.parse(json); } catch { continue; }
     if (!Array.isArray(node?.["@graph"])) continue;
     for (const product of node["@graph"]) {
       if (product["@type"] !== "Product" || product.url !== expected.ditaly.url ||
-          product.sku?.trim().toUpperCase() !== expected.jake.mpn.toUpperCase()) continue;
+          product.sku?.trim().toUpperCase() !== mpn.toUpperCase()) continue;
       if (!Array.isArray(product.offers) || product.offers.length !== 1) continue;
       const [offer] = product.offers;
       if (offer.url !== product.url || !Array.isArray(offer.priceSpecification)) continue;

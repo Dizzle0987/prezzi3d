@@ -197,7 +197,7 @@ async function refresh(state, products) {
     .map(offer => ({ ...offer.shipping, observedAt: offer.shipping.observedAt ?? offer.observedAt }))
     .find(tariff => Date.now() - Date.parse(tariff.observedAt) < 86400000);
   const sources = [
-    ["bambu", syncBambu, products],
+    ["bambu", syncBambu, products.filter(product => product.bambu)],
     ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
     ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
     ["ditaly", products => syncDiTaly(products, publicPage, checkedPrice, stock), products.filter(product => product.ditaly)],
