@@ -244,7 +244,7 @@
       <noscript>Attiva JavaScript per filtrare il catalogo e ricalcolare i prezzi.</noscript>
       <details>
         <summary>Come calcoliamo i totali</summary>
-        <p>Ogni confronto simula un ordine indipendente per la variante visualizzata. Per Bambu Lab EU stimiamo l’IVA italiana (22%) partendo dal prezzo esposto con IVA tedesca (19%) e applichiamo la tariffa italiana. Per 3DJake usiamo il prezzo con IVA italiana e sommiamo la tariffa standard e gli eventuali supplementi per articolo.</p>
+        <p>I prezzi mostrati includono l’IVA. Ogni confronto simula un ordine indipendente per la variante visualizzata. Per Bambu Lab EU stimiamo l’IVA italiana (22%) partendo dal prezzo esposto con IVA tedesca (19%) e applichiamo la tariffa italiana. Per 3DJake usiamo il prezzo con IVA italiana e sommiamo la tariffa standard e gli eventuali supplementi per articolo.</p>
         <p>Il simulatore applica gli scaglioni promozionali rilevati per la variante scelta. A quantità diverse, il subtotale e la soglia per la spedizione gratuita vengono ricalcolati. Omaggi e sconti sono soggetti alle condizioni dello store e alla disponibilità al momento dell’ordine.</p>
         <p>Per 3DiTALY Shop applichiamo l’IVA italiana del 22% ai prezzi esposti al netto. Quando manca una tariffa di consegna pubblica mostriamo «Spedizione da verificare». Il totale più basso si riferisce alle offerte con spedizione calcolabile. <a href="https://www.3ditalyshop.it/termini-e-condizioni/#spedizioni">Condizioni 3DiTALY Shop</a></p>
         <p>Per Galaxus Italia usiamo le offerte vendute direttamente da Galaxus e la sua tariffa standard per l’Italia. <a href="https://www.galaxus.it/it/guide/28">Spedizione Galaxus</a></p>
@@ -1060,7 +1060,7 @@
       const tariff = offer.shipping;
       const shipping = subtotal !== null && tariff
         ? (subtotal >= tariff.freeFrom ? 0 : tariff.standard) + tariff.surcharge * quantity : null;
-      return { ...offer, shop: "3DJake", subtotal, shipping, total: shipping === null ? null : subtotal + shipping, estimated: true, unmatched: !product.jake };
+      return { ...offer, shop: "3DJake", subtotal, shipping, total: shipping === null ? null : subtotal + shipping, unmatched: !product.jake };
     }
 
     function calculateItalia(product, quantity, today = romeDay.format(new Date())) {
@@ -1068,7 +1068,7 @@
       const subtotal = offer.cents ? offer.cents * quantity : null;
       const freeUntil = offer.shipping?.freeUntil;
       const shipping = subtotal !== null && /^\d{4}-\d{2}-\d{2}$/.test(freeUntil ?? "") && today <= freeUntil ? 0 : null;
-      return { ...offer, shop: "3D Store Italia", subtotal, shipping, freeUntil, total: shipping === null ? null : subtotal, estimated: true,
+      return { ...offer, shop: "3D Store Italia", subtotal, shipping, freeUntil, total: shipping === null ? null : subtotal,
         unmatched: !offer.url && !product.italia };
     }
 
@@ -1077,7 +1077,7 @@
       const subtotal = Number.isSafeInteger(offer.netCents) && Number.isFinite(offer.vatPercent)
         ? Math.round(offer.netCents * quantity * (100 + offer.vatPercent) / 100)
         : offer.cents ? offer.cents * quantity : null;
-      return { ...offer, shop: storeNames.ditaly, subtotal, shipping: null, total: null, vatIncluded: true, unmatched: !product.ditaly };
+      return { ...offer, shop: storeNames.ditaly, subtotal, shipping: null, total: null, unmatched: !product.ditaly };
     }
 
     function calculateGalaxus(product, quantity) {
@@ -1087,7 +1087,7 @@
       const tariff = offer.shipping;
       const shipping = subtotal !== null && tariff && !belowMinimum ? (subtotal >= tariff.freeFrom ? 0 : tariff.standard) : null;
       return { ...offer, shop: storeNames.galaxus, subtotal, shipping, total: shipping === null ? null : subtotal + shipping,
-        estimated: true, vatIncluded: true, unmatched: !product.galaxus, belowMinimum };
+        unmatched: !product.galaxus, belowMinimum };
     }
 
     function calculateRetailers(product, quantity) {
@@ -1111,7 +1111,7 @@
         : slug.startsWith("ams-") ? "ams" : product.category;
       const shipping = estimateShipping({ category, slug }, bambuSubtotal, product, quantity);
       return { ...bambu, shop, subtotal: bambuSubtotal, shipping,
-        total: shipping === null ? null : bambuSubtotal + shipping, estimated: true, discount,
+        total: shipping === null ? null : bambuSubtotal + shipping, discount,
         volumeLabel: promoMarkup(promo, volume, quantity),
         checkTiers: !promo && filament && quantity >= 4 && Boolean(bambu.observedAt) };
     }
@@ -1121,21 +1121,24 @@
       return product.bambu ? [calculateBambu(product, quantity), ...retailers] : retailers;
     }
 
+    function offerPriceMarkup(subtotal, total, missingPrice = "Prezzo da verificare") {
+      if (subtotal === null) return missingPrice;
+      const label = total === null ? "solo merce" : "totale stimato";
+      return `${price(total ?? subtotal)} <small>${label}</small>`;
+    }
+
     function offerMarkup(offer, cheapest, name) {
-      const label = offer.estimated ? "stimato" : "calcolato";
       const status = availability[offer.availability];
       const shipping = offer.belowMinimum ? "Ordine minimo " + offer.minimum + " pezzi" :
         offer.shipping === null ? "Spedizione da verificare" :
         offer.shipping === 0 ? "Spedizione gratis" + (offer.freeUntil ? " fino al " + offer.freeUntil.split("-").reverse().join("/") : "")
           : price(offer.shipping) + " sped.";
       const missingPrice = offer.availability === "out_of_stock" ? "Prezzo non pubblicato" : "Prezzo da verificare";
-      const total = offer.total === null ? (offer.subtotal === null ? missingPrice : price(offer.subtotal)) : price(offer.total);
-      const totalNote = offer.total === null ? (offer.subtotal === null ? "" : offer.vatIncluded ? "IVA inclusa" : "solo merce") : label;
       const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt))
         : offer.subtotal === null ? "In attesa di rilevazione" : "Dati iniziali";
       return `<div class="offer${cheapest ? " best" : ""}">
         <div class="shop-line"><strong>${offer.shop}</strong>${cheapest ? '<span class="best-label">Totale più basso</span>' : ""}</div>
-        <p class="total${offer.subtotal === null ? " price-unavailable" : ""}">${total} <small>${totalNote}</small></p>
+        <p class="total${offer.subtotal === null ? " price-unavailable" : ""}">${offerPriceMarkup(offer.subtotal, offer.total, missingPrice)}</p>
         ${offer.subtotal === null ? "" : `<p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>`}
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
         ${offer.volumeLabel ?? ""}
@@ -1399,13 +1402,12 @@
       const unit = validPrice ? Math.round(volume.unit * 122 / 119) : null;
       const subtotal = validPrice ? Math.round(volume.unit * quantity * 122 / 119) : null;
       const shipping = subtotal === null ? null : estimateShipping(item, subtotal, variant, quantity);
-      const displayPrice = subtotal === null ? "Prezzo da verificare" : price(subtotal + (shipping ?? 0));
-      const totalLabel = subtotal === null ? "" : shipping === null ? " · IVA IT stimata" : " · totale IT stimato";
+      const total = shipping === null ? null : subtotal + shipping;
       const postage = subtotal === null ? "" : shipping === null ? "Spedizione da verificare" :
         price(subtotal) + " merce · " + (shipping === 0 ? "Spedizione gratis" : price(shipping) + " sped.");
       const matched = comparisonVariants.get(variant?.id);
       const timestamp = item.observedAt && Number.isFinite(Date.parse(item.observedAt)) ? dateTime.format(new Date(item.observedAt)) : null;
-      return `<p class="inventory-price">${displayPrice}<small>${totalLabel}</small></p>
+      return `<p class="inventory-price">${offerPriceMarkup(subtotal, total)}</p>
         ${postage ? `<p class="observed">${postage}</p>` : ""}
         ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
         ${promoMarkup(promo, volume, quantity)}
