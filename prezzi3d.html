@@ -86,15 +86,16 @@
     .inventory-pagination { display: flex; gap: .7rem; align-items: center; margin-top: .85rem; flex-wrap: wrap; }
     .inventory-pagination[hidden] { display: none; }
     .inventory-pagination .filter:disabled { opacity: .48; cursor: default; }
-    .product-dialog { width: min(515px, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); padding: 1.3rem; border: 1px solid var(--line); border-radius: 17px; color: var(--ink); background: var(--white); }
+    .product-dialog { --dialog-top: clamp(.75rem, 5dvh, 3rem); position: fixed; inset: var(--dialog-top) 0 auto; margin: 0 auto; width: min(710px, calc(100% - 1.5rem)); max-height: calc(100dvh - var(--dialog-top) - .75rem); overflow: hidden; padding: 1.3rem; border: 1px solid var(--line); border-radius: 17px; color: var(--ink); background: var(--white); }
+    .product-dialog[open] { display: flex; flex-direction: column; }
     .product-dialog::backdrop { background: #11291dc0; }
-    .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+    .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: .75rem; flex: none; }
     .dialog-heading h2 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.025em; }
-    .dialog-controls { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: .55rem; margin-bottom: .85rem; }
+    .dialog-controls { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: .55rem; margin-bottom: .85rem; flex: none; }
     .dialog-controls label { display: grid; gap: .3rem; font-size: .875rem; font-weight: 650; min-width: 0; }
-    .dialog-controls label[hidden] { display: none; }
+    .dialog-controls[hidden], .dialog-controls label[hidden] { display: none; }
     .dialog-controls input { width: 100%; padding: .56rem .45rem; border-radius: 9px; border: 1px solid #c8d7cb; color: inherit; }
-    .dialog-offer { border: 1px solid var(--line); border-radius: 12px; padding: .75rem; background: var(--mist); }
+    .dialog-offer { min-height: 0; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; border: 1px solid var(--line); border-radius: 12px; padding: .75rem; background: var(--mist); }
     .volume-promo { margin: .28rem 0; color: var(--green); font-size: .85rem; font-weight: 650; }
     .catalogue { display: grid; gap: .72rem; }
     .product { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: .85rem; display: grid; grid-template-columns: minmax(180px, .95fr) minmax(0, 2fr); gap: .9rem; }
@@ -102,7 +103,8 @@
     .category { margin: 0 0 .24rem; color: var(--green); font-size: .85rem; font-weight: 650; }
     .product h3 { margin: 0; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.04em; }
     .spec { margin: .32rem 0 0; font-size: .875rem; color: var(--muted); }
-    .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+    .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    @media (min-width: 1100px) { .product .offers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .offer { background: #f6f8f6; border: 1px solid #e8eee8; border-radius: 12px; padding: .85rem .95rem; min-width: 0; display: grid; align-content: start; }
     .offer.best { background: #edf5e6; border-color: #d4e5ca; }
     .shop-line { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem; min-height: 1.65rem; }
@@ -166,7 +168,7 @@
     <div class="hero">
       <div class="hero-copy">
         <h1>Prezzi Bambu Lab,<br><span>spedizione inclusa.</span></h1>
-        <p>Confronta prezzi e disponibilità su Bambu Lab EU, 3DJake e 3D Store Italia.</p>
+        <p>Confronta prezzi e disponibilità su Bambu Lab EU, 3DJake, 3D Store Italia e 3DiTALY Shop.</p>
       </div>
       <figure>
         <img id="featured-image" src="https://store.bblcdn.eu/s8/qktwm/e1025dc558734e55bc95810298c02256/1-1-compressed.jpg" alt="Bambu Lab P3C" width="640" height="640">
@@ -215,8 +217,8 @@
         <summary>Come calcoliamo i totali</summary>
         <p>Ogni confronto simula un ordine indipendente per la variante visualizzata. Per Bambu Lab EU stimiamo l’IVA italiana (22%) partendo dal prezzo esposto con IVA tedesca (19%) e applichiamo la tariffa italiana. Per 3DJake usiamo il prezzo con IVA italiana e sommiamo la tariffa standard e gli eventuali supplementi per articolo.</p>
         <p>Il simulatore applica gli scaglioni promozionali rilevati per la variante scelta. A quantità diverse, il subtotale e la soglia per la spedizione gratuita vengono ricalcolati. Omaggi e sconti sono soggetti alle condizioni dello store e alla disponibilità al momento dell’ordine.</p>
-        <p>Per 3D Store Italia, dove la consegna si calcola al checkout mostriamo «Spedizione da verificare». Il totale più basso si riferisce alle offerte con spedizione calcolabile. <a href="https://www.3dstoreitalia.com/policies/shipping-policy">Spedizione 3D Store Italia</a></p>
-        <p>Le tariffe e il totale definitivo sono confermati dal negozio. <a href="https://eu.store.bambulab.com/it/policies/shipping-policy">Spedizione Bambu Lab EU</a> · <a href="https://www.3djake.it/info/spedizione-consegna-ordine">Spedizione 3DJake</a></p>
+        <p>Per 3DiTALY Shop applichiamo l’IVA italiana del 22% ai prezzi esposti al netto. Quando manca una tariffa di consegna pubblica mostriamo «Spedizione da verificare». Il totale più basso si riferisce alle offerte con spedizione calcolabile. <a href="https://www.3ditalyshop.it/termini-e-condizioni/#spedizioni">Condizioni 3DiTALY Shop</a></p>
+        <p>Le tariffe e il totale definitivo sono confermati dal negozio. <a href="https://eu.store.bambulab.com/it/policies/shipping-policy">Spedizione Bambu Lab EU</a> · <a href="https://www.3djake.it/info/spedizione-consegna-ordine">Spedizione 3DJake</a> · <a href="https://www.3dstoreitalia.com/policies/shipping-policy">Spedizione 3D Store Italia</a></p>
       </details>
     </section>
   </main>
@@ -225,7 +227,7 @@
       <div><p class="category" id="dialog-category"></p><h2 id="dialog-title"></h2></div>
       <form method="dialog"><button class="filter" type="submit" autofocus>Chiudi</button></form>
     </div>
-    <div class="dialog-controls">
+    <div class="dialog-controls" id="dialog-controls">
       <label id="dialog-variant-label">Variante <select class="variant-select" id="dialog-variant"></select></label>
       <label>Quantità <input type="number" min="1" max="99" step="1" value="1" inputmode="numeric" id="dialog-quantity"></label>
     </div>
@@ -337,7 +339,8 @@
       {
         "id": "pla-refill-10202", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Magenta", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794655068508"},
-        "jake": {"ean":"6975337037392","mpn":"A00-P6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-magenta?sai=23678"}
+        "jake": {"ean":"6975337037392","mpn":"A00-P6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-magenta?sai=23678"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-magenta-refill/"}
       },
       {
         "id": "pla-refill-10800", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Marrone", "spec": "Refill · 1 kg",
@@ -392,7 +395,8 @@
       {
         "id": "pla-refill-10700", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Viola", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794657362268"},
-        "jake": {"ean":"6975337037378","mpn":"A00-P5-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-purple"}
+        "jake": {"ean":"6975337037378","mpn":"A00-P5-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-purple"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-purple-refill/"}
       },
       {
         "id": "pla-refill-10701", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Viola indaco", "spec": "Refill · 1 kg",
@@ -402,12 +406,14 @@
       {
         "id": "pla-bobina", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992830017755"},
-        "jake": {"ean":"6975337031383","mpn":"A00-K0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23885"}
+        "jake": {"ean":"6975337031383","mpn":"A00-K0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23885"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-black/"}
       },
       {
         "id": "pla-bobina-10100", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Bianco giada", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992829919451"},
-        "jake": {"ean":"6975337031024","mpn":"A00-W1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23882"}
+        "jake": {"ean":"6975337031024","mpn":"A00-W1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23882"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-jade-white/"}
       },
       {
         "id": "pla-bobina-10601", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
@@ -417,27 +423,32 @@
       {
         "id": "pla-bobina-10603", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Ciano", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=54004785217884"},
-        "jake": {"ean":"6975337032052","mpn":"A00-B8-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23930"}
+        "jake": {"ean":"6975337032052","mpn":"A00-B8-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23930"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-cyan/"}
       },
       {
         "id": "pla-bobina-10103", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Grigio", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46956524241244"},
-        "jake": {"ean":"6975337032328","mpn":"A00-D0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23903"}
+        "jake": {"ean":"6975337032328","mpn":"A00-D0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23903"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-gray/"}
       },
       {
         "id": "pla-bobina-10802", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Marrone cacao", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=53951748702556"},
-        "jake": {"ean":"6977252429108","mpn":"A00-N1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cocoa-brown?sai=36238"}
+        "jake": {"ean":"6977252429108","mpn":"A00-N1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cocoa-brown?sai=36238"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-cocoa-brown/"}
       },
       {
         "id": "pla-bobina-10200", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992829952219"},
-        "jake": {"ean":"6975337031413","mpn":"A00-R0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23891"}
+        "jake": {"ean":"6975337031413","mpn":"A00-R0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23891"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-red/"}
       },
       {
         "id": "pla-bobina-10501", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde bambù", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46673378607452"},
-        "jake": {"ean":"6975337033684","mpn":"A00-G6-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23876"}
+        "jake": {"ean":"6975337033684","mpn":"A00-G6-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23876"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-bambu-green/"}
       },
       {
         "id": "pla-bobina-10502", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde vischio", "spec": "Bobina inclusa · 1 kg",
@@ -472,7 +483,8 @@
       {
         "id": "ams-ht", "category": "accessories", "name": "AMS HT", "spec": "Unità senza kit",
         "bambu": {"cents":10900,"url":"https://eu.store.bambulab.com/it/products/ams-ht?id=692625462546800651"},
-        "jake": {"ean":"6937285502407","mpn":"SA008-EU","url":"https://www.3djake.it/bambu-lab/ams-ht"}
+        "jake": {"ean":"6937285502407","mpn":"SA008-EU","url":"https://www.3djake.it/bambu-lab/ams-ht"},
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/ricambi/accessori-bambu-lab/bambulab-ams-ht/"}
       }
     ]
   </script>
@@ -499,7 +511,7 @@
     const catalogueDate = document.querySelector("#catalogue-date");
     const dateTime = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" });
     const romeDay = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Rome" });
-    const storeNames = { bambu: "Bambu Lab EU", jake: "3DJake", italia: "3D Store Italia" };
+    const storeNames = { bambu: "Bambu Lab EU", jake: "3DJake", italia: "3D Store Italia", ditaly: "3DiTALY Shop" };
     const availability = { in_stock: "Disponibile", out_of_stock: "Esaurito", preorder: "Su ordinazione", unknown: "Disponibilità da verificare" };
     const cataloguePromos = new Map();
     let promoSnapshot = null;
@@ -572,6 +584,14 @@
       return { ...offer, shop: "3D Store Italia", subtotal, shipping, freeUntil, total: shipping === null ? null : subtotal, estimated: true };
     }
 
+    function calculateDiTaly(product, quantity) {
+      const offer = currentOffer(product, "ditaly");
+      const subtotal = Number.isSafeInteger(offer.netCents) && Number.isFinite(offer.vatPercent)
+        ? Math.round(offer.netCents * quantity * (100 + offer.vatPercent) / 100)
+        : offer.cents ? offer.cents * quantity : null;
+      return { ...offer, shop: storeNames.ditaly, subtotal, shipping: null, total: null, vatIncluded: true, unmatched: !product.ditaly };
+    }
+
     function calculate(product, quantity) {
       const filament = product.category === "filament";
       const bambu = currentOffer(product, "bambu");
@@ -587,18 +607,22 @@
           total: bambuSubtotal + bambuShipping, estimated: true, discount, volumeLabel: promoMarkup(promo, volume, quantity),
           checkTiers: !promo && filament && quantity >= 4 && Boolean(bambu.observedAt) },
         calculateJake(product, quantity),
-        calculateItalia(product, quantity)
+        calculateItalia(product, quantity),
+        calculateDiTaly(product, quantity)
       ];
     }
 
     function offerMarkup(offer, cheapest, name) {
+      if (offer.unmatched) {
+        return `<div class="offer"><div class="shop-line"><strong>${offer.shop}</strong></div><p class="observed">Nessuna scheda abbinata</p></div>`;
+      }
       const label = offer.estimated ? "stimato" : "calcolato";
       const status = availability[offer.availability];
       const shipping = offer.shipping === null ? "Spedizione da verificare" :
         offer.shipping === 0 ? "Spedizione gratis" + (offer.freeUntil ? " fino al " + offer.freeUntil.split("-").reverse().join("/") : "")
           : price(offer.shipping) + " sped.";
       const total = offer.total === null ? (offer.subtotal === null ? "Prezzo da verificare" : price(offer.subtotal)) : price(offer.total);
-      const totalNote = offer.total === null ? (offer.subtotal === null ? "" : "solo merce") : label;
+      const totalNote = offer.total === null ? (offer.subtotal === null ? "" : offer.vatIncluded ? "IVA inclusa" : "solo merce") : label;
       const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt))
         : offer.subtotal === null ? "In attesa di rilevazione" : "Dati iniziali";
       return `<div class="offer${cheapest ? " best" : ""}">
@@ -627,7 +651,7 @@
       const visible = Array.from(comparisonGroups.entries()).filter(([, variants]) =>
         category === "all" || variants[0].category === category);
       const count = visible.reduce((sum, [, variants]) => sum + variants.length, 0);
-      results.textContent = count + (count === 1 ? " variante" : " varianti") + " · 3 negozi";
+      results.textContent = count + (count === 1 ? " variante" : " varianti") + " · " + Object.keys(storeNames).length + " negozi";
       catalogue.innerHTML = visible.map(([group, variants]) => {
         const product = variants.find(entry => entry.id === comparisonSelection.get(group)) ?? variants[0];
         const quantity = amounts.get(product.id) ?? 1;
@@ -668,7 +692,9 @@
       row.querySelector('[data-step="1"]').disabled = clamped === maxQuantity;
       row.querySelector(".offers").innerHTML = renderOffers(product, clamped);
       const offers = calculate(product, clamped);
-      const totals = offers.map(offer => `Totale ${offer.shop} ${offer.total === null ? "da verificare" : price(offer.total)}`);
+      const totals = offers.filter(offer => !offer.unmatched).map(offer =>
+        offer.total !== null ? `Totale ${offer.shop} ${price(offer.total)}`
+          : offer.subtotal !== null ? `${offer.shop} ${price(offer.subtotal)}, spedizione da verificare` : `${offer.shop}, prezzo da verificare`);
       announcement.textContent = `${product.name}, ${clamped}. ${totals.join(". ")}.`;
     }
 
@@ -724,7 +750,8 @@
         const source = sources[key];
         const date = source?.checkedAt && Number.isFinite(Date.parse(source.checkedAt))
           ? " (" + dateTime.format(new Date(source.checkedAt)) + ")" : "";
-        element.textContent = name + " · " + (messages[source?.status] ?? "in attesa") + date;
+        const coverage = key === "ditaly" && Number.isInteger(source?.expected) ? " · " + source.matched + "/" + source.expected + " schede abbinate aggiornate" : "";
+        element.textContent = name + " · " + (messages[source?.status] ?? "in attesa") + coverage + date;
         return element;
       });
       syncStatus.replaceChildren(...parts);
@@ -792,6 +819,7 @@
     const inventoryPages = document.querySelector("#inventory-pages");
     const inventoryPageNumber = document.querySelector("#inventory-page-number");
     const inventoryDialog = document.querySelector("#inventory-dialog");
+    const dialogControls = document.querySelector("#dialog-controls");
     const dialogVariant = document.querySelector("#dialog-variant");
     const dialogQuantity = document.querySelector("#dialog-quantity");
     const dialogOffer = document.querySelector("#dialog-offer");
@@ -846,6 +874,9 @@
     }
 
     function inventoryOffer(item, variant, quantity = 1) {
+      if (item.saleChannel === "dealers") {
+        return '<p class="status pending">Vendita tramite rivenditori autorizzati</p><a class="shop-link" href="https://bambulab.com/dealer" target="_blank" rel="noopener noreferrer">Cerca un rivenditore Bambu Lab</a>';
+      }
       const target = new URL("/it/products/" + item.slug, "https://eu.store.bambulab.com");
       target.searchParams.set("skr", "yes");
       if (variant?.id) target.searchParams.set("id", variant.id);
@@ -1000,7 +1031,7 @@
           dialogOffer.innerHTML = bambu;
           return;
         }
-        const external = [calculateJake(matched, quantity), calculateItalia(matched, quantity)]
+        const external = [calculateJake(matched, quantity), calculateItalia(matched, quantity), calculateDiTaly(matched, quantity)]
           .map(offer => offerMarkup(offer, false, matched.name)).join("");
         dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer"><strong>Bambu Lab EU</strong>${bambu}</div>${external}</div>`;
       }
@@ -1011,6 +1042,7 @@
       dialogSlug = item.slug;
       document.querySelector("#dialog-title").textContent = item.name;
       document.querySelector("#dialog-category").textContent = inventoryCategories[item.category];
+      dialogControls.hidden = item.saleChannel === "dealers";
       document.querySelector("#dialog-variant-label").hidden = !item.variants.length;
       dialogVariant.replaceChildren(...item.variants.map(variant =>
         new Option(variant.name + (variant.availability === "out_of_stock" ? " · Esaurito" : ""), variant.id)));
@@ -1019,6 +1051,7 @@
       dialogQuantity.value = "1";
       refreshDialog();
       inventoryDialog.showModal();
+      dialogOffer.scrollTop = 0;
     }
 
     inventoryGrid.addEventListener("click", event => {
