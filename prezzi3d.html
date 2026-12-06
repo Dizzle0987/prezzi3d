@@ -124,6 +124,7 @@
     .status.pending { color: #805015; }
     .shop-link { color: #244b36; font-size: .875rem; font-weight: 650; text-underline-offset: .18em; justify-self: start; }
     .observed { color: var(--muted); font-size: .78rem; margin: .25rem 0 0; }
+    .observed .read-failed { color: #825416; font-weight: 650; }
     .qty { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem .55rem; margin-top: .75rem; }
     .qty label { font-size: .875rem; font-weight: 650; }
     .stepper { display: inline-flex; border: 1px solid #c8d7cb; border-radius: 8px; overflow: hidden; background: white; }
@@ -274,12 +275,14 @@
       {
         "id": "a1", "category": "printers", "name": "A1", "spec": "Stampante sola",
         "bambu": {"cents":23900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a1?id=599117150694776840"},
-        "jake": {"ean":"6977252425360","mpn":"PF002-A-EU2","url":"https://www.3djake.it/bambu-lab/a1"}
+        "jake": {"ean":"6977252425360","mpn":"PF002-A-EU2","url":"https://www.3djake.it/bambu-lab/a1"},
+        "crea": {"mpn":"PF002-A-EU2","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1653-3853-bambu-lab-a1.html#/256-varianti-a1/335-estensione_garanzia-no"}
       },
       {
         "id": "a1-combo", "category": "printers", "name": "A1 Combo", "spec": "Stampante con AMS lite",
         "bambu": {"cents":33900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a1?id=599117150694776844"},
-        "jake": {"ean":"6977252425391","mpn":"PF002-A+SA005-EU2","url":"https://www.3djake.it/bambu-lab/a1-combo"}
+        "jake": {"ean":"6977252425391","mpn":"PF002-A+SA005-EU2","url":"https://www.3djake.it/bambu-lab/a1-combo"},
+        "crea": {"mpn":"PF002-A+SA005-EU2","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1653-3855-bambu-lab-a1.html#/257-varianti-a1_combo/335-estensione_garanzia-no"}
       },
       {
         "id": "a1-mini", "category": "printers", "name": "A1 mini", "spec": "Stampante sola",
@@ -287,17 +290,49 @@
         "jake": {"ean":"6975337036173","mpn":"PF002-M-EU","url":"https://www.3djake.it/bambu-lab/a1-mini"}
       },
       {
+        "id": "a1-mini-combo", "family": "a1-mini", "category": "printers", "name": "A1 mini Combo", "spec": "Stampante con AMS lite",
+        "bambu": {"cents":27900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a1-mini?id=599117891173982220"},
+        "jake": {"mpn":"PF002-M-SA005-EU","ean":"6975337034162","url":"https://www.3djake.it/bambu-lab/a1-mini-combo"},
+        "italia": {"mpn":"PF002-M+SA005-EU","ean":"6975337034162","url":"https://www.3dstoreitalia.com/products/bambu-lab-a1-mini-stampante-3d?variant=49990485606743"}
+      },
+      {
+        "id": "p1s", "family": "p1s", "category": "printers", "name": "P1S", "spec": "Stampante sola",
+        "bambu": {"cents":34900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/p1s?id=739325862157025287"},
+        "jake": {"mpn":"PF001-U-EU","ean":"6975337033134","url":"https://www.3djake.it/bambu-lab/p1s"},
+        "italia": {"mpn":"PF001-U-EU","ean":"6975337033134","url":"https://www.3dstoreitalia.com/products/bambulab-p1s-3d-printer?variant=50055358284119"},
+        "crea": {"mpn":"PF001-U-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1522-3857-bambu-lab-p1s.html#/187-varianti-p1s/335-estensione_garanzia-no"}
+      },
+      {
+        "id": "p1s-ams-combo", "family": "p1s", "category": "printers", "name": "P1S AMS Combo", "spec": "Stampante con AMS",
+        "bambu": {"cents":46900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/p1s?id=739325862157025293"},
+        "jake": {"mpn":"PF001-U+SA001-EU","ean":"6975337033165","url":"https://www.3djake.it/bambu-lab/p1s-combo"},
+        "italia": {"mpn":"PF001-U+SA001-EU","ean":"6975337033165","url":"https://www.3dstoreitalia.com/products/bambulab-p1s-3d-printer?variant=50055358251351"},
+        "crea": {"mpn":"PF001-U+SA001-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1522-3859-bambu-lab-p1s.html#/188-varianti-p1s_combo/335-estensione_garanzia-no"}
+      },
+      {
+        "id": "p1s-ams-2-pro-combo", "family": "p1s", "category": "printers", "name": "P1S AMS 2 Pro Combo", "spec": "Stampante con AMS 2 Pro, buffer e alimentatore",
+        "bambu": {"cents":49900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/p1s?id=739325862161219589"},
+        "italia": {"mpn":"PF001-U+SA007+SA012-EU","ean":"","url":"https://www.3dstoreitalia.com/products/bambulab-p1s-3d-printer?variant=52324077142359"}
+      },
+      {
+        "id": "h3c-combo", "family": "h3c", "category": "printers", "name": "H3C Combo", "spec": "Stampante con AMS 3H",
+        "bambu": {"cents":249900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h3c?id=792545753296838662"},
+        "crea": {"mpn":"PF008-P+SA017-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/2088-4347-bambu-lab-h3c.html#/335-estensione_garanzia-no/429-varianti-h3c_combo"}
+      },
+      {
         "id": "p2s", "family": "p2s", "category": "printers", "name": "P2S", "spec": "Stampante sola",
         "bambu": {"cents":44900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/p2s?id=654444275327889410"},
         "jake": {"ean":"6937285506092","mpn":"PF004-U-EU","url":"https://www.3djake.it/bambu-lab/p2s"},
-        "galaxus": {"id":"63895389","ean":"6937285506092","url":"https://www.galaxus.it/it/s1/product/bambu-lab-p2s-256-x-256-x-256-mm-stampante-3d-63895389"}
+        "galaxus": {"id":"63895389","ean":"6937285506092","url":"https://www.galaxus.it/it/s1/product/bambu-lab-p2s-256-x-256-x-256-mm-stampante-3d-63895389"},
+        "crea": {"mpn":"PF004-U-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1870-3861-bambu-lab-p2s.html#/299-varianti-p2s/335-estensione_garanzia-no"}
       },
       {
         "id": "p2s-combo", "family": "p2s", "category": "printers", "name": "P2S Combo", "spec": "Stampante con AMS 2 Pro",
         "bambu": {"cents":59900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/p2s?id=654444275323695108"},
         "jake": {"ean":"6937285508423","mpn":"PF004-U+SA007-EU","url":"https://www.3djake.it/bambu-lab/p2s-combo"},
         "italia": {"ean":"6937285508423","mpn":"PF004-U+SA007-EU1","url":"https://www.3dstoreitalia.com/products/bambu-lab-p2s-stampante-3d?variant=52074958913879"},
-        "galaxus": {"id":"63895388","ean":"6937285508423","url":"https://www.galaxus.it/it/s1/product/bambu-lab-p2s-combo-256-x-256-x-256-mm-stampante-3d-63895388"}
+        "galaxus": {"id":"63895388","ean":"6937285508423","url":"https://www.galaxus.it/it/s1/product/bambu-lab-p2s-combo-256-x-256-x-256-mm-stampante-3d-63895388"},
+        "crea": {"mpn":"PF004-U+SA007-EU1","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1870-3863-bambu-lab-p2s.html#/300-varianti-p2s_combo/335-estensione_garanzia-no"}
       },
       {
         "id": "x2d-combo", "family": "x2d", "category": "printers", "name": "X2D Combo", "spec": "Stampante con AMS 2 Pro",
@@ -305,51 +340,60 @@
         "jake": {"mpn":"PF004-P+SA007-EU","ean":"6937285508515","url":"https://www.3djake.it/bambu-lab/x2d-combo"},
         "italia": {"mpn":"PF004-P+SA007-EU","ean":"6937285508515","url":"https://www.3dstoreitalia.com/products/bambu-lab-x2d-combo?variant=53328793829719"},
         "ditaly": {"mpn":"PF004-P+SA007-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-x2d-combo/"},
-        "galaxus": {"id":"69464806","ean":"6937285508515","url":"https://www.galaxus.it/it/s1/product/bambu-lab-x2d-combo-256-x-256-x-260-mm-stampante-3d-69464806"}
+        "galaxus": {"id":"69464806","ean":"6937285508515","url":"https://www.galaxus.it/it/s1/product/bambu-lab-x2d-combo-256-x-256-x-260-mm-stampante-3d-69464806"},
+        "crea": {"mpn":"PF004-P+SA007-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1933-3916-bambu-lab-x2d.html#/332-varianti-x2d_combo/335-estensione_garanzia-no"}
       },
       {
         "id": "a2l", "family": "a2l", "category": "printers", "name": "A2L", "spec": "Stampante sola",
         "bambu": {"cents":34900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a2l?id=736783674588553220"},
         "jake": {"mpn":"PF005-L-EU","ean":"6937285513441","url":"https://www.3djake.it/bambu-lab/a2l"},
-        "italia": {"mpn":"PF005-L-EU","ean":"6937285513441","url":"https://www.3dstoreitalia.com/products/bambu-lab-a2l?variant=54786355298647"}
+        "italia": {"mpn":"PF005-L-EU","ean":"6937285513441","url":"https://www.3dstoreitalia.com/products/bambu-lab-a2l?variant=54786355298647"},
+        "crea": {"mpn":"PF005-L-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1972-3989-bambu-lab-a2l.html#/335-estensione_garanzia-no/354-varianti-a2l"}
       },
       {
         "id": "a2l-combo", "family": "a2l", "category": "printers", "name": "A2L Combo", "spec": "Stampante con AMS lite",
         "bambu": {"cents":44900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/a2l?id=736783674588553226"},
         "jake": {"mpn":"PF005-L+SA005-EU","ean":"6937285513403","url":"https://www.3djake.it/bambu-lab/a2l-combo"},
-        "italia": {"mpn":"PF005-L+SA005-EU","ean":"6937285513403","url":"https://www.3dstoreitalia.com/products/bambu-lab-a2l?variant=54786355331415"}
+        "italia": {"mpn":"PF005-L+SA005-EU","ean":"6937285513403","url":"https://www.3dstoreitalia.com/products/bambu-lab-a2l?variant=54786355331415"},
+        "crea": {"mpn":"PF005-L+SA005-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1972-3990-bambu-lab-a2l.html#/335-estensione_garanzia-no/355-varianti-a2l_combo"}
       },
       {
         "id": "p3c-combo", "family": "p3c", "category": "printers", "name": "P3C Combo", "spec": "Stampante con sistema di cambio utensili",
         "bambu": {"cents":114900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/p3c?id=800888325358575616"},
-        "jake": {"mpn":"PF006-P+SA018-EU","ean":"","url":"https://www.3djake.it/bambu-lab/p3c-combo"}
+        "jake": {"mpn":"PF006-P+SA018-EU","ean":"","url":"https://www.3djake.it/bambu-lab/p3c-combo"},
+        "crea": {"mpn":"PF006-P+SA018-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/2114-4500-bambu-lab-p3c.html#/335-estensione_garanzia-no/462-varianti-p3c_combo"}
       },
       {
         "id": "x2d", "family": "x2d", "category": "printers", "name": "X2D", "spec": "Stampante sola",
         "bambu": {"cents":58900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/x2d?id=720057962001530884"},
-        "jake": {"mpn":"PF004-P-EU","ean":"6937285511027","url":"https://www.3djake.it/bambu-lab/x2d"}
+        "jake": {"mpn":"PF004-P-EU","ean":"6937285511027","url":"https://www.3djake.it/bambu-lab/x2d"},
+        "crea": {"mpn":"PF004-P-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1933-4092-bambu-lab-x2d.html#/331-varianti-x2d/335-estensione_garanzia-no"}
       },
       {
         "id": "h2d", "family": "h2d", "category": "printers", "name": "H2D", "spec": "Stampante sola",
         "bambu": {"cents":149900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h2d?id=596571526990503947"},
-        "italia": {"mpn":"PF003-D-EU1","ean":"6937285502865","url":"https://www.3dstoreitalia.com/products/bambulab-stampante-h2d?variant=51536063496535"}
+        "italia": {"mpn":"PF003-D-EU1","ean":"6937285502865","url":"https://www.3dstoreitalia.com/products/bambulab-stampante-h2d?variant=51536063496535"},
+        "crea": {"mpn":"PF003-D-EU1","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1597-3871-bambu-lab-h2d.html#/223-varianti-h2d/335-estensione_garanzia-no"}
       },
       {
         "id": "h2d-combo", "family": "h2d", "category": "printers", "name": "H2D AMS Combo", "spec": "Stampante con AMS 2 Pro",
         "bambu": {"cents":169900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h2d?id=596571526982115329"},
-        "italia": {"mpn":"PF003-D+SA007-EU2","ean":"6937285512307","url":"https://www.3dstoreitalia.com/products/bambulab-stampante-h2d?variant=51536063529303"}
+        "italia": {"mpn":"PF003-D+SA007-EU2","ean":"6937285512307","url":"https://www.3dstoreitalia.com/products/bambulab-stampante-h2d?variant=51536063529303"},
+        "crea": {"mpn":"PF003-D+SA007-EU2","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1597-3873-bambu-lab-h2d.html#/224-varianti-h2d_combo/335-estensione_garanzia-no"}
       },
       {
         "id": "h2d-laser-10w", "family": "h2d", "category": "printers", "name": "H2D Laser Full Combo 10 W", "spec": "Stampante, AMS e modulo laser da 10 W",
         "bambu": {"cents":204900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h2d?id=596571526990503937"},
         "italia": {"mpn":"PF003-M+SA007+SL001-EU","ean":"6937285501288","url":"https://www.3dstoreitalia.com/products/bambulab-stampante-h2d?variant=51536063562071"},
-        "ditaly": {"mpn":"PF003-M+SA007+SL001-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-h2d-laser-full-combo-10w/"}
+        "ditaly": {"mpn":"PF003-M+SA007+SL001-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-h2d-laser-full-combo-10w/"},
+        "crea": {"mpn":"PF003-M+SA007+SL001-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1682-3867-bambu-lab-h2d-laser.html#/225-varianti-h2d_laser_10w/335-estensione_garanzia-no"}
       },
       {
         "id": "h2d-laser-40w", "family": "h2d", "category": "printers", "name": "H2D Laser Full Combo 40 W", "spec": "Stampante, AMS e modulo laser da 40 W",
         "bambu": {"cents":239900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h2d?id=596571526990503942"},
         "italia": {"mpn":"PF003-M+SA007+SL002-EU","ean":"","url":"https://www.3dstoreitalia.com/products/bambulab-stampante-h2d?variant=51536063594839"},
-        "ditaly": {"mpn":"PF003-M+SA007+SL002-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-h2d-laser-full-combo-40w/"}
+        "ditaly": {"mpn":"PF003-M+SA007+SL002-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-h2d-laser-full-combo-40w/"},
+        "crea": {"mpn":"PF003-M+SA007+SL002-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1682-3869-bambu-lab-h2d-laser.html#/226-varianti-h2d_laser_40w/335-estensione_garanzia-no"}
       },
       {
         "id": "h2s", "family": "h2s", "category": "printers", "name": "H2S", "spec": "Stampante sola",
@@ -360,7 +404,8 @@
       {
         "id": "h2s-combo", "family": "h2s", "category": "printers", "name": "H2S AMS Combo", "spec": "Stampante con AMS 2 Pro",
         "bambu": {"cents":119900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h2s?id=636738543243517961"},
-        "italia": {"mpn":"PF003-S+SA007-EU2","ean":"6937285512031","url":"https://www.3dstoreitalia.com/products/bambu-lab-h2s-stampante-3d?variant=51559383073111"}
+        "italia": {"mpn":"PF003-S+SA007-EU2","ean":"6937285512031","url":"https://www.3dstoreitalia.com/products/bambu-lab-h2s-stampante-3d?variant=51559383073111"},
+        "crea": {"mpn":"PF003-S+SA007-EU2","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1731-3901-bambu-lab-h2s.html#/285-varianti-h2s_combo/335-estensione_garanzia-no"}
       },
       {
         "id": "h2s-laser-10w", "family": "h2s", "category": "printers", "name": "H2S Laser Full Combo 10 W", "spec": "Stampante, AMS e modulo laser da 10 W",
@@ -372,7 +417,8 @@
         "id": "h2c-combo", "family": "h2c", "category": "printers", "name": "H2C AMS Combo", "spec": "Stampante con AMS 2 Pro",
         "bambu": {"cents":189900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/h2c?id=666136020008767488"},
         "italia": {"mpn":"PF003-C+SA007-EU","ean":"6937285510235","url":"https://www.3dstoreitalia.com/products/bambu-lab-h2c-combo-stampante-3d?variant=52266991944023"},
-        "ditaly": {"mpn":"PF003-C+SA007-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-h2c-combo-printer/"}
+        "ditaly": {"mpn":"PF003-C+SA007-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-h2c-combo-printer/"},
+        "crea": {"mpn":"PF003-C+SA007-EU","url":"https://www.crea3d.com/it/stampanti-3d-bambu-lab/1887-3887-bambu-lab-h2c.html#/309-varianti-h2c_combo/314-bundle-standard/335-estensione_garanzia-no"}
       },
       {
         "id": "h2c-laser-10w", "family": "h2c", "category": "printers", "name": "H2C Laser Full Combo 10 W", "spec": "Stampante, AMS e modulo laser da 10 W",
@@ -389,12 +435,14 @@
       {
         "id": "pla-refill", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Nero", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43923829129435"},
-        "jake": {"ean":"6975337031178","mpn":"A00-K0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23939"}
+        "jake": {"ean":"6975337031178","mpn":"A00-K0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23939"},
+        "crea": {"mpn":"A00-K0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3326-bambu-pla-basic.html#/28-colore-black/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10300", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Arancione", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327879387"},
-        "jake": {"ean":"6975337030898","mpn":"A00-A0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-orange?sai=23954"}
+        "jake": {"ean":"6975337030898","mpn":"A00-A0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-orange?sai=23954"},
+        "crea": {"mpn":"A00-A0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3623-bambu-pla-basic.html#/30-colore-orange/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10301", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Arancione zucca", "spec": "Refill · 1 kg",
@@ -404,7 +452,8 @@
       {
         "id": "pla-refill-10102", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Argento", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328010459"},
-        "jake": {"ean":"6975337030218","mpn":"A00-D1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-silver?sai=23942"}
+        "jake": {"ean":"6975337030218","mpn":"A00-D1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-silver?sai=23942"},
+        "crea": {"mpn":"A00-D1-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3332-bambu-pla-basic.html#/50-colore-silver/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10201", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Beige", "spec": "Refill · 1 kg",
@@ -414,17 +463,20 @@
       {
         "id": "pla-refill-10100", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Bianco giada", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327846619"},
-        "jake": {"ean":"6975337030164","mpn":"A00-W1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23936"}
+        "jake": {"ean":"6975337030164","mpn":"A00-W1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23936"},
+        "crea": {"mpn":"A00-W1-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3324-bambu-pla-basic.html#/26-colore-white/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10601", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Blu", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327912155"},
-        "jake": {"ean":"6975337032038","mpn":"A00-B9-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-blue?sai=23948"}
+        "jake": {"ean":"6975337032038","mpn":"A00-B9-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-blue?sai=23948"},
+        "crea": {"mpn":"A00-B9-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3811-bambu-pla-basic.html#/31-colore-blue/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10604", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Blu cobalto", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=49636029006172"},
-        "jake": {"ean":"6977252426961","mpn":"A00-B3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cobalt-blue"}
+        "jake": {"ean":"6977252426961","mpn":"A00-B3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cobalt-blue"},
+        "crea": {"mpn":"A00-B3-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3328-bambu-pla-basic.html#/118-peso-1_kg/196-colore-cobalt_blue/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10602", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Blu Grigio", "spec": "Refill · 1 kg",
@@ -439,7 +491,8 @@
       {
         "id": "pla-refill-10603", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Ciano", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794657329500"},
-        "jake": {"ean":"6975337037385","mpn":"A00-B8-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23675"}
+        "jake": {"ean":"6975337037385","mpn":"A00-B8-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23675"},
+        "crea": {"mpn":"A00-B8-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3632-bambu-pla-basic.html#/65-colore-cyan/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10204", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Fucsia", "spec": "Refill · 1 kg",
@@ -449,7 +502,8 @@
       {
         "id": "pla-refill-10400", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Giallo", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328043227"},
-        "jake": {"ean":"6975337030225","mpn":"A00-Y0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-yellow?sai=23951"}
+        "jake": {"ean":"6975337030225","mpn":"A00-Y0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-yellow?sai=23951"},
+        "crea": {"mpn":"A00-Y0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-4378-bambu-pla-basic.html#/33-colore-yellow/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10402", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Giallo girasole", "spec": "Refill · 1 kg",
@@ -459,7 +513,8 @@
       {
         "id": "pla-refill-10103", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Grigio", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911327944923"},
-        "jake": {"ean":"6975337030195","mpn":"A00-D0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23957"}
+        "jake": {"ean":"6975337030195","mpn":"A00-D0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23957"},
+        "crea": {"mpn":"A00-D0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3331-bambu-pla-basic.html#/34-colore-grey/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10104", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Grigio chiaro", "spec": "Refill · 1 kg",
@@ -475,7 +530,8 @@
         "id": "pla-refill-10202", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Magenta", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794655068508"},
         "jake": {"ean":"6975337037392","mpn":"A00-P6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-magenta?sai=23678"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-magenta-refill/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-magenta-refill/"},
+        "crea": {"mpn":"A00-P6-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3624-bambu-pla-basic.html#/35-colore-magenta/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10800", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Marrone", "spec": "Refill · 1 kg",
@@ -495,12 +551,14 @@
       {
         "id": "pla-refill-10203", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Rosa", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328141531"},
-        "jake": {"ean":"6975337030249","mpn":"A00-P1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-pink?sai=23966"}
+        "jake": {"ean":"6975337030249","mpn":"A00-P1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-pink?sai=23966"},
+        "crea": {"mpn":"A00-P1-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-4124-bambu-pla-basic.html#/38-colore-pink/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10200", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Rosso", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=42911328239835"},
-        "jake": {"ean":"6975337030270","mpn":"A00-R0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23945"}
+        "jake": {"ean":"6975337030270","mpn":"A00-R0-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23945"},
+        "crea": {"mpn":"A00-R0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3334-bambu-pla-basic.html#/27-colore-red/118-peso-1_kg/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10205", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Rosso bordeaux", "spec": "Refill · 1 kg",
@@ -515,7 +573,8 @@
       {
         "id": "pla-refill-10501", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Verde bambù", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=47794655461724"},
-        "jake": {"ean":"6975337035817","mpn":"A00-G6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23975"}
+        "jake": {"ean":"6975337035817","mpn":"A00-G6-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23975"},
+        "crea": {"mpn":"A00-G6-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1276-3325-bambu-pla-basic.html#/118-peso-1_kg/164-colore-bambu_green/304-varianti-ricarica"}
       },
       {
         "id": "pla-refill-10503", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Verde brillante", "spec": "Refill · 1 kg",
@@ -542,30 +601,35 @@
         "id": "pla-bobina", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992830017755"},
         "jake": {"ean":"6975337031383","mpn":"A00-K0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-black?sai=23885"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-black/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-black/"},
+        "crea": {"mpn":"A00-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3339-bambu-pla-basic.html#/28-colore-black/118-peso-1_kg/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10100", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Bianco giada", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992829919451"},
         "jake": {"ean":"6975337031024","mpn":"A00-W1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-jade-white?sai=23882"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-jade-white/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-jade-white/"},
+        "crea": {"mpn":"A00-W1-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3337-bambu-pla-basic.html#/26-colore-white/118-peso-1_kg/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10601", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46738546622812"},
-        "jake": {"ean":"6975337032533","mpn":"A00-B9-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-blue?sai=23894"}
+        "jake": {"ean":"6975337032533","mpn":"A00-B9-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-blue?sai=23894"},
+        "crea": {"mpn":"A00-B9-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3346-bambu-pla-basic.html#/31-colore-blue/118-peso-1_kg/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10603", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Ciano", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=54004785217884"},
         "jake": {"ean":"6975337032052","mpn":"A00-B8-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-cyan?sai=23930"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-cyan/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-cyan/"},
+        "crea": {"mpn":"A00-B8-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3347-bambu-pla-basic.html#/65-colore-cyan/118-peso-1_kg/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10103", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Grigio", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46956524241244"},
         "jake": {"ean":"6975337032328","mpn":"A00-D0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-gray?sai=23903"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-gray/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-gray/"},
+        "crea": {"mpn":"A00-D0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3354-bambu-pla-basic.html#/34-colore-grey/118-peso-1_kg/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10802", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Marrone cacao", "spec": "Bobina inclusa · 1 kg",
@@ -577,18 +641,135 @@
         "id": "pla-bobina-10200", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992829952219"},
         "jake": {"ean":"6975337031413","mpn":"A00-R0-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-red?sai=23891"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-red/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-red/"},
+        "crea": {"mpn":"A00-R0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3338-bambu-pla-basic.html#/27-colore-red/118-peso-1_kg/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10501", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde bambù", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=46673378607452"},
         "jake": {"ean":"6975337033684","mpn":"A00-G6-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-bambu-green?sai=23876"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-bambu-green/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-bambu-green/"},
+        "crea": {"mpn":"A00-G6-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1276-3340-bambu-pla-basic.html#/118-peso-1_kg/164-colore-bambu_green/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-bobina-10502", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde vischio", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=599083438524203008"},
         "jake": {"ean":"6975337035046","mpn":"A00-G2-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-mistletoe-green?sai=23879"}
+      },
+      {
+        "id": "pva", "family": "pva", "category": "filament", "name": "PVA", "spec": "Bobina inclusa · 0,5 kg",
+        "bambu": {"cents":2519,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pva?id=47790189281628"},
+        "jake": {"mpn":"S04-Y0-1.75-500-SPL","ean":"6975337036708","url":"https://www.3djake.it/bambu-lab/pva-2"},
+        "crea": {"mpn":"S04-Y0-1.75-500-SPL","url":"https://www.crea3d.com/it/filamenti/1575-bambu-pva-175mm-500g.html"}
+      },
+      {
+        "id": "support-for-pla-petg", "family": "support-for-pla-petg", "category": "filament", "name": "Support for PLA/PETG", "spec": "Bobina inclusa · 0,5 kg",
+        "bambu": {"cents":2219,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/support-for-pla-petg?id=48921550553436"},
+        "jake": {"mpn":"S05-C0-1.75-500-SPL","ean":"6975337038092","url":"https://www.3djake.it/bambu-lab/support-for-pla-petg-nature"},
+        "crea": {"mpn":"S05-C0-1.75-500-SPL","url":"https://www.crea3d.com/it/filamenti/1310-2603-bambu-support-for-pla-petg.html#/91-colore-natural"}
+      },
+      {
+        "id": "support-for-pla-new", "family": "support-for-pla-new", "category": "filament", "name": "Support for PLA", "spec": "Bobina inclusa · 0,5 kg",
+        "bambu": {"cents":1559,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/support-for-pla-new?id=54200625725788"},
+        "jake": {"mpn":"S02-W1-1.75-500-SPL","ean":"6937285500731","url":"https://www.3djake.it/bambu-lab/support-for-pla-white-1"},
+        "crea": {"mpn":"S02-W1-1.75-500-SPL","url":"https://www.crea3d.com/it/filamenti/1671-3087-bambu-support-for-pla-175mm-500g.html#/26-colore-white"}
+      },
+      {
+        "id": "support-for-abs", "family": "support-for-abs", "category": "filament", "name": "Support for ABS", "spec": "Bobina inclusa · 0,5 kg",
+        "bambu": {"cents":1019,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/support-for-abs?id=49063577420124"},
+        "jake": {"mpn":"S06-W0-1.75-500-SPL","ean":"6975337038078","url":"https://www.3djake.it/bambu-lab/support-for-abs"},
+        "crea": {"mpn":"S06-W0-1.75-500-SPL","url":"https://www.crea3d.com/it/filamenti/1506-2609-bambu-support-for-abs.html#/26-colore-white"}
+      },
+      {
+        "id": "pa6-cf-500g", "family": "pa6-cf", "category": "filament", "name": "PA6-CF", "spec": "Bobina inclusa · 0,5 kg", "group": "pa6-cf", "option": "Nero · 0,5 kg",
+        "bambu": {"cents":2699,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pa6-cf?id=47023571468636"},
+        "italia": {"mpn":"N05-K0-1.75-500-SPL","ean":"6975337032977","url":"https://www.3dstoreitalia.com/products/bambulab-pa6-cf-nylon-6-rinforzato-con-fibra-di-carbonio?variant=50163482067287"},
+        "crea": {"mpn":"N05-K0-1.75-500-SPL","url":"https://www.crea3d.com/it/filamenti/1290-2524-bambu-pa6-cf.html#/25-peso-500_g/28-colore-black"}
+      },
+      {
+        "id": "pa6-cf-1kg", "family": "pa6-cf", "category": "filament", "name": "PA6-CF", "spec": "Bobina inclusa · 1 kg", "group": "pa6-cf", "option": "Nero · 1 kg",
+        "bambu": {"cents":4979,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pa6-cf?id=47023571534172"},
+        "jake": {"mpn":"N05-K0-1.75-1000-SPL","ean":"6975337032984","url":"https://www.3djake.it/bambu-lab/pa6-cf-black?sai=23411"},
+        "italia": {"mpn":"N05-K0-1.75-1000-SPL","ean":"6975337032984","url":"https://www.3dstoreitalia.com/products/bambulab-pa6-cf-nylon-6-rinforzato-con-fibra-di-carbonio?variant=50163482100055"},
+        "crea": {"mpn":"N05-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1290-2520-bambu-pa6-cf.html#/28-colore-black/118-peso-1_kg"}
+      },
+      {
+        "id": "paht-cf-500g", "family": "paht-cf", "category": "filament", "name": "PAHT-CF", "spec": "Bobina inclusa · 0,5 kg", "group": "paht-cf", "option": "Nero · 0,5 kg",
+        "bambu": {"cents":3239,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/paht-cf?id=43923846856923"},
+        "jake": {"mpn":"N04-K0-1.75-500-SPL","ean":"6975337031833","url":"https://www.3djake.it/bambu-lab/paht-cf-black"},
+        "italia": {"mpn":"N04-K0-1.75-500-SPL","ean":"6975337031833","url":"https://www.3dstoreitalia.com/products/bambulab-paht-cf-high-temperature-nylon-con-fibra-di-carbonio?variant=50162636063063"},
+        "crea": {"mpn":"N04-K0-1.75-500-SPL","url":"https://www.crea3d.com/it/filamenti/1302-2532-bambu-paht-cf.html#/25-peso-500_g/28-colore-black"}
+      },
+      {
+        "id": "paht-cf-1kg", "family": "paht-cf", "category": "filament", "name": "PAHT-CF", "spec": "Bobina inclusa · 1 kg", "group": "paht-cf", "option": "Nero · 1 kg",
+        "bambu": {"cents":6119,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/paht-cf?id=43923846889691"},
+        "italia": {"mpn":"N04-K0-1.75-1000-SPL","ean":"6975337031840","url":"https://www.3dstoreitalia.com/products/bambulab-paht-cf-high-temperature-nylon-con-fibra-di-carbonio?variant=50397585310039"},
+        "crea": {"mpn":"N04-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1302-2531-bambu-paht-cf.html#/28-colore-black/118-peso-1_kg"}
+      },
+      {
+        "id": "tpu-90a-51105", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Bianco",
+        "bambu": {"cents":2639,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=664621573916450817"},
+        "jake": {"mpn":"U03-W1-1.75-1000-SPL","ean":"6937285500779","url":"https://www.3djake.it/bambu-lab/tpu-90a-white"},
+        "italia": {"mpn":"U03-W1-1.75-1000-SPL","ean":"6937285500779","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-90a?variant=50892695306583"},
+        "crea": {"mpn":"U03-W1-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1623-2953-bambu-tpu-90a-175mm-1kg.html#/26-colore-white"}
+      },
+      {
+        "id": "tpu-90a-51103", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Nero",
+        "bambu": {"cents":2639,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=54085774541148"},
+        "jake": {"mpn":"U03-K0-1.75-1000-SPL","ean":"6977252428408","url":"https://www.3djake.it/bambu-lab/tpu-90a-black"},
+        "italia": {"mpn":"U03-K0-1.75-1000-SPL","ean":"6977252428408","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-90a?variant=50892695273815"},
+        "crea": {"mpn":"U03-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1623-2954-bambu-tpu-90a-175mm-1kg.html#/28-colore-black"}
+      },
+      {
+        "id": "tpu-90a-51800", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Marrone Cacao",
+        "bambu": {"cents":2639,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=682714606946189330"},
+        "italia": {"mpn":"U03-N0-1.75-1000-SPL","ean":"6937285509260","url":"https://www.3dstoreitalia.com/products/bambu-lab-tpu-90a-cocoa-brown-1-kg-u03-n0?variant=54851640000855"}
+      },
+      {
+        "id": "tpu-90a-51106", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Quicksilver",
+        "bambu": {"cents":2639,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=697574082204368897"},
+        "italia": {"mpn":"U03-D0-1.75-1000-SPL","ean":"6937285508843","url":"https://www.3dstoreitalia.com/products/bambu-lab-tpu-90a-quicksilver-1-kg-u03-d0?variant=54851642196311"}
+      },
+      {
+        "id": "tpu-90a-51900", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Frozen",
+        "bambu": {"cents":3779,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=54085774508380"},
+        "jake": {"mpn":"U03-M0-1.75-1000-SPL","ean":"6977252428989","url":"https://www.3djake.it/bambu-lab/tpu-90a-frozen"},
+        "italia": {"mpn":"U03-M0-1.75-1000-SPL","ean":"6977252428989","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-90a?variant=50892695208279"}
+      },
+      {
+        "id": "tpu-90a-51901", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Blaze",
+        "bambu": {"cents":3779,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=54084062511452"},
+        "jake": {"mpn":"U03-M1-1.75-1000-SPL","ean":"6977252429139","url":"https://www.3djake.it/bambu-lab/tpu-90a-blaze"},
+        "italia": {"mpn":"U03-M1-1.75-1000-SPL","ean":"6977252429139","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-90a?variant=50892695241047"}
+      },
+      {
+        "id": "tpu-90a-51700", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Grape Jelly",
+        "bambu": {"cents":2639,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=682714606946189318"},
+        "italia": {"mpn":"U03-P1-1.75-1000-SPL","ean":"6937285508836","url":"https://www.3dstoreitalia.com/products/bambu-lab-tpu-90a-grape-jelly-1-kg-u03-p1?variant=54851641835863"}
+      },
+      {
+        "id": "tpu-90a-51601", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 90A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-90a", "option": "Blu Cristallo",
+        "bambu": {"cents":2639,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=682714606946189324"},
+        "italia": {"mpn":"U03-B1-1.75-1000-SPL","ean":"6937285508850","url":"https://www.3dstoreitalia.com/products/bambu-lab-tpu-90a-crystal-blue-1-kg-u03-b1?variant=54851640656215"}
+      },
+      {
+        "id": "tpu-85a-51107", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 85A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-85a", "option": "Nero",
+        "bambu": {"cents":2879,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=682714606946189336"},
+        "italia": {"mpn":"U04-K0-1.75-1000-SPL","ean":"6937285508867","url":"https://www.3dstoreitalia.com/products/bambu-lab-tpu-85a-black-1-kg-u04-k0?variant=54851636756823"}
+      },
+      {
+        "id": "tpu-85a-51500", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 85A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-85a", "option": "Ciano chiaro",
+        "bambu": {"cents":2879,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=54085774442844"},
+        "jake": {"mpn":"U04-G0-1.75-1000-SPL","ean":"6977252428507","url":"https://www.3djake.it/bambu-lab/tpu-85a-light-cyan"},
+        "italia": {"mpn":"U04-G0-1.75-1000-SPL","ean":"6977252428507","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-85a?variant=50892712083799"},
+        "crea": {"mpn":"U04-G0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1624-2961-bambu-tpu-85a-175mm-1kg.html#/231-colore-light_cyan"}
+      },
+      {
+        "id": "tpu-85a-51305", "family": "tpu-85a-tpu-90a", "category": "filament", "name": "TPU 85A", "spec": "Bobina inclusa · 1 kg", "group": "tpu-85a", "option": "Arancione Neon",
+        "bambu": {"cents":2879,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-85a-tpu-90a?id=669790315686178817"},
+        "jake": {"mpn":"U04-A1-1.75-1000-SPL","ean":"6937285500762","url":"https://www.3djake.it/bambu-lab/tpu-85a-neon-orange"},
+        "italia": {"mpn":"U04-A1-1.75-1000-SPL","ean":"6937285500762","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-85a?variant=50892712116567"},
+        "crea": {"mpn":"U04-A1-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1624-2962-bambu-tpu-85a-175mm-1kg.html#/59-colore-neon_orange"}
       },
       {
         "id": "abs-filament-refill-40102", "family": "abs-filament", "group": "abs-filament-refill", "category": "filament", "name": "ABS refill", "option": "Silver", "spec": "Refill · 1 kg",
@@ -695,7 +876,8 @@
         "id": "abs-gf-bobina-41101", "family": "abs-gf", "group": "abs-gf-bobina", "category": "filament", "name": "ABS-GF con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1919,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/abs-gf?id=48011475911004"},
         "jake": {"mpn":"B50-K0-1.75-1000-SPL","ean":"6975337037293","url":"https://www.3djake.it/bambu-lab/abs-gf-black"},
-        "italia": {"mpn":"B50-K0-1.75-1000-SPL","ean":"6975337037293","url":"https://www.3dstoreitalia.com/products/bambulab-abs-gf?variant=50162487329111"}
+        "italia": {"mpn":"B50-K0-1.75-1000-SPL","ean":"6975337037293","url":"https://www.3dstoreitalia.com/products/bambulab-abs-gf?variant=50162487329111"},
+        "crea": {"mpn":"B50-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1305-2555-bambu-abs-gf.html#/28-colore-black"}
       },
       {
         "id": "asa-filament-bobina-45500", "family": "asa-filament", "group": "asa-filament-bobina", "category": "filament", "name": "ASA con bobina", "option": "Verde", "spec": "Bobina inclusa · 1 kg",
@@ -712,7 +894,8 @@
         "id": "asa-filament-bobina-45600", "family": "asa-filament", "group": "asa-filament-bobina", "category": "filament", "name": "ASA con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1499,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/asa-filament?id=46930444321116"},
         "italia": {"mpn":"B01-B0-1.75-1000-SPL","ean":"6975337032960","url":"https://www.3dstoreitalia.com/products/bambu-abs-copy?variant=50113904968023"},
-        "ditaly": {"mpn":"B01-B0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/asa-bambu-lab/asa-filamento-bambu-lab-colore-blue/"}
+        "ditaly": {"mpn":"B01-B0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/asa-bambu-lab/asa-filamento-bambu-lab-colore-blue/"},
+        "crea": {"mpn":"B01-B0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1306-2564-bambu-asa.html#/31-colore-blue"}
       },
       {
         "id": "asa-filament-bobina-45100", "family": "asa-filament", "group": "asa-filament-bobina", "category": "filament", "name": "ASA con bobina", "option": "Bianco", "spec": "Bobina inclusa · 1 kg",
@@ -758,7 +941,8 @@
         "bambu": {"cents":3599,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-cf?id=43982559412443"},
         "jake": {"mpn":"G50-K0-1.75-1000-SPL","ean":"6975337032243","url":"https://www.3djake.it/bambu-lab/petg-cf-black-1"},
         "italia": {"mpn":"G50-K0-1.75-1000-SPL","ean":"6975337032243","url":"https://www.3dstoreitalia.com/products/bambulab-petg-cf?variant=50155167842647"},
-        "ditaly": {"mpn":"G50-K0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-cf-bambu-lab/petg-cf-filamento-bambu-lab-colore-black/"}
+        "ditaly": {"mpn":"G50-K0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-cf-bambu-lab/petg-cf-filamento-bambu-lab-colore-black/"},
+        "crea": {"mpn":"G50-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1308-2571-bambu-petg-cf.html#/28-colore-black"}
       },
       {
         "id": "petg-cf-bobina-31101", "family": "petg-cf", "group": "petg-cf-bobina", "category": "filament", "name": "PETG-CF con bobina", "option": "Grigio Titanio", "spec": "Bobina inclusa · 1 kg",
@@ -803,7 +987,8 @@
       {
         "id": "pla-cf-bobina-14100", "family": "pla-cf", "group": "pla-cf-bobina", "category": "filament", "name": "PLA-CF con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":2999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-cf?id=43944001994971"},
-        "italia": {"mpn":"A50-K0-1.75-1000-SPL","ean":"6975337031758","url":"https://www.3dstoreitalia.com/products/bambulab-pla-cf?variant=50087329792343"}
+        "italia": {"mpn":"A50-K0-1.75-1000-SPL","ean":"6975337031758","url":"https://www.3dstoreitalia.com/products/bambulab-pla-cf?variant=50087329792343"},
+        "crea": {"mpn":"A50-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1275-2408-bambu-pla-cf.html#/28-colore-black/118-peso-1_kg"}
       },
       {
         "id": "pla-cf-refill-14100", "family": "pla-cf", "group": "pla-cf-refill", "category": "filament", "name": "PLA-CF refill", "option": "Nero", "spec": "Refill · 1 kg",
@@ -864,7 +1049,8 @@
       {
         "id": "pla-silk-upgrade-bobina-13604", "family": "pla-silk-upgrade", "group": "pla-silk-upgrade-bobina", "category": "filament", "name": "PLA Silk+ con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-silk-upgrade?id=53583205695836"},
-        "italia": {"mpn":"A06-B1-1.75-1000-SPL","ean":"6977252427463","url":"https://www.3dstoreitalia.com/products/bambulab-pla-silk?variant=50129497751895"}
+        "italia": {"mpn":"A06-B1-1.75-1000-SPL","ean":"6977252427463","url":"https://www.3dstoreitalia.com/products/bambulab-pla-silk?variant=50129497751895"},
+        "crea": {"mpn":"A06-B1-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1578-2810-bambu-pla-silk-175mm-1kg.html#/31-colore-blue"}
       },
       {
         "id": "pla-silk-upgrade-bobina-13702", "family": "pla-silk-upgrade", "group": "pla-silk-upgrade-bobina", "category": "filament", "name": "PLA Silk+ con bobina", "option": "Viola", "spec": "Bobina inclusa · 1 kg",
@@ -963,7 +1149,8 @@
         "id": "pla-wood-bobina-13107", "family": "pla-wood", "group": "pla-wood-bobina", "category": "filament", "name": "PLA Wood con bobina", "option": "Noce nero", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":2799,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pla-wood?id=53441583055196"},
         "jake": {"mpn":"A16-K0-1.75-1000-SPL","ean":"6977252424769","url":"https://www.3djake.it/bambu-lab/pla-wood-black-walnut"},
-        "italia": {"mpn":"A16-K0-1.75-1000-SPL","ean":"6977252424769","url":"https://www.3dstoreitalia.com/products/pla-wood?variant=50892357861719"}
+        "italia": {"mpn":"A16-K0-1.75-1000-SPL","ean":"6977252424769","url":"https://www.3dstoreitalia.com/products/pla-wood?variant=50892357861719"},
+        "crea": {"mpn":"A16-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1577-2794-bambu-pla-wood-175mm-1kg.html#/201-colore-black_walnut"}
       },
       {
         "id": "pla-wood-bobina-13204", "family": "pla-wood", "group": "pla-wood-bobina", "category": "filament", "name": "PLA Wood con bobina", "option": "Palissandro", "spec": "Bobina inclusa · 1 kg",
@@ -1018,7 +1205,8 @@
         "id": "tpu-95a-hf-bobina-51100", "family": "tpu-95a-hf", "group": "tpu-95a-hf-bobina", "category": "filament", "name": "TPU 95A HF con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":2099,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/tpu-95a-hf?id=47305218687324"},
         "italia": {"mpn":"U00-K0-1.75-1000-SPL","ean":"6975337033493","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-95a-hf?variant=50892756091223"},
-        "ditaly": {"mpn":"U00-K0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/tpu-bambu-lab/tpu-95a-hf-filamento-bambu-lab-colore-black/"}
+        "ditaly": {"mpn":"U00-K0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/tpu-bambu-lab/tpu-95a-hf-filamento-bambu-lab-colore-black/"},
+        "crea": {"mpn":"U00-K0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1538-2674-bambu-tpu-95a-hf.html#/28-colore-black"}
       },
       {
         "id": "tpu-for-ams-bobina-53600", "family": "tpu-for-ams", "group": "tpu-for-ams-bobina", "category": "filament", "name": "TPU for AMS con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
@@ -1049,7 +1237,8 @@
         "id": "tpu-for-ams-bobina-53200", "family": "tpu-for-ams", "group": "tpu-for-ams-bobina", "category": "filament", "name": "TPU for AMS con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":2399,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/tpu-for-ams?id=53421837189468"},
         "jake": {"mpn":"U02-R0-1.75-1000-SPL","ean":"6977252426213","url":"https://www.3djake.it/bambu-lab/tpu-for-ams-red"},
-        "italia": {"mpn":"U02-R0-1.75-1000-SPL","ean":"6977252426213","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-for-ams?variant=50174059217239"}
+        "italia": {"mpn":"U02-R0-1.75-1000-SPL","ean":"6977252426213","url":"https://www.3dstoreitalia.com/products/bambulab-tpu-for-ams?variant=50174059217239"},
+        "crea": {"mpn":"U02-R0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1570-2751-bambu-tpu-for-ams.html#/27-colore-red"}
       },
       {
         "id": "tpu-for-ams-bobina-53500", "family": "tpu-for-ams", "group": "tpu-for-ams-bobina", "category": "filament", "name": "TPU for AMS con bobina", "option": "Verde neon", "spec": "Bobina inclusa · 1 kg",
@@ -1066,7 +1255,8 @@
       {
         "id": "petg-hf-bobina-b0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
         "italia": {"mpn":"G02-B0-1.75-1000-SPL","ean":"6975337038269","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724655959"},
-        "ditaly": {"mpn":"G02-B0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-blue/"}
+        "ditaly": {"mpn":"G02-B0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-blue/"},
+        "crea": {"mpn":"G02-B0-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1537-3395-bambu-petg-hf.html#/31-colore-blue/303-varianti-filamento_bobina"}
       },
       {
         "id": "petg-hf-bobina-r0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
@@ -1122,7 +1312,8 @@
         "id": "petg-basic-bobina-30106", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Bianco", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1899,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440158"},
         "jake": {"ean":"6937285509727","mpn":"G00-W00-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/petg-basic-white-3?sai=42619"},
-        "galaxus": {"id":"69488131","ean":"6937285509727","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-white-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488131"}
+        "galaxus": {"id":"69488131","ean":"6937285509727","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-white-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488131"},
+        "crea": {"mpn":"G00-W00-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1971-3973-bambu-petg-basic-175mm-1kg.html#/26-colore-white/303-varianti-filamento_bobina"}
       },
       {
         "id": "petg-basic-bobina-30604", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Blu Navy", "spec": "Bobina inclusa · 1 kg",
@@ -1145,13 +1336,15 @@
         "id": "petg-basic-bobina-30107", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Grigio", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1899,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440170"},
         "jake": {"ean":"6937285509734","mpn":"G00-D00-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/petg-basic-gray-1?sai=42622"},
-        "galaxus": {"id":"69488128","ean":"6937285509734","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-grey-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488128"}
+        "galaxus": {"id":"69488128","ean":"6937285509734","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-grey-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488128"},
+        "crea": {"mpn":"G00-D00-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1971-3975-bambu-petg-basic-175mm-1kg.html#/34-colore-grey/303-varianti-filamento_bobina"}
       },
       {
         "id": "petg-basic-bobina-30800", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Marrone scuro", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1899,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440218"},
         "jake": {"ean":"6937285510044","mpn":"G00-N00-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/petg-basic-dark-brown?sai=42634"},
-        "galaxus": {"id":"72095473","ean":"6937285510044","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-175-mm-1-kg-con-bobina-riutilizzabile-inclusa-dark-brown-petg-1000-g--72095473"}
+        "galaxus": {"id":"72095473","ean":"6937285510044","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-175-mm-1-kg-con-bobina-riutilizzabile-inclusa-dark-brown-petg-1000-g--72095473"},
+        "crea": {"mpn":"G00-N00-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1971-3983-bambu-petg-basic-175mm-1kg.html#/165-colore-brown/303-varianti-filamento_bobina"}
       },
       {
         "id": "petg-basic-bobina-30108", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Misty Blue", "spec": "Bobina inclusa · 1 kg",
@@ -1163,13 +1356,15 @@
         "bambu": {"cents":1899,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440146"},
         "jake": {"ean":"6937285509710","mpn":"G00-K00-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/petg-basic-black-3?sai=42616"},
         "italia": {"ean":"6937285509710","mpn":"G00-K00-1.75-1000-SPL","url":"https://www.3dstoreitalia.com/products/bambu-lab-petg-basic-black-1kg-g00-k00?variant=54853590679895"},
-        "galaxus": {"id":"72095535","ean":"6937285509710","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-petg-1000-g-175-mm-filamenti-stampa-3d-72095535"}
+        "galaxus": {"id":"72095535","ean":"6937285509710","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-petg-1000-g-175-mm-filamenti-stampa-3d-72095535"},
+        "crea": {"mpn":"G00-K00-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1971-3971-bambu-petg-basic-175mm-1kg.html#/28-colore-black/303-varianti-filamento_bobina"}
       },
       {
         "id": "petg-basic-bobina-30201", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1899,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440182"},
         "jake": {"ean":"6937285509741","mpn":"G00-R00-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/petg-basic-red-3?sai=42625"},
-        "galaxus": {"id":"69488129","ean":"6937285509741","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-red-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488129"}
+        "galaxus": {"id":"69488129","ean":"6937285509741","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-red-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488129"},
+        "crea": {"mpn":"G00-R00-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1971-3977-bambu-petg-basic-175mm-1kg.html#/27-colore-red/303-varianti-filamento_bobina"}
       },
       {
         "id": "petg-basic-bobina-30301", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Arancione", "spec": "Bobina inclusa · 1 kg",
@@ -1212,19 +1407,22 @@
         "id": "petg-basic-refill-30106", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Bianco", "spec": "Refill · 1 kg",
         "bambu": {"cents":1599,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440152"},
         "jake": {"ean":"6937285509895","mpn":"G00-W00-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/petg-basic-white-3?sai=42640"},
-        "galaxus": {"id":"68530508","ean":"6937285509895","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-refill-weiss-175-mm-1000-g-petg-1000-g-175-mm-filamenti-stampa-3d-68530508"}
+        "galaxus": {"id":"68530508","ean":"6937285509895","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-refill-weiss-175-mm-1000-g-petg-1000-g-175-mm-filamenti-stampa-3d-68530508"},
+        "crea": {"mpn":"G00-W00-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1971-3974-bambu-petg-basic-175mm-1kg.html#/26-colore-white/304-varianti-ricarica"}
       },
       {
         "id": "petg-basic-refill-30107", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Grigio", "spec": "Refill · 1 kg",
         "bambu": {"cents":1599,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440164"},
         "jake": {"ean":"6937285509901","mpn":"G00-D00-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/petg-basic-gray-1?sai=42643"},
-        "galaxus": {"id":"72590938","ean":"6937285509901","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-grigio-petg-1000-g-175-mm-filamenti-stampa-3d-72590938"}
+        "galaxus": {"id":"72590938","ean":"6937285509901","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-grigio-petg-1000-g-175-mm-filamenti-stampa-3d-72590938"},
+        "crea": {"mpn":"G00-D00-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1971-3976-bambu-petg-basic-175mm-1kg.html#/34-colore-grey/304-varianti-ricarica"}
       },
       {
         "id": "petg-basic-refill-30800", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Marrone scuro", "spec": "Refill · 1 kg",
         "bambu": {"cents":1599,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440212"},
         "jake": {"ean":"6937285510181","mpn":"G00-N00-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/petg-basic-dark-brown?sai=42655"},
-        "galaxus": {"id":"72095494","ean":"6937285510181","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-marrone-scuro-petg-1000-g-175-mm-filamenti-st-72095494"}
+        "galaxus": {"id":"72095494","ean":"6937285510181","url":"https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-marrone-scuro-petg-1000-g-175-mm-filamenti-st-72095494"},
+        "crea": {"mpn":"G00-N00-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1971-3984-bambu-petg-basic-175mm-1kg.html#/165-colore-brown/304-varianti-ricarica"}
       },
       {
         "id": "petg-basic-refill-30108", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Misty Blue", "spec": "Refill · 1 kg",
@@ -1235,7 +1433,8 @@
         "id": "petg-basic-refill-30105", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Nero", "spec": "Refill · 1 kg",
         "bambu": {"cents":1599,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440140"},
         "jake": {"ean":"6937285509888","mpn":"G00-K00-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/petg-basic-black-3?sai=42637"},
-        "galaxus": {"id":"69487428","ean":"6937285509888","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-refill-petg-1000-g-175-mm-filamenti-stampa-3d-69487428"}
+        "galaxus": {"id":"69487428","ean":"6937285509888","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-refill-petg-1000-g-175-mm-filamenti-stampa-3d-69487428"},
+        "crea": {"mpn":"G00-K00-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1971-3972-bambu-petg-basic-175mm-1kg.html#/28-colore-black/304-varianti-ricarica"}
       },
       {
         "id": "petg-basic-refill-30301", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Arancione", "spec": "Refill · 1 kg",
@@ -1266,7 +1465,8 @@
       {
         "id": "petg-basic-refill-30201", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Rosso", "spec": "Refill · 1 kg",
         "bambu": {"cents":1599,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/petg-basic?id=703100873995440176"},
-        "jake": {"ean":"6937285510143","mpn":"G00-R00-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/petg-basic-red-3?sai=42646"}
+        "jake": {"ean":"6937285510143","mpn":"G00-R00-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/petg-basic-red-3?sai=42646"},
+        "crea": {"mpn":"G00-R00-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1971-3978-bambu-petg-basic-175mm-1kg.html#/27-colore-red/304-varianti-ricarica"}
       },
       {
         "id": "petg-basic-refill-30502", "family": "petg-basic", "group": "petg-basic-refill", "category": "filament", "name": "PETG Basic refill", "option": "Verde", "spec": "Refill · 1 kg",
@@ -1314,20 +1514,23 @@
         "id": "pla-matte-bobina-11102", "family": "pla-matte", "group": "pla-matte-bobina", "category": "filament", "name": "PLA Matte con bobina", "option": "Grigio cenere", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=43992833327323"},
         "jake": {"ean":"6975337031352","mpn":"A01-D3-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-matte-ash-gray?sai=23762"},
-        "italia": {"ean":"6975337031352","mpn":"A01-D3-1.75-1000-SPL","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240061271"}
+        "italia": {"ean":"6975337031352","mpn":"A01-D3-1.75-1000-SPL","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240061271"},
+        "crea": {"mpn":"A01-D3-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1629-3367-bambu-pla-matte-175mm-1kg.html#/238-colore-ash_grey/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-matte-bobina-11200", "family": "pla-matte", "group": "pla-matte-bobina", "category": "filament", "name": "PLA Matte con bobina", "option": "Rosso Scarlatto", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=43992833294555"},
         "jake": {"ean":"6975337031376","mpn":"A01-R1-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-matte-scarlet-red?sai=23768"},
-        "italia": {"ean":"6975337031376","mpn":"A01-R1-1.75-1000-SPL","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240651095"}
+        "italia": {"ean":"6975337031376","mpn":"A01-R1-1.75-1000-SPL","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240651095"},
+        "crea": {"mpn":"A01-R1-1.75-1000-SPL","url":"https://www.crea3d.com/it/filamenti/1629-3371-bambu-pla-matte-175mm-1kg.html#/240-colore-scarlet_red/303-varianti-filamento_bobina"}
       },
       {
         "id": "pla-matte-refill-11101", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Antracite", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=42996742750427"},
         "jake": {"ean":"6975337030102","mpn":"A01-K1-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-matte-charcoal?sai=23810"},
         "italia": {"ean":"6975337030102","mpn":"A01-K1-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241011543"},
-        "galaxus": {"id":"46162442","ean":"6975337030102","url":"https://www.galaxus.it/it/s1/product/bambu-lab-matte-refill-charcoal-pla-1000-g-175-mm-filamenti-stampa-3d-46162442"}
+        "galaxus": {"id":"46162442","ean":"6975337030102","url":"https://www.galaxus.it/it/s1/product/bambu-lab-matte-refill-charcoal-pla-1000-g-175-mm-filamenti-stampa-3d-46162442"},
+        "crea": {"mpn":"A01-K1-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-3625-bambu-pla-matte-175mm-1kg.html#/237-colore-charcoal/304-varianti-ricarica"}
       },
       {
         "id": "pla-matte-refill-11802", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Cioccolato fondente", "spec": "Refill · 1 kg",
@@ -1347,13 +1550,15 @@
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=42996742619355"},
         "jake": {"ean":"6975337030058","mpn":"A01-D3-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-matte-ash-gray?sai=23813"},
         "italia": {"ean":"6975337030058","mpn":"A01-D3-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240094039"},
-        "galaxus": {"id":"52436131","ean":"6975337030058","url":"https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-52436131"}
+        "galaxus": {"id":"52436131","ean":"6975337030058","url":"https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-52436131"},
+        "crea": {"mpn":"A01-D3-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-3365-bambu-pla-matte-175mm-1kg.html#/238-colore-ash_grey/304-varianti-ricarica"}
       },
       {
         "id": "pla-matte-refill-11104", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Grigio Nardo", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=53926028837212"},
         "italia": {"ean":"6977252428200","mpn":"A01-D0-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241535831"},
-        "galaxus": {"id":"54588654","ean":"6977252428200","url":"https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-nardo-gray-175mm-pla-1000-g-175-mm-filamenti-stampa-3d-54588654"}
+        "galaxus": {"id":"54588654","ean":"6977252428200","url":"https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-nardo-gray-175mm-pla-1000-g-175-mm-filamenti-stampa-3d-54588654"},
+        "crea": {"mpn":"A01-D0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-4140-bambu-pla-matte-175mm-1kg.html#/304-varianti-ricarica/389-colore-nardo_gray"}
       },
       {
         "id": "pla-matte-refill-11200", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Rosso Scarlatto", "spec": "Refill · 1 kg",
@@ -1386,7 +1591,8 @@
         "id": "pla-matte-refill-11502", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Verde Mela", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=53926028706140"},
         "italia": {"ean":"6977252427524","mpn":"A01-G0-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241273687"},
-        "galaxus": {"id":"54588652","ean":"6977252427524","url":"https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-apple-green-175mm-pla-1000-g-175-mm-filamenti-stampa-3d-54588652"}
+        "galaxus": {"id":"54588652","ean":"6977252427524","url":"https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-apple-green-175mm-pla-1000-g-175-mm-filamenti-stampa-3d-54588652"},
+        "crea": {"mpn":"A01-G0-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-4134-bambu-pla-matte-175mm-1kg.html#/304-varianti-ricarica/384-colore-apple_green"}
       },
       {
         "id": "pla-matte-refill-11501", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Verde scuro", "spec": "Refill · 1 kg",
@@ -1400,7 +1606,8 @@
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=42996742914267"},
         "jake": {"ean":"6975337030157","mpn":"A01-P4-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-matte-lilac-purple"},
         "italia": {"ean":"6975337030157","mpn":"A01-P4-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240618327"},
-        "galaxus": {"id":"52436151","ean":"6975337030157","url":"https://www.galaxus.it/it/s1/product/bambu-lab-ricarica-pla-opaca-viola-lilla-175-mm-pla-1000-g-175-mm-filamenti-stampa-3d-52436151"}
+        "galaxus": {"id":"52436151","ean":"6975337030157","url":"https://www.galaxus.it/it/s1/product/bambu-lab-ricarica-pla-opaca-viola-lilla-175-mm-pla-1000-g-175-mm-filamenti-stampa-3d-52436151"},
+        "crea": {"mpn":"A01-P4-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-4131-bambu-pla-matte-175mm-1kg.html#/247-colore-lilac_purple/304-varianti-ricarica"}
       },
       {
         "id": "pla-matte-refill-11300", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Arancia Mandarino", "spec": "Refill · 1 kg",
@@ -1417,12 +1624,14 @@
         "id": "pla-matte-refill-11100", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Bianco Avorio", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=42996742586587"},
         "jake": {"ean":"6975337030041","mpn":"A01-W2-1.75-1000-SPLFREE","url":"https://www.3djake.it/bambu-lab/pla-matte-ivory-white?sai=23807"},
-        "italia": {"ean":"6975337030041","mpn":"A01-W2-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079239962967"}
+        "italia": {"ean":"6975337030041","mpn":"A01-W2-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079239962967"},
+        "crea": {"mpn":"A01-W2-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-4379-bambu-pla-matte-175mm-1kg.html#/235-colore-ivory_white/304-varianti-ricarica"}
       },
       {
         "id": "pla-matte-refill-11103", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Bianco osso", "spec": "Refill · 1 kg",
         "bambu": {"cents":1699,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pla-matte?id=53926028607836"},
-        "italia": {"ean":"6977252427012","mpn":"A01-W3-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241077079"}
+        "italia": {"ean":"6977252427012","mpn":"A01-W3-1.75-1000-SPLFREE","url":"https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241077079"},
+        "crea": {"mpn":"A01-W3-1.75-1000-SPLFREE","url":"https://www.crea3d.com/it/filamenti/1629-3364-bambu-pla-matte-175mm-1kg.html#/304-varianti-ricarica/305-colore-bone_white"}
       },
       {
         "id": "pla-matte-refill-11601", "family": "pla-matte", "group": "pla-matte-refill", "category": "filament", "name": "PLA Matte refill", "option": "Blu Ghiaccio", "spec": "Refill · 1 kg",
@@ -1478,7 +1687,8 @@
       {
         "id": "a1-hotend-02-inox", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Inox da 0,2 mm", "spec": "Ricambio originale Bambu Lab",
         "bambu": {"cents":1199,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595674"},
-        "jake": {"ean":"6975337034971","mpn":"FAH018","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23180"}
+        "jake": {"ean":"6975337034971","mpn":"FAH018","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23180"},
+        "crea": {"mpn":"FAH018","url":"https://www.crea3d.com/it/ricambi-bambu-lab/1720-3196-a1-hotend-with-stainless-steel-nozzle.html#/155-ugello-02_mm"}
       },
       {
         "id": "a1-hotend-04-inox", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Inox da 0,4 mm", "spec": "Ricambio originale Bambu Lab",
@@ -1488,7 +1698,8 @@
       {
         "id": "a1-hotend-04-temprato", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Temprato da 0,4 mm", "spec": "Ricambio originale Bambu Lab",
         "bambu": {"cents":1199,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/bambu-hotend-a1-a2?id=737888419389595653"},
-        "jake": {"ean":"6975337034995","mpn":"FAH019","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23171"}
+        "jake": {"ean":"6975337034995","mpn":"FAH019","url":"https://www.3djake.it/bambu-lab/hotend-a1-a2-serie?sai=23171"},
+        "crea": {"mpn":"FAH019","url":"https://www.crea3d.com/it/ricambi-bambu-lab/1719-3193-a1-hotend-with-hardened-steel-nozzle.html#/113-ugello-04_mm"}
       },
       {
         "id": "a1-hotend-06-temprato", "group": "a1-hotend", "category": "accessories", "name": "Hotend A1", "option": "Acciaio Temprato da 0,6 mm", "spec": "Ricambio originale Bambu Lab",
@@ -1504,24 +1715,35 @@
         "id": "ams-ht", "category": "accessories", "name": "AMS HT", "spec": "Unità senza kit",
         "bambu": {"cents":10900,"url":"https://eu.store.bambulab.com/it/products/ams-ht?id=692625462546800651"},
         "jake": {"ean":"6937285502407","mpn":"SA008-EU","url":"https://www.3djake.it/bambu-lab/ams-ht"},
-        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/ricambi/accessori-bambu-lab/bambulab-ams-ht/"}
+        "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/ricambi/accessori-bambu-lab/bambulab-ams-ht/"},
+        "crea": {"mpn":"SA008-EU","url":"https://www.crea3d.com/it/accessori-bambu-lab/1698-3909-bambu-lab-ams-ht.html#/335-estensione_garanzia-no/341-varianti-ams_ht"}
       },
       {
         "id": "ams-2-pro", "family": "ams-2-pro", "category": "accessories", "name": "AMS 2 Pro", "spec": "Unità singola, senza accessori aggiuntivi",
         "bambu": {"cents":21900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/ams-2-pro?id=692954507365048341"},
         "jake": {"mpn":"SA007","ean":"6937285511157","url":"https://www.3djake.it/bambu-lab/ams-2-pro"},
-        "galaxus": {"id":"56948509","ean":"6977252428934","url":"https://www.galaxus.it/it/s1/product/bambu-lab-ams-2-pro-accessori-accessori-3d-56948509"}
+        "galaxus": {"id":"56948509","ean":"6977252428934","url":"https://www.galaxus.it/it/s1/product/bambu-lab-ams-2-pro-accessori-accessori-3d-56948509"},
+        "crea": {"mpn":"SA007-N","url":"https://www.crea3d.com/it/accessori-bambu-lab/1639-3911-bambu-lab-ams-2-pro.html#/335-estensione_garanzia-no/340-varianti-ams_2_pro"}
       },
       {
         "id": "textured-pei-p2s", "family": "bambu-textured-pei-plate", "category": "accessories", "name": "Textured PEI per P2S", "spec": "Piastra ufficiale Bambu Lab · FAP033",
         "bambu": {"cents":3599,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/bambu-textured-pei-plate?id=654583152638226433"},
-        "jake": {"mpn":"FAP033","ean":"6937285506474","url":"https://www.3djake.it/bambu-lab/bambu-textured-pei-plate?sai=40731"}
+        "jake": {"mpn":"FAP033","ean":"6937285506474","url":"https://www.3djake.it/bambu-lab/bambu-textured-pei-plate?sai=40731"},
+        "crea": {"mpn":"FAP033","url":"https://www.crea3d.com/it/ricambi-p2s/1921-textured-pei-plate-p2s.html"}
+      },
+      {
+        "id": "ams-hub-a1", "family": "ams-hub-a1-series", "category": "accessories", "name": "AMS Hub per A1 e A1 mini", "spec": "Adattatore serie A1 · SA013",
+        "bambu": {"cents":2199,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/ams-hub-a1-series?id=654456223710007298"},
+        "jake": {"mpn":"SA013","ean":"6937285508287","url":"https://www.3djake.it/bambu-lab/ams-hub?sai=38797"},
+        "italia": {"mpn":"SA013","ean":"6937285508287","url":"https://www.3dstoreitalia.com/products/ams-hub-a1-series?variant=52723851690327"},
+        "crea": {"mpn":"SA013","url":"https://www.crea3d.com/it/ricambi-bambu-lab/1888-a1-ams-hub.html"}
       },
       {
         "id": "ams-lite", "family": "ams-lite", "category": "accessories", "name": "AMS lite", "spec": "Unità singola per A1 e A2",
         "bambu": {"cents":17900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/ams-lite?id=596570769320755201"},
         "jake": {"mpn":"SA005","ean":"6937285514646","url":"https://www.3djake.it/bambu-lab/ams-lite"},
-        "italia": {"mpn":"SA005","ean":"6975337036593","url":"https://www.3dstoreitalia.com/products/bambu-lab-ams-lite?variant=50283690819927"}
+        "italia": {"mpn":"SA005","ean":"6975337036593","url":"https://www.3dstoreitalia.com/products/bambu-lab-ams-lite?variant=50283690819927"},
+        "crea": {"mpn":"SA005","url":"https://www.crea3d.com/it/accessori-bambu-lab/1654-3905-bambu-lab-ams-lite.html#/335-estensione_garanzia-no/339-varianti-ams_lite"}
       },
       {
         "id": "cool-plate-supertack-p2s", "family": "bambu-cool-plate-supertack", "category": "accessories", "name": "Cool Plate SuperTack per P2S", "spec": "Piastra ufficiale Bambu Lab",
@@ -1551,7 +1773,8 @@
       {
         "id": "s1", "family": "s1", "category": "scanner", "name": "Bambu Lab S1", "spec": "Scanner 3D portatile · DS001-A-EU",
         "bambu": {"cents":169900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/s1?id=802064750165925892"},
-        "jake": {"mpn":"DS001-A-EU","ean":"6937285520067","url":"https://www.3djake.it/bambu-lab/s1-3d-scanner"}
+        "jake": {"mpn":"DS001-A-EU","ean":"6937285520067","url":"https://www.3djake.it/bambu-lab/s1-3d-scanner"},
+        "crea": {"mpn":"DS001-A-EU","url":"https://www.crea3d.com/it/scanner-3d-bambu-lab/2117-bambu-lab-s1.html"}
       }
     ]
   </script>
@@ -1578,11 +1801,12 @@
     const dateTime = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" });
     const romeDay = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Rome" });
     const stockDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    const storeNames = { bambu: "Bambu Lab EU", jake: "3DJake", italia: "3D Store Italia", ditaly: "3DiTALY Shop", galaxus: "Galaxus Italia" };
+    const storeNames = { bambu: "Bambu Lab EU", jake: "3DJake", italia: "3D Store Italia", ditaly: "3DiTALY Shop", galaxus: "Galaxus Italia", crea: "Crea3D" };
     const availability = { in_stock: "Disponibile", out_of_stock: "Esaurito", preorder: "Su ordinazione", unknown: "Disponibilità da verificare" };
     const cataloguePromos = new Map();
     let promoSnapshot = null;
     let updates = {};
+    let updateSources = {};
     let lastPayload = "";
     let payloadDay = "";
     let syncFailed = false;
@@ -1592,13 +1816,25 @@
       const original = product[store] ?? {};
       const latest = updates[store]?.[product.id];
       const observedPrice = Number.isSafeInteger(latest?.cents) && latest.cents > 0;
-      const noLongerOffered = store === "galaxus" && latest?.cents === null && latest.availability === "out_of_stock";
+      const noLongerOffered = latest?.cents === null && latest.availability === "out_of_stock" &&
+        (latest.removed === true || store === "galaxus");
       if ((!observedPrice && !noLongerOffered) ||
           !Object.hasOwn(availability, latest.availability) || !Number.isFinite(Date.parse(latest.observedAt)) ||
-          (store === "jake" && !Object.hasOwn(latest, "shipping"))) {
-        return { ...original, availability: original.availability ?? (store === "bambu" ? "in_stock" : "unknown") };
+          (store === "jake" && !noLongerOffered && !Object.hasOwn(latest, "shipping"))) {
+        return { ...original, store, availability: original.availability ?? (store === "bambu" ? "in_stock" : "unknown") };
       }
-      return { ...original, ...latest };
+      return { ...original, ...latest, store };
+    }
+
+    function observationMarkup(store, observedAt, fallback = "") {
+      const observed = Date.parse(observedAt);
+      const source = updateSources[store];
+      const checked = Date.parse(source?.checkedAt);
+      const failed = (source?.status === "partial" || source?.status === "error") &&
+        Number.isFinite(checked) && (!Number.isFinite(observed) || observed < checked);
+      const date = Number.isFinite(observed) ? "Rilevato " + dateTime.format(new Date(observed)) : fallback;
+      const notice = failed ? '<span class="read-failed">Ultima rilevazione non riuscita</span>' : "";
+      return [date, notice].filter(Boolean).join(" · ");
     }
 
     function currentPromo(id, cents) {
@@ -1676,9 +1912,23 @@
       return Number.isSafeInteger(offer.subtotal) && offer.subtotal > 0;
     }
 
+    function calculateCrea(product, quantity) {
+      const offer = currentOffer(product, "crea");
+      const tier = (offer.tiers ?? []).findLast(([minimum]) => quantity >= minimum);
+      const net = Number.isSafeInteger(offer.netCents) ? offer.netCents * quantity * (100 - (tier?.[1] ?? 0)) / 100 : null;
+      const vat = (100 + offer.vatPercent) / 100;
+      const subtotal = net === null ? null : Math.round(net * vat);
+      const minimum = offer.shipping?.minimumNetCents;
+      const shipping = net !== null && minimum > 0 && net >= minimum ? 0 : null;
+      const minimumOrder = net !== null && minimum > net ? Math.round(minimum * vat) : null;
+      const volumeLabel = tier ? `<p class="volume-promo">Sconto quantità −${tier[1]}% da ${tier[0]} pezzi</p>` : "";
+      return { ...offer, shop: storeNames.crea, subtotal, shipping, total: shipping === null ? null : subtotal,
+        unmatched: !product.crea, minimumOrder, volumeLabel };
+    }
+
     function calculateRetailers(product, quantity) {
       return [calculateJake(product, quantity), calculateItalia(product, quantity),
-        calculateDiTaly(product, quantity), calculateGalaxus(product, quantity)]
+        calculateDiTaly(product, quantity), calculateGalaxus(product, quantity), calculateCrea(product, quantity)]
         .filter(offer => !offer.unmatched && hasPrice(offer));
     }
 
@@ -1686,6 +1936,7 @@
       const shop = storeNames.bambu;
       const filament = product.category === "filament";
       const bambu = currentOffer(product, "bambu");
+      if (!Number.isSafeInteger(bambu.cents) || bambu.cents <= 0) return { ...bambu, shop, subtotal: null, shipping: null, total: null };
       const url = new URL(bambu.url);
       const id = url.searchParams.get("id");
       const slug = url.pathname.split("/").at(-1);
@@ -1725,11 +1976,12 @@
       const showRestock = (offer.availability === "preorder" || offer.availability === "out_of_stock") &&
         /^\d{4}-\d{2}-\d{2}$/.test(restock ?? "") && restock >= romeDay.format(new Date()) &&
         Number.isFinite(Date.parse(restock));
-      const shipping = offer.belowMinimum ? "Ordine minimo " + offer.minimum + " pezzi" :
+      const shipping = offer.minimumOrder ? "Ordine minimo " + price(offer.minimumOrder) + " IVA inclusa" :
+        offer.belowMinimum ? "Ordine minimo " + offer.minimum + " pezzi" :
         offer.shipping === null ? "Spedizione da verificare" :
         offer.shipping === 0 ? "Spedizione gratis" + (offer.freeUntil ? " fino al " + offer.freeUntil.split("-").reverse().join("/") : "")
           : price(offer.shipping) + " sped.";
-      const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt)) : "Dati iniziali";
+      const observed = observationMarkup(offer.store, offer.observedAt, "Dati iniziali");
       return `<div class="offer${cheapest ? " best" : ""}">
         ${offerShopMarkup(offer.shop, cheapest)}
         <p class="total">${offerPriceMarkup(offer.subtotal, offer.total)}</p>
@@ -1805,6 +2057,7 @@
       const offers = calculate(product, clamped);
       const totals = offers.map(offer =>
         offer.total !== null ? `Totale ${offer.shop} ${price(offer.total)}`
+          : offer.minimumOrder ? `${offer.shop} ${price(offer.subtotal)}, ordine minimo ${price(offer.minimumOrder)}`
           : `${offer.shop} ${price(offer.subtotal)}, spedizione da verificare`);
       announcement.textContent = `${product.name}, ${clamped}. ${totals.join(". ")}.`;
     }
@@ -1861,7 +2114,7 @@
         const source = sources[key];
         const date = source?.checkedAt && Number.isFinite(Date.parse(source.checkedAt))
           ? " (" + dateTime.format(new Date(source.checkedAt)) + ")" : "";
-        const coverage = (key === "ditaly" || key === "galaxus") && Number.isInteger(source?.expected)
+        const coverage = (key === "ditaly" || key === "galaxus" || key === "crea") && Number.isInteger(source?.expected)
           ? " · " + source.matched + "/" + source.expected + " schede abbinate aggiornate" : "";
         element.textContent = name + " · " + (messages[source?.status] ?? "in attesa") + coverage + date;
         return element;
@@ -1884,6 +2137,7 @@
         payloadDay = today;
         syncFailed = false;
         updates = data.offers;
+        updateSources = data.sources;
         if (typeof data.featured?.name === "string" && typeof data.featured.image === "string" &&
             data.featured.image.startsWith("https://store.bblcdn.eu/")) {
           const image = document.querySelector("#featured-image");
@@ -2012,7 +2266,7 @@
       const postage = subtotal === null ? "" : shipping === null ? "Spedizione da verificare" :
         price(subtotal) + " merce · " + (shipping === 0 ? "Spedizione gratis" : price(shipping) + " sped.");
       const matched = comparisonVariants.get(variant?.id);
-      const timestamp = Number.isFinite(Date.parse(observedAt)) ? dateTime.format(new Date(observedAt)) : null;
+      const observed = observationMarkup(matched ? "bambu" : null, observedAt);
       const priceClass = comparisonPricing ? "total" : "inventory-price";
       return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
         ${postage ? `<p class="${comparisonPricing ? "breakdown" : "observed"}">${postage}</p>` : ""}
@@ -2023,7 +2277,7 @@
           <a class="shop-link" href="${escapeHTML(target.href)}" target="_blank" rel="noopener noreferrer">Vedi in negozio</a>
           ${matched ? `<a class="shop-link" data-compare="${matched.id}" href="#${matched.group ?? matched.id}-title">Confronta i negozi</a>` : ""}
         </div>
-        ${timestamp ? `<p class="observed">Rilevato ${timestamp}</p>` : ""}`;
+        ${observed ? `<p class="observed">${observed}</p>` : ""}`;
     }
 
     function chooseVariant(item, words = []) {

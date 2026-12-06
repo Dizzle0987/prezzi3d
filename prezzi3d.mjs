@@ -7,6 +7,8 @@ import { syncJake } from "./3djake.mjs";
 import { storeItaliaPage, syncStoreItalia } from "./3dstoreitalia.mjs";
 import { syncDiTaly } from "./3ditalyshop.mjs";
 import { syncGalaxus } from "./galaxus.mjs";
+import { syncCrea } from "./crea3d.mjs";
+import { removedOffer } from "./offerta-rimossa.mjs";
 
 const page = fileURLToPath(new URL("./prezzi3d.html", import.meta.url));
 const initialOffers = fileURLToPath(new URL("./offerte.json", import.meta.url));
@@ -17,7 +19,7 @@ const refreshInterval = 6 * 60 * 60 * 1000;
 const maxPageBytes = 8 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
 const galaxusWorker = "https://prezzi3d-galaxus-prova.patric-0587.workers.dev";
-const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"], ["galaxus", "Galaxus Italia"]];
+const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"], ["galaxus", "Galaxus Italia"], ["crea", "Crea3D"]];
 const staticTypes = new Map([
   ["/catalogo.json", "application/json; charset=utf-8"],
   ["/promozioni.json", "application/json; charset=utf-8"],
@@ -73,13 +75,13 @@ async function download(url, accept, limit, expectedOrigin, requestAgent = userA
     headers: { ...(requestAgent ? { "user-agent": requestAgent } : {}), accept, "accept-language": "it-IT,it;q=0.9" },
     signal: AbortSignal.timeout(25000)
   });
+  if (expectedOrigin && URL.parse(response.url)?.origin !== expectedOrigin) {
+    throw new Error("Mercato diverso da quello richiesto");
+  }
   if (!response.ok || !response.body) {
     const error = new Error("Risorsa irraggiungibile");
     error.status = response.status;
     throw error;
-  }
-  if (expectedOrigin && new URL(response.url).origin !== expectedOrigin) {
-    throw new Error("Mercato diverso da quello richiesto");
   }
   const chunks = [];
   let bytes = 0;
@@ -144,6 +146,8 @@ async function syncBambu(products) {
         if (variants.has(sku)) updates[id] = variants.get(sku);
       }
     } catch (error) {
+      const removed = removedOffer(error);
+      if (removed) for (const {id} of group) updates[id] = removed;
       const code = error.status ? `HTTP ${error.status}` : error.cause?.code ?? error.message;
       console.warn(`Bambu Lab EU  ${new URL(url).pathname}  ${code}`);
     }
@@ -210,7 +214,8 @@ async function refresh(state, products) {
     ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
     ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
     ["ditaly", products => syncDiTaly(products, publicPage, readStoreJSON, checkedPrice, stock), products.filter(product => product.ditaly)],
-    ["galaxus", products => syncGalaxus(products, galaxusPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)]
+    ["galaxus", products => syncGalaxus(products, galaxusPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)],
+    ["crea", products => syncCrea(products, publicPage, checkedPrice, stock), products.filter(product => product.crea)]
   ];
   const outcomes = await Promise.allSettled([...sources.map(([, sync, targets]) => sync(targets)), syncFeatured()]);
   const next = structuredClone(state);
@@ -221,7 +226,7 @@ async function refresh(state, products) {
     const checkedAt = new Date().toISOString();
     const entries = result.status === "fulfilled" ? Object.entries(result.value) : [];
     const complete = entries.length === targets.length && entries.every(([, offer]) =>
-      key === "jake" ? offer.shipping : key !== "galaxus" || offer.availability === "out_of_stock" || offer.shipping);
+      key === "jake" ? offer.removed || offer.shipping : key !== "galaxus" || offer.availability === "out_of_stock" || offer.shipping);
     next.sources[key] = { status: complete ? "ok" : entries.length ? "partial" : "error", checkedAt, matched: entries.length, expected: targets.length };
     for (const [id, offer] of entries) next.offers[key][id] = { ...offer, observedAt: checkedAt };
   }
