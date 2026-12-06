@@ -20,12 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: Recupera l'ultima rilevazione
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .price-cache
           key: prezzi3d-catalogo-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -55,7 +55,7 @@ jobs:
             echo "::warning::Rilevazione incompleta. Il portale mostrerà gli ultimi dati validi e lo stato delle fonti."
           fi
       - name: Salva i dati per la prossima esecuzione
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .price-cache
           key: prezzi3d-catalogo-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -68,7 +68,7 @@ jobs:
           cp promozioni.json _site/promozioni.json
           cp manifest.webmanifest service-worker.js installazione.js logo-prezzi3d*.png _site/
       - name: Carica il portale
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -86,4 +86,4 @@ jobs:
     steps:
       - name: Pubblica il portale
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
