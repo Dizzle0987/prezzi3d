@@ -9,6 +9,13 @@ const origin = "https://eu.store.bambulab.com";
 const dataFile = resolve(process.env.PREZZI3D_CATALOG_FILE || fileURLToPath(new URL("./catalogo.json", import.meta.url)));
 const headers = { "accept-language": "it-IT,it;q=0.9", "user-agent": "Prezzi3D/0.3 (Italian product comparison)" };
 const maxPageBytes = 6 * 1024 * 1024;
+const acceptXML = "application/xml, text/xml;q=0.9";
+
+function europeanURL(value) {
+  const url = new URL(value, origin);
+  url.searchParams.set("skr", "yes");
+  return url;
+}
 
 function locations(xml) {
   return [...xml.matchAll(/<loc>\s*([^<>]+?)\s*<\/loc>/g)].map(([, value]) => value.replaceAll("&amp;", "&"));
@@ -28,7 +35,7 @@ function italianSlugs(xml) {
 async function fetchStore(url, accept) {
   const response = await fetch(url, { headers: { ...headers, accept }, signal: AbortSignal.timeout(18000) });
   if (!response.ok || new URL(response.url).origin !== origin) {
-    const error = new Error("Risposta non utilizzabile dallo store UE");
+    const error = new Error(response.ok ? "Risposta di un mercato diverso da UE" : "HTTP " + response.status);
     error.status = response.status;
     throw error;
   }
@@ -36,7 +43,7 @@ async function fetchStore(url, accept) {
 }
 
 async function discover() {
-  const index = await fetchStore(origin + "/sitemap.xml", "application/xml");
+  const index = await fetchStore(europeanURL("/sitemap.xml"), acceptXML);
   const feeds = locations(await index.text()).filter(value => {
     const url = URL.parse(value);
     return url?.origin === origin && /^\/sitemap_products(?:_\d+)?\.xml$/.test(url.pathname);
@@ -44,7 +51,7 @@ async function discover() {
   if (!feeds.length) throw new Error("Sitemap prodotti assente");
   const results = new Set();
   for (const url of feeds) {
-    const sitemap = await fetchStore(url, "application/xml");
+    const sitemap = await fetchStore(europeanURL(url), acceptXML);
     for (const slug of italianSlugs(await sitemap.text())) results.add(slug);
   }
   if (!results.size) throw new Error("Sitemap senza prodotti italiani");
@@ -104,8 +111,7 @@ function parseProduct(html, slug) {
 }
 
 async function fetchProduct(slug) {
-  const url = new URL("/it/products/" + slug, origin);
-  url.searchParams.set("skr", "yes");
+  const url = europeanURL("/it/products/" + slug);
   const response = await fetchStore(url, "text/html");
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -160,15 +166,20 @@ async function updateCatalog(file) {
   const previous = await previousData(file);
   const startedAt = new Date().toISOString();
   let slugs;
+  let discoveryFailed = false;
   try {
     slugs = await discover();
     if (previous.items.length && slugs.length < previous.items.length * 0.75) {
       throw new Error("Sitemap insolitamente ridotta");
     }
   } catch (error) {
-    console.warn("Sitemap UE non disponibile. Conservato il catalogo precedente.");
-    await atomicSave({ ...previous, status: "error", checkedAt: startedAt }, file);
-    return 1;
+    discoveryFailed = true;
+    console.warn("Sitemap UE non disponibile (" + (error.cause?.code ?? error.message) + "). Uso l’indice precedente.");
+    if (!previous.items.length) {
+      await atomicSave({ ...previous, status: "error", checkedAt: startedAt }, file);
+      return 1;
+    }
+    slugs = previous.items.map(item => item.slug);
   }
 
   const previousItems = new Map(previous.items.map(item => [item.slug, item]));
@@ -227,10 +238,10 @@ async function updateCatalog(file) {
   await Promise.all(Array.from({ length: 4 }, worker));
   const visible = items.filter(item => !item.removed);
   const withData = visible.filter(item => item.variants.length);
-  const status = errors || limited || unresolved ? (updated ? "partial" : "error") : "ok";
+  const status = discoveryFailed || errors || limited || unresolved ? (updated ? "partial" : "error") : "ok";
   await atomicSave({
     version: 1, status, checkedAt: new Date().toISOString(), indexed: slugs.length,
-    updated, unresolved, errors, notFound, stopped: limited, items: visible
+    updated, unresolved, errors, notFound, stopped: limited, discoveryFailed, items: visible
   }, file);
   console.log(`Catalogo UE: ${visible.length} schede, ${withData.reduce((count, item) => count + item.variants.length, 0)} varianti, ${updated} schede aggiornate, ${unresolved} senza dati strutturati, ${errors} errori, ${notFound} rimosse.`);
   return status === "ok" ? 0 : 1;
