@@ -49,8 +49,9 @@
     section { margin-top: 2.2rem; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
     .section-head h2 { margin: 0; font-size: clamp(1.7rem, 2.8vw, 2.35rem); line-height: 1.08; letter-spacing: -.055em; }
-    .section-head p { margin: 0; color: var(--muted); font-size: .875rem; }
     .sync { margin: -.25rem 0 1rem; color: var(--muted); font-size: .875rem; }
+    .sync summary { width: fit-content; cursor: pointer; }
+    .sync p { margin: .45rem 0 0; }
     .sync span + span::before { content: " · "; }
     .toolbar { display: flex; gap: .85rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: .85rem; }
     .filters { display: flex; flex-wrap: wrap; gap: .42rem; }
@@ -153,7 +154,6 @@
       .hero figure::before { width: 215px; }
       .hero figure::after { width: 175px; }
       .section-head { display: block; }
-      .section-head p { margin-top: .32rem; }
       .sync span { display: block; }
       .sync span + span::before { content: none; }
       .product { padding: .55rem; }
@@ -224,9 +224,11 @@
     <section id="confronto" aria-labelledby="catalogue-title">
       <div class="section-head">
         <h2 id="catalogue-title">Confronto tra negozi</h2>
-        <p id="catalogue-date">Dati del <time datetime="2026-12-06">6 dicembre 2026</time></p>
       </div>
-      <p class="sync" id="sync-status" role="status">Visualizzazione dei dati del pilota.</p>
+      <details class="sync">
+        <summary>Rilevazioni per negozio</summary>
+        <p id="sync-status" role="status">Visualizzazione dei dati del pilota.</p>
+      </details>
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Filtra per categoria">
           <button type="button" class="filter" data-category="all" aria-pressed="true">Tutti</button>
@@ -991,7 +993,6 @@
     const announcement = document.querySelector("#announcement");
     const filters = document.querySelector(".filters");
     const syncStatus = document.querySelector("#sync-status");
-    const catalogueDate = document.querySelector("#catalogue-date");
     const dateTime = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" });
     const romeDay = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Rome" });
     const storeNames = { bambu: "Bambu Lab EU", jake: "3DJake", italia: "3D Store Italia", ditaly: "3DiTALY Shop", galaxus: "Galaxus Italia" };
@@ -1289,7 +1290,6 @@
           image.alt = data.featured.name;
           document.querySelector("#featured-name").textContent = data.featured.name;
         }
-        catalogueDate.textContent = "Rilevazioni per negozio";
         showSyncStatus(data.sources);
         for (const row of catalogue.querySelectorAll("[data-product]")) {
           const product = products.find(item => item.id === row.dataset.product);
