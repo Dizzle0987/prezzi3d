@@ -1,5 +1,12 @@
 const origin = "https://www.3djake.it";
 const shippingURL = origin + "/info/spedizione-consegna-ordine";
+const italianMonths = [
+  "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+  "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"
+];
+const romeDay = new Intl.DateTimeFormat("sv-SE", {
+  year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Rome"
+});
 
 function cents(value) {
   const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(String(value ?? "").trim());
@@ -10,6 +17,22 @@ function cents(value) {
 
 function plainText(html) {
   return html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function restockDate(html) {
+  const notice = html.match(/<p\b[^>]*\bclass="[^"]*\bp-delivery__stock\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1];
+  if (!notice) return null;
+  const match = /^In magazzino dal giorno (\d{1,2}) ([a-z]+)(?: (\d{4}))?$/i.exec(plainText(notice));
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = italianMonths.indexOf(match[2].toLowerCase()) + 1;
+  if (!month || day < 1 || day > 31) return null;
+  const today = romeDay.format(new Date());
+  const monthDay = `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const year = match[3] ?? Number(today.slice(0, 4)) + Number(monthDay < today.slice(5));
+  const date = `${year}-${monthDay}`;
+  const parsed = new Date(`${date}T00:00:00.000Z`);
+  return date >= today && Number.isFinite(parsed.getTime()) && parsed.getUTCDate() === day ? date : null;
 }
 
 export function readJakeTariff(html) {
@@ -43,7 +66,8 @@ export function readJakeOffer(html, expected, tariff, stock) {
     const expectedRate = tariff && extra !== null ? (price >= tariff.freeFrom ? 0 : tariff.standard) + extra : null;
     const shipping = expectedRate !== null && details?.shippingDestination?.addressCountry === "IT" &&
       rate?.currency === "EUR" && cents(rate.value) === expectedRate ? { ...tariff, surcharge: extra } : null;
-    return { cents: price, availability, shipping };
+    const restock = availability === "preorder" || availability === "out_of_stock" ? restockDate(html) : null;
+    return { cents: price, availability, shipping, ...(restock ? { restockDate: restock } : {}) };
   }
   return null;
 }

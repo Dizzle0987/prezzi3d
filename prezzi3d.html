@@ -996,6 +996,7 @@
     const syncStatus = document.querySelector("#sync-status");
     const dateTime = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" });
     const romeDay = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Rome" });
+    const stockDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     const storeNames = { bambu: "Bambu Lab EU", jake: "3DJake", italia: "3D Store Italia", ditaly: "3DiTALY Shop", galaxus: "Galaxus Italia" };
     const availability = { in_stock: "Disponibile", out_of_stock: "Esaurito", preorder: "Su ordinazione", unknown: "Disponibilità da verificare" };
     const cataloguePromos = new Map();
@@ -1129,6 +1130,10 @@
 
     function offerMarkup(offer, cheapest, name) {
       const status = availability[offer.availability];
+      const restock = offer.restockDate;
+      const showRestock = (offer.availability === "preorder" || offer.availability === "out_of_stock") &&
+        /^\d{4}-\d{2}-\d{2}$/.test(restock ?? "") && restock >= romeDay.format(new Date()) &&
+        Number.isFinite(Date.parse(restock));
       const shipping = offer.belowMinimum ? "Ordine minimo " + offer.minimum + " pezzi" :
         offer.shipping === null ? "Spedizione da verificare" :
         offer.shipping === 0 ? "Spedizione gratis" + (offer.freeUntil ? " fino al " + offer.freeUntil.split("-").reverse().join("/") : "")
@@ -1141,6 +1146,7 @@
         <p class="total${offer.subtotal === null ? " price-unavailable" : ""}">${offerPriceMarkup(offer.subtotal, offer.total, missingPrice)}</p>
         ${offer.subtotal === null ? "" : `<p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>`}
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
+        ${showRestock ? `<p class="observed">Rientro previsto dal <time datetime="${restock}">${stockDate.format(new Date(restock))}</time></p>` : ""}
         ${offer.volumeLabel ?? ""}
         ${offer.checkTiers ? '<p class="observed">Sconti quantità da verificare in negozio</p>' : ''}
         ${offer.url ? `<a class="shop-link" href="${escapeHTML(offer.url)}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${escapeHTML(name)} su ${offer.shop}">Vedi in negozio</a>` : ""}
