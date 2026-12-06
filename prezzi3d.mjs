@@ -274,18 +274,16 @@ async function refresh(state, products) {
     if (key === "bambu" && catalogueSnapshot && result.status === "fulfilled") {
       const {updates,source} = result.value;
       Object.assign(next.offers.bambu, updates);
-      if (process.env.GITHUB_EVENT_NAME === "push" && next.sources.bambu.checkedAt) {
-        next.sources.bambu = { ...next.sources.bambu, expected: targets.length };
-      } else {
-        next.sources.bambu = source;
-      }
+      next.sources.bambu = source;
       continue;
     }
     const checkedAt = new Date().toISOString();
     const entries = result.status === "fulfilled" ? Object.entries(result.value) : [];
-    const complete = entries.length === targets.length && entries.every(([, offer]) =>
-      key === "jake" ? offer.removed || offer.shipping : key !== "galaxus" || offer.availability === "out_of_stock" || offer.shipping);
-    next.sources[key] = { status: complete ? "ok" : entries.length ? "partial" : "error", checkedAt, matched: entries.length, expected: targets.length };
+    const complete = entries.length === targets.length;
+    const shippingUnverified = entries.filter(([, offer]) => !offer.removed && !offer.shipping &&
+      (key === "jake" || (key === "galaxus" && offer.availability !== "out_of_stock"))).length;
+    next.sources[key] = { status: complete ? "ok" : entries.length ? "partial" : "error",
+      checkedAt, matched: entries.length, expected: targets.length, ...(shippingUnverified ? { shippingUnverified } : {}) };
     for (const [id, offer] of entries) next.offers[key][id] = { ...offer, observedAt: checkedAt };
   }
   await saveCache(next);
@@ -300,7 +298,8 @@ function printReport(state) {
       error: "aggiornamento non riuscito"
     };
     const source = state.sources[key];
-    console.log(`${name}  ${descriptions[source.status]} (${source.matched}/${source.expected})`);
+    const shipping = source.shippingUnverified ? ` · spedizione da verificare per ${source.shippingUnverified} schede` : "";
+    console.log(`${name}  ${descriptions[source.status]} (${source.matched}/${source.expected})${shipping}`);
   }
 }
 

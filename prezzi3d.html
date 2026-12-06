@@ -7087,7 +7087,10 @@
           ? " (" + dateTime.format(new Date(source.checkedAt)) + ")" : "";
         const coverage = (key === "ditaly" || key === "galaxus" || key === "crea") && Number.isInteger(source?.expected)
           ? " · " + source.matched + "/" + source.expected + " schede abbinate aggiornate" : "";
-        element.textContent = name + " · " + (messages[source?.status] ?? "in attesa") + coverage + date;
+        const shipping = source?.shippingUnverified > 0
+          ? " · Spedizione da verificare per " + source.shippingUnverified + (source.shippingUnverified === 1 ? " scheda" : " schede")
+          : "";
+        element.textContent = name + " · " + (messages[source?.status] ?? "in attesa") + coverage + date + shipping;
         return element;
       });
       syncStatus.replaceChildren(...parts);
