@@ -9,6 +9,8 @@ const origin = "https://eu.store.bambulab.com";
 const dataFile = resolve(process.env.PREZZI3D_CATALOG_FILE || fileURLToPath(new URL("./catalogo.json", import.meta.url)));
 const headers = { "accept-language": "it-IT,it;q=0.9", "user-agent": "Prezzi3D/0.3 (Italian product comparison)" };
 const maxPageBytes = 6 * 1024 * 1024;
+const initialInterval = 2500;
+const maxRunTime = 115 * 60 * 1000;
 const acceptXML = "application/xml, text/xml;q=0.9";
 
 function europeanURL(value) {
@@ -37,6 +39,7 @@ async function fetchStore(url, accept) {
   if (!response.ok || new URL(response.url).origin !== origin) {
     const error = new Error(response.ok ? "Risposta di un mercato diverso da UE" : "HTTP " + response.status);
     error.status = response.status;
+    error.retryAfter = response.headers.get("retry-after");
     throw error;
   }
   return response;
@@ -142,6 +145,13 @@ function placeholder(slug) {
   return { slug, name, category: classify(slug, name), image: null, variants: [] };
 }
 
+function retryDelay(retryAfter) {
+  const parsed = /^\d+$/.test(retryAfter ?? "")
+    ? Number(retryAfter) * 1000
+    : Date.parse(retryAfter ?? "") - Date.now();
+  return Number.isFinite(parsed) ? Math.max(1000, parsed) : 60000;
+}
+
 async function atomicSave(data, file) {
   const temp = file + "." + randomUUID() + ".tmp";
   try {
@@ -186,8 +196,9 @@ async function updateCatalog(file) {
   const items = slugs.map(slug => previousItems.get(slug) ?? placeholder(slug));
   const queue = items.map((item, position) => ({ position, lastRead: Date.parse(item.observedAt) || 0 }))
     .sort((a, b) => a.lastRead - b.lastRead);
-  let index = 0;
+  const deadline = Date.now() + maxRunTime;
   let nextRequestAt = 0;
+  let interval = initialInterval;
   let limited = false;
   let updated = 0;
   let errors = 0;
@@ -195,19 +206,18 @@ async function updateCatalog(file) {
   let consecutiveErrors = 0;
   let unresolved = 0;
   let notFound = 0;
+  let throttled = 0;
+  let visited = 0;
   console.log(`Sitemap italiana: ${items.length} schede.`);
 
-  async function worker() {
-    while (!limited && index < items.length) {
-      const { position } = queue[index++];
-      const item = items[position];
-      // Avoid bursts while allowing slow responses to finish in parallel.
-      const now = Date.now();
-      nextRequestAt = Math.max(now, nextRequestAt);
-      const wait = nextRequestAt - now;
-      nextRequestAt += 350;
-      if (wait) await pause(wait);
-      if (limited) return;
+  for (const { position } of queue) {
+    const item = items[position];
+    if (Date.now() >= deadline) { limited = true; break; }
+    let retried = false;
+    while (true) {
+      const wait = nextRequestAt - Date.now();
+      if (wait > 0) await pause(wait);
+      nextRequestAt = Date.now() + interval;
       try {
         const product = await fetchProduct(item.slug);
         consecutiveErrors = 0;
@@ -218,6 +228,18 @@ async function updateCatalog(file) {
           unresolved++;
         }
       } catch (error) {
+        if (error.status === 429) {
+          throttled++;
+          const delay = retryDelay(error.retryAfter);
+          if (!retried && throttled <= 2 && delay <= 10 * 60 * 1000 && Date.now() + delay < deadline) {
+            retried = true;
+            interval *= 2;
+            nextRequestAt = Date.now() + delay;
+            console.warn(`Limite dello store. Pausa di ${Math.ceil(delay / 1000)} secondi, poi richieste ogni ${interval / 1000} secondi.`);
+            continue;
+          }
+          limited = true;
+        }
         if (error.status === 404 || error.status === 410) {
           items[position] = { ...placeholder(item.slug), removed: true };
           notFound++;
@@ -227,27 +249,27 @@ async function updateCatalog(file) {
           if (errors <= 5) console.warn(`Scheda ${item.slug}: ${error.status ? "HTTP " + error.status : error.name}.`);
         }
         if (error.status === 403) forbidden++;
-        if (error.status === 429 || forbidden >= 3 || consecutiveErrors >= 12) limited = true;
+        if (forbidden >= 3 || consecutiveErrors >= 12) limited = true;
       }
-      if ((updated + unresolved + errors + notFound) % 100 === 0) {
-        console.log(`Schede elaborate: ${updated + unresolved + errors + notFound}/${items.length}.`);
-      }
+      break;
     }
+    visited++;
+    if (visited % 100 === 0) console.log(`Schede elaborate: ${visited}/${items.length}.`);
+    if (limited) break;
   }
 
-  await Promise.all(Array.from({ length: 4 }, worker));
   const visible = items.filter(item => !item.removed);
   const withData = visible.filter(item => item.variants.length);
   const status = discoveryFailed || errors || limited || unresolved ? (updated ? "partial" : "error") : "ok";
   await atomicSave({
     version: 1, status, checkedAt: new Date().toISOString(), indexed: slugs.length,
-    updated, unresolved, errors, notFound, stopped: limited, discoveryFailed, items: visible
+    updated, unresolved, errors, notFound, throttled, stopped: limited, discoveryFailed, items: visible
   }, file);
   console.log(`Catalogo UE: ${visible.length} schede, ${withData.reduce((count, item) => count + item.variants.length, 0)} varianti, ${updated} schede aggiornate, ${unresolved} senza dati strutturati, ${errors} errori, ${notFound} rimosse.`);
   return status === "ok" ? 0 : 1;
 }
 
-export { classify, fetchProduct, italianSlugs, parseProduct };
+export { classify, fetchProduct, italianSlugs, parseProduct, retryDelay };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.exitCode = await updateCatalog(dataFile).catch(error => {
