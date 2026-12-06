@@ -18,18 +18,18 @@ jobs:
   prepara:
     name: Rileva le offerte
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Recupera l’ultima rilevazione
+      - name: Recupera l'ultima rilevazione
         uses: actions/cache/restore@v4
         with:
-          path: .price-cache/offerte.json
-          key: prezzi3d-offerte-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: prezzi3d-offerte-v1-
+          path: .price-cache
+          key: prezzi3d-catalogo-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: prezzi3d-catalogo-v1-
       - name: Aggiorna prezzi e disponibilità
         env:
           PREZZI3D_AWIN_FEED_URL: ${{ secrets.PREZZI3D_AWIN_FEED_URL }}
@@ -42,16 +42,27 @@ jobs:
           if ! node prezzi3d.mjs --sync; then
             echo "::warning::Rilevazione incompleta. Il portale mostrerà gli ultimi dati validi e lo stato delle fonti."
           fi
+      - name: Aggiorna il catalogo Bambu Lab EU
+        env:
+          PREZZI3D_CATALOG_FILE: .price-cache/catalogo.json
+        run: |
+          if [ ! -s "$PREZZI3D_CATALOG_FILE" ]; then
+            cp catalogo.json "$PREZZI3D_CATALOG_FILE"
+          fi
+          if ! node catalogo-bambu.mjs; then
+            echo "::warning::Catalogo parziale. Le varianti non aggiornate conservano l'ultima rilevazione."
+          fi
       - name: Salva i dati per la prossima esecuzione
         uses: actions/cache/save@v4
         with:
-          path: .price-cache/offerte.json
-          key: prezzi3d-offerte-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .price-cache
+          key: prezzi3d-catalogo-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Prepara i file pubblici
         run: |
           mkdir -p _site
           cp prezzi3d.html _site/index.html
           cp .price-cache/offerte.json _site/offerte.json
+          cp .price-cache/catalogo.json _site/catalogo.json
       - name: Carica il portale
         uses: actions/upload-pages-artifact@v4
         with:
