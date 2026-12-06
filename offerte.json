@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "offers": {
+    "bambu": {
+      "a1-mini": {
+        "cents": 17900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T13:12:03.226Z"
+      },
+      "a1-combo": {
+        "cents": 33900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T13:12:03.226Z"
+      },
+      "pla-refill": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T13:12:03.226Z"
+      },
+      "pla-bobina": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T13:12:03.226Z"
+      },
+      "ams-ht": {
+        "cents": 10900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T13:12:03.226Z"
+      }
+    },
+    "jake": {}
+  },
+  "sources": {
+    "bambu": {
+      "status": "ok",
+      "checkedAt": "2026-12-06T13:12:03.226Z"
+    },
+    "jake": {
+      "status": "missing"
+    }
+  }
+}

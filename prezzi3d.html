@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confronta disponibilità e totale spedito in Italia per stampanti, filamenti e accessori Bambu Lab.">
+  <title>Prezzi3D — Confronto Bambu Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 "Segoe UI", system-ui, sans-serif;
+      --ink: #1b2620;
+      --muted: #52635a;
+      --line: #dce5de;
+      --green: #24583d;
+      --lime: #ddfa9e;
+      --mist: #f1f5f0;
+      --white: #fff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--mist); color: var(--ink); }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #347855; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+    .top { background: var(--white); border-bottom: 1px solid var(--line); }
+    .top .wrap { min-height: 67px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.25rem; font-weight: 780; letter-spacing: -.05em; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--lime); display: grid; place-items: center; }
+    .brand-mark::after { content: ""; display: block; width: 12px; height: 12px; transform: rotate(45deg); border: 2px solid #254b32; border-radius: 3px; }
+    .market { font-size: .875rem; color: var(--muted); font-weight: 600; }
+    main { padding-block: 1.75rem 3rem; }
+    .hero { display: grid; grid-template-columns: 1.45fr 1fr; min-height: 300px; overflow: hidden; border-radius: 23px; background: #192f26; color: var(--white); }
+    .hero-copy { align-self: center; padding: 2.8rem 2.6rem; }
+    .hero h1 { margin: 0; font-size: clamp(2.4rem, 5.2vw, 4.65rem); line-height: .99; letter-spacing: -.075em; font-weight: 760; }
+    .hero h1 span { color: var(--lime); }
+    .hero p { margin: 1.2rem 0 0; max-width: 39ch; color: #e2ece4; }
+    .hero figure { margin: 0; display: grid; place-items: center; position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 42% 42%, #f1ffd6, #cae99c 75%); }
+    .hero figure::before, .hero figure::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border: 1px solid #254b3233; border-radius: 50%; width: 83%; }
+    .hero figure::after { width: 69%; }
+    .hero img { display: block; position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; mix-blend-mode: multiply; }
+    .hero figcaption { position: absolute; bottom: .7rem; right: 1rem; color: #284534; font-size: .78rem; border-radius: 999px; padding: .2rem .55rem; background: #e6f4ce; }
+    section { margin-top: 2.2rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+    .section-head h2 { margin: 0; font-size: clamp(1.7rem, 2.8vw, 2.35rem); line-height: 1.08; letter-spacing: -.055em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: .875rem; }
+    .sync { margin: -.25rem 0 1rem; color: var(--muted); font-size: .875rem; }
+    .sync span + span::before { content: " · "; }
+    .toolbar { display: flex; gap: .85rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: .85rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .42rem; }
+    .filter { border-radius: 999px; padding: .5rem .85rem; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: .875rem; font-weight: 650; }
+    .filter[aria-pressed="true"] { border-color: #203b2e; background: #203b2e; color: #fff; }
+    .filter:hover:not([aria-pressed="true"]) { border-color: #689777; }
+    .summary { color: var(--muted); font-size: .875rem; margin: 0; }
+    .catalogue { display: grid; gap: .72rem; }
+    .product { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: .85rem; display: grid; grid-template-columns: minmax(180px, .95fr) minmax(0, 2fr); gap: .9rem; }
+    .product-info { padding: .55rem .3rem .55rem .4rem; display: flex; flex-direction: column; justify-content: center; }
+    .category { margin: 0 0 .24rem; color: var(--green); font-size: .85rem; font-weight: 650; }
+    .product h3 { margin: 0; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.04em; }
+    .spec { margin: .32rem 0 0; font-size: .875rem; color: var(--muted); }
+    .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .offer { background: #f6f8f6; border: 1px solid #e8eee8; border-radius: 12px; padding: .85rem .95rem; min-width: 0; display: grid; align-content: start; }
+    .offer.best { background: #edf5e6; border-color: #d4e5ca; }
+    .shop-line { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem; min-height: 1.65rem; }
+    .shop-line strong { font-size: .95rem; }
+    .best-label { color: #214728; background: #d9eecb; border-radius: 99px; padding: .15rem .48rem; white-space: nowrap; font-size: .75rem; font-weight: 700; }
+    .total { margin: .25rem 0 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; font-weight: 760; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+    .total small { font-size: .78rem; font-weight: 650; letter-spacing: 0; color: var(--muted); }
+    .breakdown { color: var(--muted); font-size: .83rem; margin: .3rem 0; }
+    .status { display: flex; align-items: center; gap: .35rem; font-size: .875rem; color: #24593a; margin: .28rem 0; font-weight: 650; }
+    .status::before { content: ""; width: .43rem; height: .43rem; border-radius: 50%; background: currentColor; flex: none; }
+    .status.pending { color: #805015; }
+    .shop-link { color: #244b36; font-size: .875rem; font-weight: 650; text-underline-offset: .18em; justify-self: start; }
+    .observed { color: var(--muted); font-size: .78rem; margin: .25rem 0 0; }
+    .qty { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem .55rem; margin-top: .75rem; }
+    .qty label { font-size: .875rem; font-weight: 650; }
+    .stepper { display: inline-flex; border: 1px solid #c8d7cb; border-radius: 8px; overflow: hidden; background: white; }
+    .stepper button, .stepper input { border: 0; background: transparent; color: var(--ink); width: 34px; min-height: 34px; padding: 0; text-align: center; font-weight: 650; }
+    .stepper button:hover:not(:disabled) { background: #eaf3e9; }
+    .stepper button:disabled { color: #68756c; cursor: default; }
+    .stepper input { width: 3ch; appearance: textfield; }
+    .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+    .stepper :focus-visible { outline-offset: -3px; }
+    details { margin-top: 1rem; border-top: 1px solid #ccd8ce; color: var(--muted); padding-top: .8rem; font-size: .875rem; }
+    details summary { cursor: pointer; color: var(--green); font-weight: 700; }
+    details p { margin: .7rem 0; max-width: 92ch; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    @media (max-width: 780px) {
+      .hero-copy { padding: 2.15rem 1.6rem; }
+      .hero { min-height: 240px; }
+      .product { grid-template-columns: 1fr; gap: .4rem; }
+      .product-info { padding: .25rem .25rem .5rem; }
+    }
+    @media (max-width: 485px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      main { padding-top: .8rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 1.7rem 1.15rem; }
+      .hero figure { min-height: 184px; }
+      .hero img { object-fit: contain; }
+      .hero figure::before { width: 215px; }
+      .hero figure::after { width: 175px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: .32rem; }
+      .product { padding: .55rem; }
+      .offers { gap: .35rem; }
+      .offer { padding: .6rem .5rem; }
+      .shop-line { align-content: start; }
+      .total small { display: block; margin-top: .2rem; }
+    }
+    @media (max-width: 330px) { .offers { grid-template-columns: 1fr; } }
+    @media print { .hero figure, .filters, .stepper { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Prezzi3D</div>
+      <span class="market">Consegna in Italia</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Prezzi Bambu Lab,<br><span>spedizione inclusa.</span></h1>
+        <p>Confronta il totale e la disponibilità su Bambu Lab EU e 3DJake.</p>
+      </div>
+      <figure>
+        <img src="https://store.bblcdn.eu/s8/default/6e582330b3a747e2b3823ecc86397105/A1-mini.png" alt="Stampante 3D Bambu Lab A1 mini accanto all’AMS lite" width="3200" height="3200">
+        <figcaption>Bambu Lab A1 mini Combo</figcaption>
+      </figure>
+    </div>
+
+    <section aria-labelledby="catalogue-title">
+      <div class="section-head">
+        <h2 id="catalogue-title">Confronta le offerte</h2>
+        <p id="catalogue-date">Dati del <time datetime="2026-12-06">6 dicembre 2026</time></p>
+      </div>
+      <p class="sync" id="sync-status" role="status">Visualizzazione dei dati del pilota.</p>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtra per categoria">
+          <button type="button" class="filter" data-category="all" aria-pressed="true">Tutti</button>
+          <button type="button" class="filter" data-category="printers" aria-pressed="false">Stampanti</button>
+          <button type="button" class="filter" data-category="filament" aria-pressed="false">Filamenti</button>
+          <button type="button" class="filter" data-category="accessories" aria-pressed="false">Accessori</button>
+        </div>
+        <p class="summary" id="results" role="status"></p>
+      </div>
+      <div class="catalogue" id="catalogue"></div>
+      <noscript>Attiva JavaScript per filtrare il catalogo e ricalcolare i prezzi.</noscript>
+      <details>
+        <summary>Come calcoliamo i totali</summary>
+        <p>Ogni confronto simula un ordine indipendente per la variante visualizzata. Per Bambu Lab EU stimiamo l’IVA italiana (22%) partendo dal prezzo esposto con IVA tedesca (19%) e applichiamo la tariffa italiana. Per 3DJake usiamo il prezzo con IVA italiana e sommiamo la tariffa standard e gli eventuali supplementi per articolo.</p>
+        <p>Per le rilevazioni aggiornate, il simulatore usa il prezzo unitario e le soglie di spedizione. Gli sconti a quantità compaiono solo nella simulazione dei dati del pilota, con gli scaglioni rilevati il 6 dicembre 2026. La disponibilità si riferisce alla variante rilevata, mentre la quantità ordinabile va confermata al negozio.</p>
+        <p>Le tariffe e il totale definitivo sono confermati dal negozio. <a href="https://eu.store.bambulab.com/it/policies/shipping-policy">Spedizione Bambu Lab EU</a> · <a href="https://www.3djake.it/info/spedizione-consegna-ordine">Spedizione 3DJake</a></p>
+      </details>
+    </section>
+  </main>
+  <div class="sr-only" id="announcement" role="status" aria-atomic="true"></div>
+  <script id="catalogue-data" type="application/json">
+    [
+      {
+        "id": "a1-mini", "category": "printers", "name": "A1 mini", "spec": "Stampante sola",
+        "bambu": { "cents": 17900, "url": "https://eu.store.bambulab.com/it/products/a1-mini?id=599117891173982224" },
+        "jake": { "cents": 18352, "restock": "22 dicembre", "surcharge": 1200, "ean": "6975337036173", "mpn": "PF002-M-EU", "url": "https://www.3djake.it/bambu-lab/a1-mini" }
+      },
+      {
+        "id": "a1-combo", "category": "printers", "name": "A1 Combo", "spec": "Stampante con AMS lite",
+        "bambu": { "cents": 33900, "url": "https://eu.store.bambulab.com/it/products/a1?id=599117150694776844" },
+        "jake": { "cents": 34757, "restock": "22 dicembre", "surcharge": 1200, "ean": "6977252425391", "mpn": "PF002-A+SA005-EU2", "url": "https://www.3djake.it/bambu-lab/a1-combo?sai=23018" }
+      },
+      {
+        "id": "pla-refill", "category": "filament", "name": "PLA Basic", "spec": "Nero · Refill · 1 kg",
+        "bambu": { "cents": 1699, "url": "https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43923829129435" },
+        "jake": { "cents": 1729, "ean": "6975337031178", "mpn": "A00-K0-1.75-1000-SPLFREE", "url": "https://www.3djake.it/bambu-lab/pla-basic-black?sai=23939" }
+      },
+      {
+        "id": "pla-bobina", "category": "filament", "name": "PLA Basic con bobina", "spec": "Nero · Bobina inclusa · 1 kg",
+        "bambu": { "cents": 1999, "url": "https://eu.store.bambulab.com/it/products/pla-basic-filament?id=43992830017755" },
+        "jake": { "cents": 2049, "ean": "6975337031383", "mpn": "A00-K0-1.75-1000-SPL", "url": "https://www.3djake.it/bambu-lab/pla-basic-black?sai=23885" }
+      },
+      {
+        "id": "ams-ht", "category": "accessories", "name": "AMS HT", "spec": "Unità senza kit",
+        "bambu": { "cents": 10900, "url": "https://eu.store.bambulab.com/it/products/ams-ht?id=692625462546800651" },
+        "jake": { "cents": 11175, "ean": "6937285502407", "mpn": "SA008-EU", "url": "https://www.3djake.it/bambu-lab/ams-ht?sai=34073" }
+      }
+    ]
+  </script>
+  <script>
+    const categoryNames = { printers: "Stampanti", filament: "Filamenti", accessories: "Accessori" };
+    const products = JSON.parse(document.querySelector("#catalogue-data").textContent);
+    const maxQuantity = 99;
+    const tiers = [[14, 47], [10, 43], [6, 35], [4, 25]];
+    const euros = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+    const price = cents => euros.format(cents / 100);
+    const amounts = new Map();
+    const catalogue = document.querySelector("#catalogue");
+    const results = document.querySelector("#results");
+    const announcement = document.querySelector("#announcement");
+    const filters = document.querySelector(".filters");
+    const syncStatus = document.querySelector("#sync-status");
+    const catalogueDate = document.querySelector("#catalogue-date");
+    const dateTime = new Intl.DateTimeFormat("it-IT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" });
+    const availability = { in_stock: "Disponibile", out_of_stock: "Esaurito", preorder: "Su ordinazione", unknown: "Disponibilità da verificare" };
+    let updates = {};
+    let lastPayload = "";
+    let syncFailed = false;
+    let refreshing = false;
+
+    function currentOffer(product, store) {
+      const original = product[store];
+      const latest = updates[store]?.[product.id];
+      if (!latest || !Number.isSafeInteger(latest.cents) || latest.cents <= 0 ||
+          !Object.hasOwn(availability, latest.availability) || !Number.isFinite(Date.parse(latest.observedAt))) {
+        return { ...original, availability: original.restock ? "preorder" : "in_stock" };
+      }
+      return { ...original, cents: latest.cents, availability: latest.availability, observedAt: latest.observedAt, restock: null };
+    }
+
+    function calculate(product, quantity) {
+      const filament = product.category === "filament";
+      const bambu = currentOffer(product, "bambu");
+      const jake = currentOffer(product, "jake");
+      const discount = filament && !bambu.observedAt ? (tiers.find(([minimum]) => quantity >= minimum)?.[1] ?? 0) : 0;
+      const bambuUnit = Math.round(bambu.cents * (100 - discount) / 100);
+      const bambuSubtotal = Math.round(bambuUnit * quantity * 122 / 119);
+      const jakeSubtotal = jake.cents * quantity;
+      const bambuShipping = product.category === "printers" ? 1300 : filament && bambuSubtotal >= 5500 ? 0 : 1000;
+      const jakeShipping = (jakeSubtotal >= 4990 ? 0 : 590) + (product.jake.surcharge ?? 0) * quantity;
+      return [
+        { ...bambu, shop: "Bambu Lab EU", subtotal: bambuSubtotal, shipping: bambuShipping,
+          total: bambuSubtotal + bambuShipping, estimated: true, discount, checkTiers: filament && quantity >= 4 && Boolean(bambu.observedAt) },
+        { ...jake, shop: "3DJake", subtotal: jakeSubtotal, shipping: jakeShipping,
+          total: jakeSubtotal + jakeShipping, estimated: false }
+      ];
+    }
+
+    function offerMarkup(offer, cheapest, name) {
+      const label = offer.estimated ? "stimato" : "calcolato";
+      const status = offer.restock ? "In arrivo dal " + offer.restock : availability[offer.availability];
+      const shipping = offer.shipping === 0 ? "Spedizione gratis" : price(offer.shipping) + " sped.";
+      const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt)) : "Dati pilota · 06/12/2026";
+      return `<div class="offer${cheapest ? " best" : ""}">
+        <div class="shop-line"><strong>${offer.shop}</strong>${cheapest ? '<span class="best-label">Totale più basso</span>' : ""}</div>
+        <p class="total">${price(offer.total)} <small>${label}</small></p>
+        <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
+        <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
+        ${offer.checkTiers ? '<p class="observed">Sconti quantità da verificare in negozio</p>' : ''}
+        <a class="shop-link" href="${offer.url}" target="_blank" rel="noopener noreferrer" aria-label="Vedi ${name} su ${offer.shop}">Vedi in negozio</a>
+        <p class="observed">${observed}</p>
+      </div>`;
+    }
+
+    function renderOffers(product, quantity) {
+      const [bambu, jake] = calculate(product, quantity);
+      const comparable = Boolean(bambu.observedAt) === Boolean(jake.observedAt)
+        && [bambu, jake].every(offer => offer.availability === "in_stock" || offer.availability === "preorder");
+      return offerMarkup(bambu, comparable && bambu.total < jake.total, product.name)
+        + offerMarkup(jake, comparable && jake.total < bambu.total, product.name);
+    }
+
+    function renderCatalogue(category) {
+      const visible = products.filter(product => category === "all" || product.category === category);
+      results.textContent = visible.length === 1 ? "1 prodotto · 2 negozi" : visible.length + " prodotti · 2 negozi";
+      catalogue.innerHTML = visible.map(product => {
+        const quantity = amounts.get(product.id) ?? 1;
+        const quantityControl = product.category === "filament" ? `
+          <div class="qty">
+            <label for="${product.id}-qty">Quantità</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Riduci quantità per ${product.name}" ${quantity === 1 ? "disabled" : ""}>−</button>
+              <input id="${product.id}-qty" type="number" min="1" max="${maxQuantity}" step="1" value="${quantity}" inputmode="numeric" aria-label="Quantità per ${product.name}">
+              <button type="button" data-step="1" aria-label="Aumenta quantità per ${product.name}" ${quantity === maxQuantity ? "disabled" : ""}>+</button>
+            </div>
+          </div>` : "";
+        return `<article class="product" data-product="${product.id}" aria-labelledby="${product.id}-title">
+          <div class="product-info">
+            <p class="category">${categoryNames[product.category]}</p>
+            <h3 id="${product.id}-title">${product.name}</h3>
+            <p class="spec">${product.spec}</p>
+            ${quantityControl}
+          </div>
+          <div class="offers" aria-label="Totali spediti">${renderOffers(product, quantity)}</div>
+        </article>`;
+      }).join("");
+    }
+
+    function updateQuantity(row, quantity, normalizeInput = true) {
+      const product = products.find(item => item.id === row.dataset.product);
+      const clamped = Math.max(1, Math.min(maxQuantity, Math.trunc(quantity)));
+      amounts.set(product.id, clamped);
+      const input = row.querySelector("input");
+      if (normalizeInput) input.value = clamped;
+      row.querySelector('[data-step="-1"]').disabled = clamped === 1;
+      row.querySelector('[data-step="1"]').disabled = clamped === maxQuantity;
+      row.querySelector(".offers").innerHTML = renderOffers(product, clamped);
+      const [bambu, jake] = calculate(product, clamped);
+      announcement.textContent = `${product.name}, ${clamped}. Totale Bambu Lab EU ${price(bambu.total)}. Totale 3DJake ${price(jake.total)}.`;
+    }
+
+    filters.addEventListener("click", event => {
+      const selected = event.target.closest("[data-category]");
+      if (!selected || selected.getAttribute("aria-pressed") === "true") return;
+      filters.querySelector("[aria-pressed=true]").setAttribute("aria-pressed", "false");
+      selected.setAttribute("aria-pressed", "true");
+      renderCatalogue(selected.dataset.category);
+    });
+
+    catalogue.addEventListener("click", event => {
+      const button = event.target.closest("[data-step]");
+      if (!button) return;
+      const row = button.closest("[data-product]");
+      const previous = amounts.get(row.dataset.product) ?? 1;
+      updateQuantity(row, previous + Number(button.dataset.step));
+      if (button.disabled) row.querySelector("input").focus();
+    });
+
+    catalogue.addEventListener("input", event => {
+      const input = event.target;
+      if (!input.matches("input") || !input.validity.valid || input.value === "") return;
+      updateQuantity(input.closest("[data-product]"), input.valueAsNumber, false);
+    });
+
+    catalogue.addEventListener("change", event => {
+      const input = event.target;
+      if (!input.matches("input")) return;
+      const row = input.closest("[data-product]");
+      const value = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : amounts.get(row.dataset.product) ?? 1;
+      updateQuantity(row, value);
+    });
+
+    renderCatalogue("all");
+
+    function showSyncStatus(sources) {
+      const messages = {
+        ok: "rilevazione riuscita",
+        partial: "rilevazione parziale",
+        pending: "prima rilevazione in corso",
+        missing: "feed Awin da collegare",
+        error: "aggiornamento non riuscito"
+      };
+      const parts = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"]].map(([key, name]) => {
+        const element = document.createElement("span");
+        const source = sources[key];
+        const date = source?.checkedAt && Number.isFinite(Date.parse(source.checkedAt))
+          ? " (" + dateTime.format(new Date(source.checkedAt)) + ")" : "";
+        element.textContent = name + " · " + (messages[source?.status] ?? "in attesa") + date;
+        return element;
+      });
+      syncStatus.replaceChildren(...parts);
+    }
+
+    async function refreshFromServer() {
+      if (refreshing) return;
+      refreshing = true;
+      try {
+        const response = await fetch("./offerte.json", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw new Error("Dati non disponibili");
+        const payload = await response.text();
+        if (payload === lastPayload && !syncFailed) return;
+        const data = JSON.parse(payload);
+        if (data.version !== 1 || !data.offers || !data.sources) throw new Error("Formato non supportato");
+        lastPayload = payload;
+        syncFailed = false;
+        updates = data.offers;
+        catalogueDate.textContent = "Rilevazioni per negozio";
+        showSyncStatus(data.sources);
+        for (const row of catalogue.querySelectorAll("[data-product]")) {
+          const product = products.find(item => item.id === row.dataset.product);
+          const offers = row.querySelector(".offers");
+          const linkIndex = Array.from(offers.querySelectorAll("a")).indexOf(document.activeElement);
+          offers.innerHTML = renderOffers(product, amounts.get(product.id) ?? 1);
+          offers.querySelectorAll("a")[linkIndex]?.focus({ preventScroll: true });
+        }
+      } catch {
+        syncStatus.textContent = lastPayload
+          ? "Aggiornamento locale irraggiungibile. Sono visibili gli ultimi dati ricevuti."
+          : "Aggiornamento automatico in attesa. Sono visibili i dati del pilota.";
+        syncFailed = true;
+      } finally {
+        refreshing = false;
+      }
+    }
+
+    if (location.protocol === "file:") {
+      syncStatus.textContent = "Vista locale dei dati del pilota. Apri il portale dal server per gli aggiornamenti.";
+    } else {
+      refreshFromServer();
+      setInterval(refreshFromServer, 60000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshFromServer(); });
+    }
+  </script>
+</body>
+</html>
