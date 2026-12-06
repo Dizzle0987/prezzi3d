@@ -111,6 +111,7 @@
     .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
     @media (min-width: 1100px) { .product .offers { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); } }
     .offer { background: #f6f8f6; border: 1px solid #e8eee8; border-radius: 12px; padding: .85rem .95rem; min-width: 0; display: grid; align-content: start; }
+    .offers > .offer:only-child { grid-column: 1 / -1; }
     .offer.best { background: #edf5e6; border-color: #d4e5ca; }
     .shop-line { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem; min-height: 1.65rem; }
     .shop-line strong { font-size: .95rem; }
@@ -1068,7 +1069,7 @@
       const freeUntil = offer.shipping?.freeUntil;
       const shipping = subtotal !== null && /^\d{4}-\d{2}-\d{2}$/.test(freeUntil ?? "") && today <= freeUntil ? 0 : null;
       return { ...offer, shop: "3D Store Italia", subtotal, shipping, freeUntil, total: shipping === null ? null : subtotal, estimated: true,
-        unmatched: !offer.url && Boolean(product.family) && !product.italia };
+        unmatched: !offer.url && !product.italia };
     }
 
     function calculateDiTaly(product, quantity) {
@@ -1091,12 +1092,11 @@
 
     function calculateRetailers(product, quantity) {
       return [calculateJake(product, quantity), calculateItalia(product, quantity),
-        calculateDiTaly(product, quantity), calculateGalaxus(product, quantity)];
+        calculateDiTaly(product, quantity), calculateGalaxus(product, quantity)].filter(offer => !offer.unmatched);
     }
 
     function calculateBambu(product, quantity) {
       const shop = storeNames.bambu;
-      if (!product.bambu) return { shop, unmatched: true };
       const filament = product.category === "filament";
       const bambu = currentOffer(product, "bambu");
       const url = new URL(bambu.url);
@@ -1117,13 +1117,11 @@
     }
 
     function calculate(product, quantity) {
-      return [calculateBambu(product, quantity), ...calculateRetailers(product, quantity)];
+      const retailers = calculateRetailers(product, quantity);
+      return product.bambu ? [calculateBambu(product, quantity), ...retailers] : retailers;
     }
 
     function offerMarkup(offer, cheapest, name) {
-      if (offer.unmatched) {
-        return `<div class="offer"><div class="shop-line"><strong>${offer.shop}</strong></div><p class="observed">Nessuna scheda abbinata</p></div>`;
-      }
       const label = offer.estimated ? "stimato" : "calcolato";
       const status = availability[offer.availability];
       const shipping = offer.belowMinimum ? "Ordine minimo " + offer.minimum + " pezzi" :
@@ -1202,7 +1200,7 @@
       row.querySelector('[data-step="1"]').disabled = clamped === maxQuantity;
       row.querySelector(".offers").innerHTML = renderOffers(product, clamped);
       const offers = calculate(product, clamped);
-      const totals = offers.filter(offer => !offer.unmatched).map(offer =>
+      const totals = offers.map(offer =>
         offer.total !== null ? `Totale ${offer.shop} ${price(offer.total)}`
           : offer.subtotal !== null ? `${offer.shop} ${price(offer.subtotal)}, spedizione da verificare` : `${offer.shop}, prezzo da verificare`);
       announcement.textContent = `${product.name}, ${clamped}. ${totals.join(". ")}.`;
@@ -1546,8 +1544,12 @@
           dialogOffer.innerHTML = bambu;
           return;
         }
-        const external = calculateRetailers(matched, quantity)
-          .map(offer => offerMarkup(offer, false, matched.name)).join("");
+        const retailers = calculateRetailers(matched, quantity);
+        if (!retailers.length) {
+          dialogOffer.innerHTML = bambu;
+          return;
+        }
+        const external = retailers.map(offer => offerMarkup(offer, false, matched.name)).join("");
         dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer"><div class="shop-line"><strong>Bambu Lab EU</strong></div>${bambu}</div>${external}</div>`;
       }
     }
