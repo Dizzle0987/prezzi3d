@@ -16,6 +16,7 @@ const cache = process.env.PREZZI3D_DATA_FILE
 const refreshInterval = 6 * 60 * 60 * 1000;
 const maxPageBytes = 8 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
+const galaxusWorker = "https://prezzi3d-galaxus-prova.patric-0587.workers.dev";
 const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"], ["galaxus", "Galaxus Italia"]];
 const staticTypes = new Map([
   ["/catalogo.json", "application/json; charset=utf-8"],
@@ -198,6 +199,9 @@ async function saveCache(state) {
 
 async function refresh(state, products) {
   const publicPage = (url, origin) => readStorePage(url, origin, null);
+  const galaxusPage = process.env.GITHUB_ACTIONS === "true"
+    ? url => publicPage(galaxusWorker + new URL(url).pathname, galaxusWorker)
+    : publicPage;
   const recentGalaxusTariff = Object.values(state.offers.galaxus).filter(offer => offer.shipping)
     .map(offer => ({ ...offer.shipping, observedAt: offer.shipping.observedAt ?? offer.observedAt }))
     .find(tariff => Date.now() - Date.parse(tariff.observedAt) < 86400000);
@@ -206,7 +210,7 @@ async function refresh(state, products) {
     ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
     ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
     ["ditaly", products => syncDiTaly(products, publicPage, readStoreJSON, checkedPrice, stock), products.filter(product => product.ditaly)],
-    ["galaxus", products => syncGalaxus(products, publicPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)]
+    ["galaxus", products => syncGalaxus(products, galaxusPage, checkedPrice, stock, recentGalaxusTariff), products.filter(product => product.galaxus)]
   ];
   const outcomes = await Promise.allSettled([...sources.map(([, sync, targets]) => sync(targets)), syncFeatured()]);
   const next = structuredClone(state);
