@@ -173,19 +173,22 @@ async function updateCatalog(file) {
 
   const previousItems = new Map(previous.items.map(item => [item.slug, item]));
   const items = slugs.map(slug => previousItems.get(slug) ?? placeholder(slug));
+  const queue = items.map((item, position) => ({ position, lastRead: Date.parse(item.observedAt) || 0 }))
+    .sort((a, b) => a.lastRead - b.lastRead);
   let index = 0;
   let nextRequestAt = 0;
   let limited = false;
   let updated = 0;
   let errors = 0;
   let forbidden = 0;
+  let consecutiveErrors = 0;
   let unresolved = 0;
   let notFound = 0;
   console.log(`Sitemap italiana: ${items.length} schede.`);
 
   async function worker() {
     while (!limited && index < items.length) {
-      const position = index++;
+      const { position } = queue[index++];
       const item = items[position];
       // Avoid bursts while allowing slow responses to finish in parallel.
       const now = Date.now();
@@ -196,6 +199,7 @@ async function updateCatalog(file) {
       if (limited) return;
       try {
         const product = await fetchProduct(item.slug);
+        consecutiveErrors = 0;
         if (product) {
           items[position] = { ...product, observedAt: new Date().toISOString() };
           updated++;
@@ -208,10 +212,11 @@ async function updateCatalog(file) {
           notFound++;
         } else {
           errors++;
+          consecutiveErrors++;
           if (errors <= 5) console.warn(`Scheda ${item.slug}: ${error.status ? "HTTP " + error.status : error.name}.`);
         }
         if (error.status === 403) forbidden++;
-        if (error.status === 429 || forbidden >= 3) limited = true;
+        if (error.status === 429 || forbidden >= 3 || consecutiveErrors >= 12) limited = true;
       }
       if ((updated + unresolved + errors + notFound) % 100 === 0) {
         console.log(`Schede elaborate: ${updated + unresolved + errors + notFound}/${items.length}.`);
