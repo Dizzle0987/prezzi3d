@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { syncJake } from "./3djake.mjs";
+import { syncStoreItalia } from "./3dstoreitalia.mjs";
 
 const page = fileURLToPath(new URL("./prezzi3d.html", import.meta.url));
 const initialOffers = fileURLToPath(new URL("./offerte.json", import.meta.url));
@@ -13,6 +14,7 @@ const cache = process.env.PREZZI3D_DATA_FILE
 const refreshInterval = 6 * 60 * 60 * 1000;
 const maxPageBytes = 8 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
+const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"]];
 
 function readCatalogue(html) {
   const json = html.match(/<script id="catalogue-data" type="application\/json">([\s\S]*?)<\/script>/)?.[1];
@@ -54,9 +56,9 @@ function readBambuVariants(html) {
   return variants;
 }
 
-async function download(url, accept, limit, expectedOrigin) {
+async function download(url, accept, limit, expectedOrigin, requestAgent = userAgent) {
   const response = await fetch(url, {
-    headers: { "user-agent": userAgent, accept, "accept-language": "it-IT,it;q=0.9" },
+    headers: { ...(requestAgent ? { "user-agent": requestAgent } : {}), accept, "accept-language": "it-IT,it;q=0.9" },
     signal: AbortSignal.timeout(25000)
   });
   if (!response.ok || !response.body) {
@@ -77,8 +79,8 @@ async function download(url, accept, limit, expectedOrigin) {
   return Buffer.concat(chunks, bytes);
 }
 
-async function readStorePage(url, origin) {
-  const bytes = await download(url, "text/html", maxPageBytes, origin);
+async function readStorePage(url, origin, requestAgent) {
+  const bytes = await download(url, "text/html", maxPageBytes, origin, requestAgent);
   return bytes.toString("utf8");
 }
 
@@ -135,7 +137,11 @@ async function syncBambu(products) {
 async function readOffers(path) {
   try {
     const saved = JSON.parse(await readFile(path, "utf8"));
-    if (saved.version === 1 && saved.offers?.bambu && saved.offers?.jake && saved.sources?.bambu && saved.sources?.jake) return saved;
+    if (saved.version === 1 && saved.offers?.bambu && saved.offers?.jake && saved.sources?.bambu && saved.sources?.jake) {
+      saved.offers.italia ??= {};
+      saved.sources.italia ??= { status: "pending" };
+      return saved;
+    }
   } catch (error) {
     if (error.code !== "ENOENT") console.warn("Archivio delle offerte illeggibile. Uso i dati del pilota.");
   }
@@ -148,15 +154,18 @@ async function loadCache() {
   const initial = cache === initialOffers ? null : await readOffers(initialOffers);
   if (saved && initial) {
     saved.featured ??= initial.featured;
-    for (const shop of ["bambu", "jake"]) {
+    for (const [shop] of stores) {
       for (const [id, offer] of Object.entries(initial.offers[shop])) {
         const current = saved.offers[shop][id];
         if (!current || Date.parse(offer.observedAt) > Date.parse(current.observedAt)) saved.offers[shop][id] = offer;
       }
     }
   }
-  return saved ?? initial ??
-    { version: 1, offers: { bambu: {}, jake: {} }, sources: { bambu: { status: "pending" }, jake: { status: "pending" } } };
+  return saved ?? initial ?? {
+    version: 1,
+    offers: Object.fromEntries(stores.map(([shop]) => [shop, {}])),
+    sources: Object.fromEntries(stores.map(([shop]) => [shop, { status: "pending" }]))
+  };
 }
 
 async function saveCache(state) {
@@ -170,7 +179,11 @@ async function saveCache(state) {
 }
 
 async function refresh(state, products) {
-  const sources = [["bambu", syncBambu], ["jake", products => syncJake(products, readStorePage, stock)]];
+  const sources = [
+    ["bambu", syncBambu],
+    ["jake", products => syncJake(products, readStorePage, stock)],
+    ["italia", products => syncStoreItalia(products, (url, origin) => readStorePage(url, origin, null), checkedPrice, stock)]
+  ];
   const outcomes = await Promise.allSettled([...sources.map(([, sync]) => sync(products)), syncFeatured()]);
   const next = structuredClone(state);
   const featured = outcomes.at(-1);
@@ -188,7 +201,7 @@ async function refresh(state, products) {
 }
 
 function printReport(state) {
-  for (const [key, name] of [["bambu", "Bambu Lab EU"], ["jake", "3DJake"]]) {
+  for (const [key, name] of stores) {
     const descriptions = {
       ok: "rilevazione riuscita",
       partial: "rilevazione parziale",
@@ -228,10 +241,11 @@ async function main() {
     if (path === "/offerte.json") {
       return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(state));
     }
-    if (path === "/catalogo.json" || path === "/promozioni.json") {
+    if (path === "/catalogo.json" || path === "/promozioni.json" || path === "/logo-prezzi3d.png") {
       try {
         const data = await readFile(new URL("." + path, import.meta.url));
-        return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(data);
+        const contentType = path.endsWith(".png") ? "image/png" : "application/json; charset=utf-8";
+        return response.writeHead(200, { "Content-Type": contentType }).end(data);
       } catch {
         return response.writeHead(404).end();
       }
