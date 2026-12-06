@@ -128,6 +128,14 @@ function quantityPromotions(html, variants) {
   return result;
 }
 
+function normalizeDealerListing(item) {
+  // The X1E page is dealer-only. Its structured offer is a placeholder for the store.
+  if (item.slug !== "x1e" || !Array.isArray(item.variants)) return item;
+  const [variant] = item.variants;
+  const placeholder = item.variants.length === 1 && variant.id === "596914634059530243" && variant.cents === 9999900;
+  return placeholder || item.variants.length === 0 ? { ...item, saleChannel: "dealers", variants: [] } : item;
+}
+
 function parseProduct(html, slug) {
   for (const [, json] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     let node;
@@ -154,7 +162,7 @@ function parseProduct(html, slug) {
     const list = [...variants.values()];
     const candidate = Array.isArray(node.image) ? node.image[0] : node.image ?? node.hasVariant?.[0]?.image;
     const image = typeof candidate === "string" && candidate.startsWith("https://store.bblcdn.eu/") ? candidate : null;
-    return { slug, name: node.name, category: classify(slug, node.name, list), image, variants: list };
+    return normalizeDealerListing({ slug, name: node.name, category: classify(slug, node.name, list), image, variants: list });
   }
   return null;
 }
@@ -224,7 +232,9 @@ async function atomicSave(data, file) {
 async function previousData(file) {
   try {
     const parsed = JSON.parse(await readFile(file, "utf8"));
-    if (parsed.version === 1 && Array.isArray(parsed.items)) return parsed;
+    if (parsed.version === 1 && Array.isArray(parsed.items)) {
+      return { ...parsed, items: parsed.items.map(normalizeDealerListing) };
+    }
   } catch (error) {
     if (error.code !== "ENOENT") console.warn("Catalogo precedente illeggibile.");
   }
@@ -331,7 +341,13 @@ async function updateCatalog(file) {
 export { classify, fetchProduct, italianSlugs, parseProduct, quantityPromotions, retryDelay };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = await updateCatalog(dataFile).catch(error => {
+  const task = process.argv.includes("--reuse-snapshot")
+    ? previousData(dataFile).then(data => {
+      if (!data.items.length) throw new Error("Nessuna scheda nel catalogo precedente");
+      return atomicSave(data, dataFile);
+    }).then(() => 0)
+    : updateCatalog(dataFile);
+  process.exitCode = await task.catch(error => {
     console.error("Impossibile salvare il catalogo UE:", error.message);
     return 1;
   });

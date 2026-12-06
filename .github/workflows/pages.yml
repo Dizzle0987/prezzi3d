@@ -48,7 +48,9 @@ jobs:
           if [ ! -s "$PREZZI3D_CATALOG_FILE" ]; then
             cp catalogo.json "$PREZZI3D_CATALOG_FILE"
           fi
-          if [ "$GITHUB_EVENT_NAME" != push ] && ! node catalogo-bambu.mjs; then
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            node catalogo-bambu.mjs --reuse-snapshot
+          elif ! node catalogo-bambu.mjs; then
             echo "::warning::Catalogo parziale. Le varianti non aggiornate conservano l'ultima rilevazione."
           fi
       - name: Salva i dati per la prossima esecuzione
