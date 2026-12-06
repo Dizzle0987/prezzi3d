@@ -233,6 +233,7 @@
           <button type="button" class="filter" data-category="printers" aria-pressed="false">Stampanti</button>
           <button type="button" class="filter" data-category="filament" aria-pressed="false">Filamenti</button>
           <button type="button" class="filter" data-category="accessories" aria-pressed="false">Accessori</button>
+          <button type="button" class="filter" data-category="scanner" aria-pressed="false">Scanner 3D</button>
         </div>
         <p class="summary" id="results" role="status"></p>
       </div>
@@ -296,6 +297,14 @@
         "jake": {"ean":"6937285508423","mpn":"PF004-U+SA007-EU","url":"https://www.3djake.it/bambu-lab/p2s-combo"},
         "italia": {"ean":"6937285508423","mpn":"PF004-U+SA007-EU1","url":"https://www.3dstoreitalia.com/products/bambu-lab-p2s-stampante-3d?variant=52074958913879"},
         "galaxus": {"id":"63895388","ean":"6937285508423","url":"https://www.galaxus.it/it/s1/product/bambu-lab-p2s-combo-256-x-256-x-256-mm-stampante-3d-63895388"}
+      },
+      {
+        "id": "x2d-combo", "family": "x2d", "category": "printers", "name": "X2D Combo", "spec": "Stampante con AMS 2 Pro",
+        "bambu": {"cents":78900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/x2d?id=720057962001530888"},
+        "jake": {"mpn":"PF004-P+SA007-EU","ean":"6937285508515","url":"https://www.3djake.it/bambu-lab/x2d-combo"},
+        "italia": {"mpn":"PF004-P+SA007-EU","ean":"6937285508515","url":"https://www.3dstoreitalia.com/products/bambu-lab-x2d-combo?variant=53328793829719"},
+        "ditaly": {"mpn":"PF004-P+SA007-EU","url":"https://www.3ditalyshop.it/prodotto/stampanti-3d/bambu-lab/bambu-lab-x2d-combo/"},
+        "galaxus": {"id":"69464806","ean":"6937285508515","url":"https://www.galaxus.it/it/s1/product/bambu-lab-x2d-combo-256-x-256-x-260-mm-stampante-3d-69464806"}
       },
       {
         "id": "pla-refill", "category": "filament", "group": "pla-refill", "name": "PLA Basic refill", "option": "Nero", "spec": "Refill · 1 kg",
@@ -500,6 +509,61 @@
         "id": "pla-bobina-10502", "category": "filament", "group": "pla-bobina", "name": "PLA Basic con bobina", "option": "Verde vischio", "spec": "Bobina inclusa · 1 kg",
         "bambu": {"cents":1999,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/pla-basic-filament?id=599083438524203008"},
         "jake": {"ean":"6975337035046","mpn":"A00-G2-1.75-1000-SPL","url":"https://www.3djake.it/bambu-lab/pla-basic-mistletoe-green?sai=23879"}
+      },
+      {
+        "id": "petg-hf-bobina-b0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Blu", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-B0-1.75-1000-SPL","ean":"6975337038269","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724655959"},
+        "ditaly": {"mpn":"G02-B0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-blue/"}
+      },
+      {
+        "id": "petg-hf-bobina-r0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Rosso", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-R0-1.75-1000-SPL","ean":"6975337038245","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724623191"},
+        "ditaly": {"mpn":"G02-R0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-red/"},
+        "galaxus": {"id":"53993552","ean":"6975337038245","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-hf-petg-1000-g-175-mm-filamenti-stampa-3d-53993552"}
+      },
+      {
+        "id": "petg-hf-bobina-y0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Giallo", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-Y0-1.75-1000-SPL","ean":"6975337038238","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724787031"}
+      },
+      {
+        "id": "petg-hf-bobina-g0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Verde", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-G0-1.75-1000-SPL","ean":"6975337038252","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724819799"},
+        "galaxus": {"id":"53798907","ean":"6975337038252","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-hf-petg-1000-g-filamenti-stampa-3d-53798907"}
+      },
+      {
+        "id": "petg-hf-bobina-a0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Arancione", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-A0-1.75-1000-SPL","ean":"6975337038276","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724852567"}
+      },
+      {
+        "id": "petg-hf-bobina-k0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Nero", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-K0-1.75-1000-SPL","ean":"6975337038221","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724688727"},
+        "galaxus": {"id":"54230233","ean":"6975337038221","url":"https://www.galaxus.it/it/s1/product/bambu-lab-petg-hf-petg-1000-g-175-mm-filamenti-stampa-3d-54230233"}
+      },
+      {
+        "id": "petg-hf-refill-k0", "family": "petg-hf", "group": "petg-hf-refill", "category": "filament", "name": "PETG HF refill", "option": "Nero", "spec": "Refill · 1 kg",
+        "italia": {"mpn":"G02-K0-1.75-1000-SPLFREE","ean":"6975337038580","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=51587527934295"}
+      },
+      {
+        "id": "petg-hf-bobina-w0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Bianco", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-W0-1.75-1000-SPL","ean":"6975337038207","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724721495"},
+        "ditaly": {"mpn":"G02-W0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-white/"}
+      },
+      {
+        "id": "petg-hf-refill-w0", "family": "petg-hf", "group": "petg-hf-refill", "category": "filament", "name": "PETG HF refill", "option": "Bianco", "spec": "Refill · 1 kg",
+        "italia": {"mpn":"G02-W0-1.75-1000-SPLFREE","ean":"6975337038634","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=51587528393047"}
+      },
+      {
+        "id": "petg-hf-bobina-d0", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Grigio", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-D0-1.75-1000-SPL","ean":"6975337038214","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=50173724754263"},
+        "ditaly": {"mpn":"G02-D0-1.75-1000-SPL","url":"https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/petg-hf-bambu-lab/petg-hf-filamento-bambu-lab-colore-gray/"}
+      },
+      {
+        "id": "petg-hf-refill-d0", "family": "petg-hf", "group": "petg-hf-refill", "category": "filament", "name": "PETG HF refill", "option": "Grigio", "spec": "Refill · 1 kg",
+        "italia": {"mpn":"G02-D0-1.75-1000-SPLFREE","ean":"6975337038627","url":"https://www.3dstoreitalia.com/products/bambulab-petg-hf-with-reusable-spool?variant=51587531571543"}
+      },
+      {
+        "id": "petg-hf-bobina-g2", "family": "petg-hf", "group": "petg-hf-bobina", "category": "filament", "name": "PETG HF con bobina", "option": "Verde foresta", "spec": "Bobina inclusa · 1 kg",
+        "italia": {"mpn":"G02-G2-1.75-1000-SPL","ean":"6937285508010","url":"https://www.3dstoreitalia.com/products/bambu-lab-petg-hf-forest-green-1-kg-con-bobina?variant=54853623578967"}
       },
       {
         "id": "petg-basic-bobina-30106", "family": "petg-basic", "group": "petg-basic-bobina", "category": "filament", "name": "PETG Basic con bobina", "option": "Bianco", "spec": "Bobina inclusa · 1 kg",
@@ -888,11 +952,27 @@
         "bambu": {"cents":10900,"url":"https://eu.store.bambulab.com/it/products/ams-ht?id=692625462546800651"},
         "jake": {"ean":"6937285502407","mpn":"SA008-EU","url":"https://www.3djake.it/bambu-lab/ams-ht"},
         "ditaly": {"url":"https://www.3ditalyshop.it/prodotto/ricambi/accessori-bambu-lab/bambulab-ams-ht/"}
+      },
+      {
+        "id": "ams-2-pro", "family": "ams-2-pro", "category": "accessories", "name": "AMS 2 Pro", "spec": "Unità singola, senza accessori aggiuntivi",
+        "bambu": {"cents":21900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/ams-2-pro?id=692954507365048341"},
+        "jake": {"mpn":"SA007","ean":"6937285511157","url":"https://www.3djake.it/bambu-lab/ams-2-pro"},
+        "galaxus": {"id":"56948509","ean":"6977252428934","url":"https://www.galaxus.it/it/s1/product/bambu-lab-ams-2-pro-accessori-accessori-3d-56948509"}
+      },
+      {
+        "id": "textured-pei-p2s", "family": "bambu-textured-pei-plate", "category": "accessories", "name": "Textured PEI per P2S", "spec": "Piastra ufficiale Bambu Lab · FAP033",
+        "bambu": {"cents":3599,"availability":"out_of_stock","url":"https://eu.store.bambulab.com/it/products/bambu-textured-pei-plate?id=654583152638226433"},
+        "jake": {"mpn":"FAP033","ean":"6937285506474","url":"https://www.3djake.it/bambu-lab/bambu-textured-pei-plate?sai=40731"}
+      },
+      {
+        "id": "s1", "family": "s1", "category": "scanner", "name": "Bambu Lab S1", "spec": "Scanner 3D portatile · DS001-A-EU",
+        "bambu": {"cents":169900,"availability":"in_stock","url":"https://eu.store.bambulab.com/it/products/s1?id=802064750165925892"},
+        "jake": {"mpn":"DS001-A-EU","ean":"6937285520067","url":"https://www.3djake.it/bambu-lab/s1-3d-scanner"}
       }
     ]
   </script>
   <script>
-    const categoryNames = { printers: "Stampanti", filament: "Filamenti", accessories: "Accessori" };
+    const categoryNames = { printers: "Stampanti", filament: "Filamenti", accessories: "Accessori", scanner: "Scanner 3D" };
     const products = JSON.parse(document.querySelector("#catalogue-data").textContent);
     const comparisonGroups = new Map();
     for (const product of products) {
@@ -1013,23 +1093,30 @@
         calculateDiTaly(product, quantity), calculateGalaxus(product, quantity)];
     }
 
-    function calculate(product, quantity) {
+    function calculateBambu(product, quantity) {
+      const shop = storeNames.bambu;
+      if (!product.bambu) return { shop, unmatched: true };
       const filament = product.category === "filament";
       const bambu = currentOffer(product, "bambu");
-      const id = new URL(bambu.url).searchParams.get("id");
+      const url = new URL(bambu.url);
+      const id = url.searchParams.get("id");
+      const slug = url.pathname.split("/").at(-1);
       const promo = currentPromo(id, bambu.cents);
       const volume = promoPrice(promo, quantity, bambu.cents);
       const discount = !promo && filament && !product.family && !bambu.observedAt ? (tiers.find(([minimum]) => quantity >= minimum)?.[1] ?? 0) : 0;
       const bambuUnit = Math.round(volume.unit * (100 - discount) / 100);
       const bambuSubtotal = Math.round(bambuUnit * quantity * 122 / 119);
-      const bambuShipping = product.category === "printers" ? (product.family === "p2s" ? 1400 : 1300)
-        : filament && bambuSubtotal >= 5500 ? 0 : 1000;
-      return [
-        { ...bambu, shop: "Bambu Lab EU", subtotal: bambuSubtotal, shipping: bambuShipping,
-          total: bambuSubtotal + bambuShipping, estimated: true, discount, volumeLabel: promoMarkup(promo, volume, quantity),
-          checkTiers: !promo && filament && quantity >= 4 && Boolean(bambu.observedAt) },
-        ...calculateRetailers(product, quantity)
-      ];
+      const category = product.category === "scanner" ? "laser"
+        : slug.startsWith("ams-") ? "ams" : product.category;
+      const shipping = estimateShipping({ category, slug }, bambuSubtotal, product, quantity);
+      return { ...bambu, shop, subtotal: bambuSubtotal, shipping,
+        total: shipping === null ? null : bambuSubtotal + shipping, estimated: true, discount,
+        volumeLabel: promoMarkup(promo, volume, quantity),
+        checkTiers: !promo && filament && quantity >= 4 && Boolean(bambu.observedAt) };
+    }
+
+    function calculate(product, quantity) {
+      return [calculateBambu(product, quantity), ...calculateRetailers(product, quantity)];
     }
 
     function offerMarkup(offer, cheapest, name) {
@@ -1250,7 +1337,8 @@
     const dialogOffer = document.querySelector("#dialog-offer");
     const pageSize = 24;
     const selectedVariants = new Map();
-    const comparisonVariants = new Map(products.map(product => [new URL(product.bambu.url).searchParams.get("id"), product]));
+    const comparisonVariants = new Map(products.filter(product => product.bambu)
+      .map(product => [new URL(product.bambu.url).searchParams.get("id"), product]));
     const collator = new Intl.Collator("it", { numeric: true, sensitivity: "base" });
     const integerFormatter = new Intl.NumberFormat("it-IT");
     let inventory = [];
