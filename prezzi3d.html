@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Confronta disponibilità e totale spedito in Italia per stampanti, filamenti e accessori Bambu Lab.">
+  <meta name="theme-color" content="#192f26">
   <title>Prezzi3D — Confronto Bambu Lab</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./logo-prezzi3d.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="./logo-prezzi3d.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./logo-prezzi3d-apple.png" sizes="180x180">
+  <script defer src="./installazione.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -30,6 +33,7 @@
     .top .wrap { min-height: 67px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
     .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.25rem; font-weight: 780; letter-spacing: -.05em; }
     .brand-mark { display: block; width: 36px; height: 36px; border-radius: 8px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .35rem .7rem; }
     .market { font-size: .875rem; color: var(--muted); font-weight: 600; }
     main { padding-block: 1.75rem 3rem; }
     .hero { display: grid; grid-template-columns: 1.45fr 1fr; min-height: 300px; overflow: hidden; border-radius: 23px; background: #192f26; color: var(--white); }
@@ -91,10 +95,10 @@
     .product-dialog::backdrop { background: #11291dc0; }
     .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: .75rem; flex: none; }
     .dialog-heading h2 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.025em; }
-    .dialog-controls { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: .55rem; margin-bottom: .85rem; flex: none; }
+    .dialog-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; margin-bottom: .85rem; flex: none; }
     .dialog-controls label { display: grid; gap: .3rem; font-size: .875rem; font-weight: 650; min-width: 0; }
     .dialog-controls[hidden], .dialog-controls label[hidden] { display: none; }
-    .dialog-controls input { width: 100%; padding: .56rem .45rem; border-radius: 9px; border: 1px solid #c8d7cb; color: inherit; }
+    .dialog-controls .stepper { justify-self: start; }
     .dialog-offer { min-height: 0; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; border: 1px solid var(--line); border-radius: 12px; padding: .75rem; background: var(--mist); }
     .volume-promo { margin: .28rem 0; color: var(--green); font-size: .85rem; font-weight: 650; }
     .catalogue { display: grid; gap: .72rem; }
@@ -125,6 +129,7 @@
     .stepper button:hover:not(:disabled) { background: #eaf3e9; }
     .stepper button:disabled { color: #68756c; cursor: default; }
     .stepper input { width: 3ch; appearance: textfield; }
+    .dialog-controls .stepper button, .dialog-controls .stepper input { min-height: 42px; }
     .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
     .stepper :focus-visible { outline-offset: -3px; }
     details { margin-top: 1rem; border-top: 1px solid #ccd8ce; color: var(--muted); padding-top: .8rem; font-size: .875rem; }
@@ -148,20 +153,39 @@
       .hero figure::after { width: 175px; }
       .section-head { display: block; }
       .section-head p { margin-top: .32rem; }
+      .sync span { display: block; }
+      .sync span + span::before { content: none; }
       .product { padding: .55rem; }
       .offers { grid-template-columns: 1fr; gap: .35rem; }
-      .offer { padding: .6rem .5rem; }
-      .shop-line { align-content: start; }
+      .offer { padding: .65rem .7rem; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .45rem; }
+      .offer > * { grid-column: 1 / -1; }
+      .offer > .shop-line { grid-column: 1; align-content: start; }
+      .offer > .total, .offer > .inventory-price { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
       .total small { display: block; margin-top: .2rem; }
+      .offer > .inventory-price small { display: block; }
+      .shop-line strong, .total small { overflow-wrap: anywhere; }
+      .offer > .shop-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.2rem; }
+      .filter, .stepper button, .stepper input { min-height: 44px; }
+      .stepper button { width: 44px; }
+      .stepper input { width: 42px; }
+      .stepper input, .variant-select, .inventory-controls input, .inventory-controls select { font-size: 1rem; }
+      .product-dialog { padding: .8rem; }
+      .dialog-controls { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-bottom: .65rem; }
+      .dialog-controls .quantity-control { display: flex; align-items: center; justify-content: space-between; }
+      .dialog-controls .stepper button, .dialog-controls .stepper input { min-height: 44px; }
+      .dialog-offer { padding: .4rem; scrollbar-gutter: auto; }
     }
-    @media print { .hero figure, .filters, .stepper { display: none; } }
+    @media print { .hero figure, .filters, .stepper, #install-app { display: none; } }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <div class="brand"><img class="brand-mark" src="./logo-prezzi3d.png" alt="" width="36" height="36">Prezzi3D</div>
-      <span class="market">Consegna in Italia</span>
+      <div class="header-actions">
+        <span class="market">Consegna in Italia</span>
+        <button class="filter" type="button" id="install-app" aria-label="Installa Prezzi3D" hidden>Installa</button>
+      </div>
     </div>
   </header>
   <main class="wrap">
@@ -229,7 +253,14 @@
     </div>
     <div class="dialog-controls" id="dialog-controls">
       <label id="dialog-variant-label">Variante <select class="variant-select" id="dialog-variant"></select></label>
-      <label>Quantità <input type="number" min="1" max="99" step="1" value="1" inputmode="numeric" id="dialog-quantity"></label>
+      <div class="quantity-control">
+        <label for="dialog-quantity">Quantità</label>
+        <div class="stepper">
+          <button type="button" id="dialog-decrease" aria-label="Riduci quantità" disabled>−</button>
+          <input type="number" min="1" max="99" step="1" value="1" inputmode="numeric" id="dialog-quantity">
+          <button type="button" id="dialog-increase" aria-label="Aumenta quantità">+</button>
+        </div>
+      </div>
     </div>
     <div class="dialog-offer" id="dialog-offer" aria-live="polite"></div>
   </dialog>
@@ -822,6 +853,8 @@
     const dialogControls = document.querySelector("#dialog-controls");
     const dialogVariant = document.querySelector("#dialog-variant");
     const dialogQuantity = document.querySelector("#dialog-quantity");
+    const dialogDecrease = document.querySelector("#dialog-decrease");
+    const dialogIncrease = document.querySelector("#dialog-increase");
     const dialogOffer = document.querySelector("#dialog-offer");
     const pageSize = 24;
     const selectedVariants = new Map();
@@ -1025,6 +1058,8 @@
       const variant = item.variants.find(entry => entry.id === dialogVariant.value);
       const quantity = dialogQuantity.valueAsNumber;
       if (Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity) {
+        dialogDecrease.disabled = quantity === 1;
+        dialogIncrease.disabled = quantity === maxQuantity;
         const matched = comparisonVariants.get(variant?.id);
         const bambu = inventoryOffer(item, variant, quantity);
         if (!matched) {
@@ -1033,7 +1068,7 @@
         }
         const external = [calculateJake(matched, quantity), calculateItalia(matched, quantity), calculateDiTaly(matched, quantity)]
           .map(offer => offerMarkup(offer, false, matched.name)).join("");
-        dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer"><strong>Bambu Lab EU</strong>${bambu}</div>${external}</div>`;
+        dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer"><div class="shop-line"><strong>Bambu Lab EU</strong></div>${bambu}</div>${external}</div>`;
       }
     }
 
@@ -1068,10 +1103,13 @@
     });
     dialogVariant.addEventListener("change", refreshDialog);
     dialogQuantity.addEventListener("input", refreshDialog);
-    dialogQuantity.addEventListener("change", () => {
-      dialogQuantity.value = String(Math.max(1, Math.min(maxQuantity, Math.trunc(dialogQuantity.valueAsNumber) || 1)));
+    function setDialogQuantity(quantity) {
+      dialogQuantity.value = String(Math.max(1, Math.min(maxQuantity, Math.trunc(quantity) || 1)));
       refreshDialog();
-    });
+    }
+    dialogQuantity.addEventListener("change", () => setDialogQuantity(dialogQuantity.valueAsNumber));
+    dialogDecrease.addEventListener("click", () => setDialogQuantity(dialogQuantity.valueAsNumber - 1));
+    dialogIncrease.addEventListener("click", () => setDialogQuantity(dialogQuantity.valueAsNumber + 1));
     inventoryDialog.addEventListener("close", () => {
       dialogSlug = "";
       (dialogueTrigger?.isConnected ? dialogueTrigger : inventorySearch).focus({ preventScroll: true });

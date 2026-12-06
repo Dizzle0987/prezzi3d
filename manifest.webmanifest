@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Prezzi3D",
+  "short_name": "Prezzi3D",
+  "description": "Confronta prezzi, disponibilità e spedizione in Italia per stampanti 3D, filamenti e accessori Bambu Lab.",
+  "lang": "it",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f0",
+  "theme_color": "#192f26",
+  "icons": [
+    { "src": "./logo-prezzi3d.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./logo-prezzi3d-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./logo-prezzi3d-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

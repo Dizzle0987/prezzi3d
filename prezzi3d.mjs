@@ -16,6 +16,15 @@ const refreshInterval = 6 * 60 * 60 * 1000;
 const maxPageBytes = 8 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
 const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"]];
+const staticTypes = new Map([
+  ["/catalogo.json", "application/json; charset=utf-8"],
+  ["/promozioni.json", "application/json; charset=utf-8"],
+  ["/manifest.webmanifest", "application/manifest+json; charset=utf-8"],
+  ["/service-worker.js", "text/javascript; charset=utf-8"],
+  ["/installazione.js", "text/javascript; charset=utf-8"],
+  ...["logo-prezzi3d.png", "logo-prezzi3d-512.png", "logo-prezzi3d-maskable.png", "logo-prezzi3d-apple.png"]
+    .map(name => ["/" + name, "image/png"])
+]);
 
 function readCatalogue(html) {
   const json = html.match(/<script id="catalogue-data" type="application\/json">([\s\S]*?)<\/script>/)?.[1];
@@ -247,16 +256,15 @@ async function main() {
     if (path === "/offerte.json") {
       return response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(state));
     }
-    if (path === "/catalogo.json" || path === "/promozioni.json" || path === "/logo-prezzi3d.png") {
+    if (staticTypes.has(path)) {
       try {
         const data = await readFile(new URL("." + path, import.meta.url));
-        const contentType = path.endsWith(".png") ? "image/png" : "application/json; charset=utf-8";
-        return response.writeHead(200, { "Content-Type": contentType }).end(data);
+        return response.writeHead(200, { "Content-Type": staticTypes.get(path) }).end(data);
       } catch {
         return response.writeHead(404).end();
       }
     }
-    if (path === "/" || path === "/prezzi3d.html") {
+    if (path === "/" || path === "/prezzi3d.html" || path === "/index.html") {
       return response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(html);
     }
     return response.writeHead(404).end();
