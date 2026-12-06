@@ -49,7 +49,7 @@ jobs:
           if [ ! -s "$PREZZI3D_CATALOG_FILE" ]; then
             cp catalogo.json "$PREZZI3D_CATALOG_FILE"
           fi
-          if ! node catalogo-bambu.mjs; then
+          if [ "$GITHUB_EVENT_NAME" != push ] && ! node catalogo-bambu.mjs; then
             echo "::warning::Catalogo parziale. Le varianti non aggiornate conservano l'ultima rilevazione."
           fi
       - name: Salva i dati per la prossima esecuzione
@@ -63,6 +63,7 @@ jobs:
           cp prezzi3d.html _site/index.html
           cp .price-cache/offerte.json _site/offerte.json
           cp .price-cache/catalogo.json _site/catalogo.json
+          cp promozioni.json _site/promozioni.json
       - name: Carica il portale
         uses: actions/upload-pages-artifact@v4
         with:
