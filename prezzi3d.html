@@ -44,7 +44,7 @@
     .hero figure { margin: 0; display: grid; place-items: center; position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 42% 42%, #f1ffd6, #cae99c 75%); }
     .hero figure::before, .hero figure::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border: 1px solid #254b3233; border-radius: 50%; width: 83%; }
     .hero figure::after { width: 69%; }
-    .hero img { display: block; position: absolute; width: 100%; height: 100%; object-fit: contain; padding: .6rem .6rem 1.8rem; mix-blend-mode: multiply; }
+    .hero img { display: block; position: absolute; width: 100%; height: 100%; object-fit: contain; padding: .6rem .6rem 1.8rem; filter: brightness(1.035); mix-blend-mode: multiply; }
     .hero figcaption { position: absolute; bottom: .7rem; right: 1rem; color: #284534; font-size: .78rem; border-radius: 999px; padding: .2rem .55rem; background: #e6f4ce; }
     section { margin-top: 2.2rem; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
@@ -245,7 +245,7 @@
         <summary>Come calcoliamo i totali</summary>
         <p>I prezzi mostrati includono l’IVA. Ogni confronto simula un ordine indipendente per la variante visualizzata. Per Bambu Lab EU stimiamo l’IVA italiana (22%) partendo dal prezzo esposto con IVA tedesca (19%) e applichiamo la tariffa italiana. Per 3DJake usiamo il prezzo con IVA italiana e sommiamo la tariffa standard e gli eventuali supplementi per articolo.</p>
         <p>Il simulatore applica gli scaglioni promozionali rilevati per la variante scelta. A quantità diverse, il subtotale e la soglia per la spedizione gratuita vengono ricalcolati. Omaggi e sconti sono soggetti alle condizioni dello store e alla disponibilità al momento dell’ordine.</p>
-        <p>Per 3DiTALY Shop applichiamo l’IVA italiana del 22% ai prezzi esposti al netto. Quando manca una tariffa di consegna pubblica mostriamo «Spedizione da verificare». Il totale più basso si riferisce alle offerte con spedizione calcolabile. <a href="https://www.3ditalyshop.it/termini-e-condizioni/#spedizioni">Condizioni 3DiTALY Shop</a></p>
+        <p>Per 3DiTALY Shop applichiamo l’IVA italiana del 22% ai prezzi esposti al netto. Quando manca una tariffa di consegna pubblica mostriamo «Spedizione da verificare». Il totale più basso confronta le offerte con spedizione calcolabile, incluse quelle esaurite. <a href="https://www.3ditalyshop.it/termini-e-condizioni/#spedizioni">Condizioni 3DiTALY Shop</a></p>
         <p>Per Galaxus Italia usiamo le offerte vendute direttamente da Galaxus e la sua tariffa standard per l’Italia. <a href="https://www.galaxus.it/it/guide/28">Spedizione Galaxus</a></p>
         <p>Le tariffe e il totale definitivo sono confermati dal negozio. <a href="https://eu.store.bambulab.com/it/policies/shipping-policy">Spedizione Bambu Lab EU</a> · <a href="https://www.3djake.it/info/spedizione-consegna-ordine">Spedizione 3DJake</a> · <a href="https://www.3dstoreitalia.com/policies/shipping-policy">Spedizione 3D Store Italia</a></p>
       </details>
@@ -1127,6 +1127,10 @@
       return `${price(total ?? subtotal)} <small>${label}</small>`;
     }
 
+    function offerShopMarkup(shop, cheapest) {
+      return `<div class="shop-line"><strong>${shop}</strong>${cheapest ? '<span class="best-label">Totale più basso</span>' : ""}</div>`;
+    }
+
     function offerMarkup(offer, cheapest, name) {
       const status = availability[offer.availability];
       const restock = offer.restockDate;
@@ -1141,7 +1145,7 @@
       const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt))
         : offer.subtotal === null ? "In attesa di rilevazione" : "Dati iniziali";
       return `<div class="offer${cheapest ? " best" : ""}">
-        <div class="shop-line"><strong>${offer.shop}</strong>${cheapest ? '<span class="best-label">Totale più basso</span>' : ""}</div>
+        ${offerShopMarkup(offer.shop, cheapest)}
         <p class="total${offer.subtotal === null ? " price-unavailable" : ""}">${offerPriceMarkup(offer.subtotal, offer.total, missingPrice)}</p>
         ${offer.subtotal === null ? "" : `<p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>`}
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
@@ -1153,13 +1157,18 @@
       </div>`;
     }
 
+    function lowestTotal(offers) {
+      const cutoff = Date.now() - 86400000;
+      const comparable = offers.filter(offer => Number.isSafeInteger(offer.total) &&
+        Date.parse(offer.observedAt) > cutoff && ["in_stock", "preorder", "out_of_stock"].includes(offer.availability));
+      if (comparable.length > 1) {
+        return comparable.find(offer => comparable.every(other => offer === other || offer.total < other.total));
+      }
+    }
+
     function renderOffers(product, quantity) {
       const offers = calculate(product, quantity);
-      const comparable = offers.filter(offer => offer.total !== null &&
-        Date.now() - Date.parse(offer.observedAt) < 86400000 &&
-        (offer.availability === "in_stock" || offer.availability === "preorder"));
-      const cheapest = comparable.length > 1 && comparable.find(offer =>
-        comparable.every(other => offer === other || offer.total < other.total));
+      const cheapest = lowestTotal(offers);
       return offers.map(offer => offerMarkup(offer, cheapest === offer, product.name)).join("");
     }
 
@@ -1392,15 +1401,7 @@
       return subtotal >= 5500 ? 0 : 1000;
     }
 
-    function inventoryOffer(item, variant, quantity = 1, inComparison = false) {
-      if (item.saleChannel === "dealers") {
-        return '<p class="status pending">Vendita tramite rivenditori autorizzati</p><a class="shop-link" href="https://bambulab.com/dealer" target="_blank" rel="noopener noreferrer">Cerca un rivenditore Bambu Lab</a>';
-      }
-      const target = new URL("/it/products/" + item.slug, "https://eu.store.bambulab.com");
-      target.searchParams.set("skr", "yes");
-      if (variant?.id) target.searchParams.set("id", variant.id);
-      const stockStatus = variant?.availability;
-      const label = Object.hasOwn(availability, stockStatus) ? availability[stockStatus] : availability.unknown;
+    function inventoryPricing(item, variant, quantity) {
       const validPrice = Number.isSafeInteger(variant?.cents) && variant.cents > 0;
       const promo = validPrice ? currentPromo(variant.id, variant.cents) : null;
       const volume = promoPrice(promo, quantity, variant?.cents ?? 0);
@@ -1408,13 +1409,27 @@
       const subtotal = validPrice ? Math.round(volume.unit * quantity * 122 / 119) : null;
       const shipping = subtotal === null ? null : estimateShipping(item, subtotal, variant, quantity);
       const total = shipping === null ? null : subtotal + shipping;
+      return { unit, subtotal, shipping, total, promo, volume, availability: variant?.availability,
+        observedAt: variant?.observedAt ?? item.observedAt };
+    }
+
+    function inventoryOffer(item, variant, quantity = 1, comparisonPricing) {
+      if (item.saleChannel === "dealers") {
+        return '<p class="status pending">Vendita tramite rivenditori autorizzati</p><a class="shop-link" href="https://bambulab.com/dealer" target="_blank" rel="noopener noreferrer">Cerca un rivenditore Bambu Lab</a>';
+      }
+      const target = new URL("/it/products/" + item.slug, "https://eu.store.bambulab.com");
+      target.searchParams.set("skr", "yes");
+      if (variant?.id) target.searchParams.set("id", variant.id);
+      const pricing = comparisonPricing ?? inventoryPricing(item, variant, quantity);
+      const { unit, subtotal, shipping, total, promo, volume, availability: stockStatus, observedAt } = pricing;
+      const label = Object.hasOwn(availability, stockStatus) ? availability[stockStatus] : availability.unknown;
       const postage = subtotal === null ? "" : shipping === null ? "Spedizione da verificare" :
         price(subtotal) + " merce · " + (shipping === 0 ? "Spedizione gratis" : price(shipping) + " sped.");
       const matched = comparisonVariants.get(variant?.id);
-      const timestamp = item.observedAt && Number.isFinite(Date.parse(item.observedAt)) ? dateTime.format(new Date(item.observedAt)) : null;
-      const priceClass = inComparison ? (validPrice ? "total" : "total price-unavailable") : "inventory-price";
+      const timestamp = Number.isFinite(Date.parse(observedAt)) ? dateTime.format(new Date(observedAt)) : null;
+      const priceClass = comparisonPricing ? (subtotal === null ? "total price-unavailable" : "total") : "inventory-price";
       return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
-        ${postage ? `<p class="${inComparison ? "breakdown" : "observed"}">${postage}</p>` : ""}
+        ${postage ? `<p class="${comparisonPricing ? "breakdown" : "observed"}">${postage}</p>` : ""}
         ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
         ${promoMarkup(promo, volume, quantity)}
         <p class="status${stockStatus === "in_stock" ? "" : " pending"}">${label}</p>
@@ -1548,13 +1563,20 @@
         dialogIncrease.disabled = quantity === maxQuantity;
         const matched = comparisonVariants.get(variant?.id);
         const retailers = matched ? calculateRetailers(matched, quantity) : [];
-        const bambu = inventoryOffer(item, variant, quantity, retailers.length > 0);
         if (!retailers.length) {
-          dialogOffer.innerHTML = bambu;
+          dialogOffer.innerHTML = inventoryOffer(item, variant, quantity);
           return;
         }
-        const external = retailers.map(offer => offerMarkup(offer, false, matched.name)).join("");
-        dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer"><div class="shop-line"><strong>Bambu Lab EU</strong></div>${bambu}</div>${external}</div>`;
+        const latest = currentOffer(matched, "bambu");
+        const itemTime = Date.parse(item.observedAt);
+        const useLatest = Number.isFinite(Date.parse(latest.observedAt)) &&
+          (!Number.isFinite(itemTime) || Date.parse(latest.observedAt) > itemTime);
+        const selection = useLatest ? { ...variant, cents: latest.cents, availability: latest.availability, observedAt: latest.observedAt } : variant;
+        const pricing = inventoryPricing(item, selection, quantity);
+        const cheapest = lowestTotal([pricing, ...retailers]);
+        const bambu = inventoryOffer(item, selection, quantity, pricing);
+        const external = retailers.map(offer => offerMarkup(offer, cheapest === offer, matched.name)).join("");
+        dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer${cheapest === pricing ? " best" : ""}">${offerShopMarkup(storeNames.bambu, cheapest === pricing)}${bambu}</div>${external}</div>`;
       }
     }
 

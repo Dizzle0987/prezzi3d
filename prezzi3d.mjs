@@ -105,7 +105,7 @@ async function syncFeatured() {
   const origin = "https://eu.store.bambulab.com";
   const home = await readStorePage(origin + "/it?skr=yes", origin);
   const hero = home.split('data-testid="bbl-hero-v2-root-v2"')[1]?.split('data-testid="bbl-hot-picks')[0] ?? "";
-  const links = [...hero.matchAll(/<a\b[^>]*data-testid="bbl-hero-v2-cta-primary-v2"[^>]*href="(\/it\/products\/[a-z0-9-]+)"/g)];
+  const links = [...hero.matchAll(/<a\b[^>]*data-testid="bbl-hero-v2-cta-primary-v2"[^>]*href="(\/it\/products\/[a-z0-9-]+)(?:[?#][^"]*)?"/g)];
   const path = links[0]?.[1];
   if (!path) return null;
   const html = await readStorePage(origin + path + "?skr=yes", origin);
