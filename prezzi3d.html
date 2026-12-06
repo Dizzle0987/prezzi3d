@@ -117,7 +117,6 @@
     .shop-line strong { font-size: .95rem; }
     .best-label { color: #214728; background: #d9eecb; border-radius: 99px; padding: .15rem .48rem; font-size: .75rem; font-weight: 700; }
     .total { margin: .25rem 0 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; font-weight: 760; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-    .total.price-unavailable { font-size: 1rem; line-height: 1.25; letter-spacing: normal; }
     .total small { font-size: .78rem; font-weight: 650; letter-spacing: 0; color: var(--muted); }
     .breakdown { color: var(--muted); font-size: .83rem; margin: .3rem 0; }
     .status { display: flex; align-items: center; gap: .35rem; font-size: .875rem; color: #24593a; margin: .28rem 0; font-weight: 650; }
@@ -1673,9 +1672,14 @@
         unmatched: !product.galaxus, belowMinimum };
     }
 
+    function hasPrice(offer) {
+      return Number.isSafeInteger(offer.subtotal) && offer.subtotal > 0;
+    }
+
     function calculateRetailers(product, quantity) {
       return [calculateJake(product, quantity), calculateItalia(product, quantity),
-        calculateDiTaly(product, quantity), calculateGalaxus(product, quantity)].filter(offer => !offer.unmatched);
+        calculateDiTaly(product, quantity), calculateGalaxus(product, quantity)]
+        .filter(offer => !offer.unmatched && hasPrice(offer));
     }
 
     function calculateBambu(product, quantity) {
@@ -1701,11 +1705,12 @@
 
     function calculate(product, quantity) {
       const retailers = calculateRetailers(product, quantity);
-      return product.bambu ? [calculateBambu(product, quantity), ...retailers] : retailers;
+      const bambu = product.bambu ? calculateBambu(product, quantity) : null;
+      return bambu && hasPrice(bambu) ? [bambu, ...retailers] : retailers;
     }
 
-    function offerPriceMarkup(subtotal, total, missingPrice = "Prezzo da verificare") {
-      if (subtotal === null) return missingPrice;
+    function offerPriceMarkup(subtotal, total) {
+      if (subtotal === null) return "Prezzo da verificare";
       const label = total === null ? "solo merce" : "totale stimato";
       return `${price(total ?? subtotal)} <small>${label}</small>`;
     }
@@ -1724,13 +1729,11 @@
         offer.shipping === null ? "Spedizione da verificare" :
         offer.shipping === 0 ? "Spedizione gratis" + (offer.freeUntil ? " fino al " + offer.freeUntil.split("-").reverse().join("/") : "")
           : price(offer.shipping) + " sped.";
-      const missingPrice = offer.availability === "out_of_stock" ? "Prezzo non pubblicato" : "Prezzo da verificare";
-      const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt))
-        : offer.subtotal === null ? "In attesa di rilevazione" : "Dati iniziali";
+      const observed = offer.observedAt ? "Rilevato " + dateTime.format(new Date(offer.observedAt)) : "Dati iniziali";
       return `<div class="offer${cheapest ? " best" : ""}">
         ${offerShopMarkup(offer.shop, cheapest)}
-        <p class="total${offer.subtotal === null ? " price-unavailable" : ""}">${offerPriceMarkup(offer.subtotal, offer.total, missingPrice)}</p>
-        ${offer.subtotal === null ? "" : `<p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>`}
+        <p class="total">${offerPriceMarkup(offer.subtotal, offer.total)}</p>
+        <p class="breakdown">${price(offer.subtotal)} merce · ${shipping}${offer.discount ? " · −" + offer.discount + "%" : ""}</p>
         <p class="status${offer.availability === "in_stock" ? "" : " pending"}">${status}</p>
         ${showRestock ? `<p class="observed">Rientro previsto dal <time datetime="${restock}">${stockDate.format(new Date(restock))}</time></p>` : ""}
         ${offer.volumeLabel ?? ""}
@@ -1802,7 +1805,7 @@
       const offers = calculate(product, clamped);
       const totals = offers.map(offer =>
         offer.total !== null ? `Totale ${offer.shop} ${price(offer.total)}`
-          : offer.subtotal !== null ? `${offer.shop} ${price(offer.subtotal)}, spedizione da verificare` : `${offer.shop}, prezzo da verificare`);
+          : `${offer.shop} ${price(offer.subtotal)}, spedizione da verificare`);
       announcement.textContent = `${product.name}, ${clamped}. ${totals.join(". ")}.`;
     }
 
@@ -2010,7 +2013,7 @@
         price(subtotal) + " merce · " + (shipping === 0 ? "Spedizione gratis" : price(shipping) + " sped.");
       const matched = comparisonVariants.get(variant?.id);
       const timestamp = Number.isFinite(Date.parse(observedAt)) ? dateTime.format(new Date(observedAt)) : null;
-      const priceClass = comparisonPricing ? (subtotal === null ? "total price-unavailable" : "total") : "inventory-price";
+      const priceClass = comparisonPricing ? "total" : "inventory-price";
       return `<p class="${priceClass}">${offerPriceMarkup(subtotal, total)}</p>
         ${postage ? `<p class="${comparisonPricing ? "breakdown" : "observed"}">${postage}</p>` : ""}
         ${quantity > 1 && unit !== null ? `<p class="observed">${price(unit)} al pezzo con IVA IT stimata${!promo && item.category === "filament" && quantity >= 4 ? " · sconti quantità da verificare" : ""}</p>` : ""}
@@ -2145,8 +2148,7 @@
         dialogDecrease.disabled = quantity === 1;
         dialogIncrease.disabled = quantity === maxQuantity;
         const matched = comparisonVariants.get(variant?.id);
-        const retailers = matched ? calculateRetailers(matched, quantity) : [];
-        if (!retailers.length) {
+        if (!matched) {
           dialogOffer.innerHTML = inventoryOffer(item, variant, quantity);
           return;
         }
@@ -2155,11 +2157,18 @@
         const useLatest = Number.isFinite(Date.parse(latest.observedAt)) &&
           (!Number.isFinite(itemTime) || Date.parse(latest.observedAt) > itemTime);
         const selection = useLatest ? { ...variant, cents: latest.cents, availability: latest.availability, observedAt: latest.observedAt } : variant;
+        const retailers = calculateRetailers(matched, quantity);
+        if (!retailers.length) {
+          dialogOffer.innerHTML = inventoryOffer(item, selection, quantity);
+          return;
+        }
         const pricing = inventoryPricing(item, selection, quantity);
         const cheapest = lowestTotal([pricing, ...retailers]);
-        const bambu = inventoryOffer(item, selection, quantity, pricing);
+        const bambu = hasPrice(pricing)
+          ? `<div class="offer${cheapest === pricing ? " best" : ""}">${offerShopMarkup(storeNames.bambu, cheapest === pricing)}${inventoryOffer(item, selection, quantity, pricing)}</div>`
+          : "";
         const external = retailers.map(offer => offerMarkup(offer, cheapest === offer, matched.name)).join("");
-        dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi"><div class="offer${cheapest === pricing ? " best" : ""}">${offerShopMarkup(storeNames.bambu, cheapest === pricing)}${bambu}</div>${external}</div>`;
+        dialogOffer.innerHTML = `<div class="offers" aria-label="Offerte dei negozi">${bambu}${external}</div>`;
       }
     }
 
