@@ -82,6 +82,52 @@ function productName(slug) {
   return slug.replaceAll("-", " ").replace(/^./u, letter => letter.toLocaleUpperCase("it"));
 }
 
+function quantityPromotions(html, variants) {
+  const frames = [];
+  for (const [, json] of html.matchAll(/<script[^>]*>\s*self\.__next_f\.push\((\[[\s\S]*?\])\)\s*<\/script>/g)) {
+    try {
+      const [type, text] = JSON.parse(json);
+      if (type === 1 && typeof text === "string") frames.push(text);
+    } catch { /* ignore unrelated or incomplete frames */ }
+  }
+  const records = new Map();
+  for (const line of frames.join("").split("\n")) {
+    const match = /^([a-f0-9]+):([\[{].*)$/i.exec(line);
+    if (!match) continue;
+    try { records.set(match[1], JSON.parse(match[2])); } catch { /* non-JSON record */ }
+  }
+
+  const resolveValue = value => typeof value === "string" && /^\$[a-f0-9]+$/i.test(value)
+    ? records.get(value.slice(1)) : value;
+  const wanted = new Map(variants.map(variant => [variant.id, variant]));
+  const result = {};
+  for (const record of records.values()) {
+    const variant = wanted.get(record?.id);
+    if (!variant?.cents || !record.gradientDiscountActivityId) continue;
+    const rules = resolveValue(record.gradientDiscountSkus);
+    if (!Array.isArray(rules)) continue;
+    const levels = new Map();
+    for (const reference of rules) {
+      const rule = resolveValue(reference);
+      const threshold = rule?.thresholdValue;
+      const cents = Math.round(rule?.gradientDiscountPrice * 100);
+      if (Number.isSafeInteger(threshold) && threshold > 1 && Number.isSafeInteger(cents) && cents > 0 && cents < variant.cents) {
+        levels.set(threshold, cents);
+      }
+    }
+    if (!levels.size) continue;
+    const gift = resolveValue(record.productSkuBuyAndGetVO);
+    const giftThreshold = Number(/(?:acquista|buy)\s+(\d+)\s*\+/i.exec(gift?.limitationDescription ?? "")?.[1]);
+    result[variant.id] = {
+      cents: variant.cents,
+      tiers: [...levels].sort(([a], [b]) => a - b),
+      ...(Number.isSafeInteger(giftThreshold) && Number.isSafeInteger(gift?.quantity) && gift.quantity > 0
+        ? { gift: { threshold: giftThreshold, quantity: gift.quantity } } : {})
+    };
+  }
+  return result;
+}
+
 function parseProduct(html, slug) {
   for (const [, json] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     let node;
@@ -119,19 +165,32 @@ async function fetchProduct(slug) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let html = "";
+  let detail = null;
   let previousOffset = 0;
   let size = 0;
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) return parseProduct(html + decoder.decode(), slug);
+      if (done) {
+        html += decoder.decode();
+        detail ??= parseProduct(html, slug);
+        if (detail && (detail.category === "filament" || html.includes("gradientDiscountPrice"))) {
+          const promos = quantityPromotions(html, detail.variants);
+          detail.variants = detail.variants.map(variant => ({ ...variant, promo: promos[variant.id] ?? null }));
+        }
+        return detail;
+      }
       size += value.byteLength;
       if (size > maxPageBytes) throw new Error("Scheda troppo grande");
       html += decoder.decode(value, { stream: true });
+      if (detail) continue;
       const script = html.indexOf("application/ld+json", previousOffset);
       if (script !== -1 && html.indexOf("</script>", script) !== -1) {
         const product = parseProduct(html.slice(0, html.indexOf("</script>", script) + 9), slug);
-        if (product) return product;
+        if (product) {
+          if (product.category !== "filament" && !html.includes("Prezzo più basso per") && !html.includes("gradientDiscount")) return product;
+          detail = product;
+        }
         previousOffset = script + 19;
       }
     }
@@ -269,7 +328,7 @@ async function updateCatalog(file) {
   return status === "ok" ? 0 : 1;
 }
 
-export { classify, fetchProduct, italianSlugs, parseProduct, retryDelay };
+export { classify, fetchProduct, italianSlugs, parseProduct, quantityPromotions, retryDelay };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.exitCode = await updateCatalog(dataFile).catch(error => {
