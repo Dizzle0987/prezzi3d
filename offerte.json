@@ -5,242 +5,577 @@
       "a1": {
         "cents": 23900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-combo": {
         "cents": 33900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-mini": {
         "cents": 17900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10300": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10301": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10102": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10201": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10100": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10601": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10604": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10602": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10801": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10603": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10204": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10400": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10402": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10103": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10104": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10105": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10202": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10800": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10802": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10401": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10203": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10200": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10205": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10605": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10501": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10503": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10502": {
         "cents": 1699,
         "availability": "out_of_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10700": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-refill-10701": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10100": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10601": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10603": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10103": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10802": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10200": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10501": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "pla-bobina-10502": {
         "cents": 1999,
         "availability": "out_of_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-hotend-02-inox": {
         "cents": 1199,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-hotend-04-inox": {
         "cents": 999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-hotend-04-temprato": {
         "cents": 1199,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-hotend-06-temprato": {
         "cents": 1199,
         "availability": "out_of_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "a1-hotend-08-temprato": {
         "cents": 1199,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
       },
       "ams-ht": {
         "cents": 10900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T16:08:00.871Z"
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "p2s": {
+        "cents": 44900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "p2s-combo": {
+        "cents": 59900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30106": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30402": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30107": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30108": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30301": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30403": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30604": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30603": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30404": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30800": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30105": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30702": {
+        "cents": 1899,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30201": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30502": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30504": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30503": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-bobina-30701": {
+        "cents": 1899,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30106": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30107": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30800": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30108": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30105": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30301": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30403": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30604": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30603": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30402": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30404": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30702": {
+        "cents": 1599,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30201": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30502": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30504": {
+        "cents": 1599,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30503": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "petg-basic-refill-30701": {
+        "cents": 1599,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-bobina-11300": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-bobina-11100": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-bobina-11600": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-bobina-11101": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-bobina-11102": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-bobina-11200": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11101": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11802": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11400": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11102": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11104": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11200": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11202": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11203": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11500": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11502": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11501": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11700": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11300": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11603": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11100": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11103": {
+        "cents": 1699,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11601": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11600": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11602": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11803": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11401": {
+        "cents": 1699,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11800": {
+        "cents": 1699,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11801": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11204": {
+        "cents": 1699,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
+      },
+      "pla-matte-refill-11201": {
+        "cents": 1699,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T16:36:51.804Z"
       }
     },
     "jake": {
@@ -252,7 +587,7 @@
           "standard": 590,
           "surcharge": 1200
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-mini": {
         "cents": 18352,
@@ -262,7 +597,7 @@
           "standard": 590,
           "surcharge": 1200
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill": {
         "cents": 1729,
@@ -272,7 +607,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-combo": {
         "cents": 34757,
@@ -282,7 +617,7 @@
           "standard": 590,
           "surcharge": 1200
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10300": {
         "cents": 1729,
@@ -292,7 +627,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10301": {
         "cents": 1729,
@@ -302,7 +637,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10102": {
         "cents": 1729,
@@ -312,7 +647,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10201": {
         "cents": 1729,
@@ -322,7 +657,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10100": {
         "cents": 1729,
@@ -332,7 +667,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10601": {
         "cents": 1729,
@@ -342,7 +677,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10604": {
         "cents": 1729,
@@ -352,7 +687,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10602": {
         "cents": 1729,
@@ -362,7 +697,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10801": {
         "cents": 1729,
@@ -372,7 +707,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10603": {
         "cents": 1729,
@@ -382,7 +717,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10204": {
         "cents": 1729,
@@ -392,7 +727,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10400": {
         "cents": 1729,
@@ -402,7 +737,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10402": {
         "cents": 1729,
@@ -412,7 +747,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10103": {
         "cents": 1729,
@@ -422,7 +757,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10104": {
         "cents": 1729,
@@ -432,7 +767,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10105": {
         "cents": 1729,
@@ -442,7 +777,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10202": {
         "cents": 1729,
@@ -452,7 +787,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10800": {
         "cents": 1719,
@@ -462,7 +797,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10802": {
         "cents": 1729,
@@ -472,7 +807,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10401": {
         "cents": 1729,
@@ -482,7 +817,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10203": {
         "cents": 1729,
@@ -492,7 +827,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10200": {
         "cents": 1729,
@@ -502,7 +837,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10605": {
         "cents": 1729,
@@ -512,7 +847,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10205": {
         "cents": 1729,
@@ -522,7 +857,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10501": {
         "cents": 1729,
@@ -532,7 +867,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10503": {
         "cents": 1729,
@@ -542,7 +877,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10502": {
         "cents": 1729,
@@ -552,7 +887,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10700": {
         "cents": 1729,
@@ -562,7 +897,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-refill-10701": {
         "cents": 1729,
@@ -572,7 +907,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina": {
         "cents": 2049,
@@ -582,7 +917,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10100": {
         "cents": 2049,
@@ -592,7 +927,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10601": {
         "cents": 2049,
@@ -602,7 +937,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10603": {
         "cents": 2049,
@@ -612,7 +947,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10103": {
         "cents": 2049,
@@ -622,7 +957,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10802": {
         "cents": 2049,
@@ -632,7 +967,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10200": {
         "cents": 2049,
@@ -642,7 +977,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10501": {
         "cents": 2049,
@@ -652,7 +987,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "pla-bobina-10502": {
         "cents": 2049,
@@ -662,7 +997,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-hotend-02-inox": {
         "cents": 1329,
@@ -672,7 +1007,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-hotend-04-inox": {
         "cents": 1069,
@@ -682,7 +1017,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-hotend-04-temprato": {
         "cents": 1329,
@@ -692,7 +1027,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-hotend-06-temprato": {
         "cents": 1329,
@@ -702,7 +1037,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "a1-hotend-08-temprato": {
         "cents": 1329,
@@ -712,7 +1047,7 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
       },
       "ams-ht": {
         "cents": 11175,
@@ -722,7 +1057,377 @@
           "standard": 590,
           "surcharge": 0
         },
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "p2s": {
+        "cents": 46035,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1600
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "p2s-combo": {
+        "cents": 61415,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1600
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30106": {
+        "cents": 1939,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30402": {
+        "cents": 1939,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30107": {
+        "cents": 1939,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30603": {
+        "cents": 1939,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30800": {
+        "cents": 1939,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30105": {
+        "cents": 1939,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-bobina-30201": {
+        "cents": 1939,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30106": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30107": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30800": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30105": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30603": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30402": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "petg-basic-refill-30201": {
+        "cents": 1629,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-bobina-11100": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-bobina-11600": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-bobina-11101": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-bobina-11102": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-bobina-11200": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11101": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11102": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11400": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11200": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11500": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11202": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11501": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11700": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11300": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11100": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11601": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11600": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11602": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11401": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11800": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
+      },
+      "pla-matte-refill-11201": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T16:36:51.805Z"
       }
     },
     "italia": {
@@ -733,7 +1438,7 @@
           "freeUntil": "2026-12-21"
         },
         "url": "https://www.3dstoreitalia.com/products/bambulab-a1-3d-printer?variant=50055373717847",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-combo": {
         "cents": 41900,
@@ -742,7 +1447,7 @@
           "freeUntil": "2026-12-21"
         },
         "url": "https://www.3dstoreitalia.com/products/bambulab-a1-3d-printer?variant=50055373685079",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-mini": {
         "cents": 22900,
@@ -751,322 +1456,555 @@
           "freeUntil": "2026-12-21"
         },
         "url": "https://www.3dstoreitalia.com/products/bambu-lab-a1-mini-stampante-3d?variant=49990302105943",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738678103",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10300": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739398999",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10301": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738940247",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10102": {
         "cents": 2650,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078740119895",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10201": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739136855",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10100": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738350423",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10601": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738547031",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10604": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739923287",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10602": {
         "cents": 2650,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078740185431",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10801": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078740054359",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10603": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739071319",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10204": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738874711",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10400": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739267927",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10402": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738743639",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10103": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738612567",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10104": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739202391",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10105": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078740250967",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10202": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739661143",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10800": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739988823",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10802": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739005783",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10401": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739333463",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10203": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739595607",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10200": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738481495",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10205": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739726679",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10605": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739857751",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10501": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738415959",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10503": {
         "cents": 2350,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739464535",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10502": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739530071",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10700": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739792215",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10701": {
         "cents": 2350,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738809175",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina": {
         "cents": 2650,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738645335",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10100": {
         "cents": 2650,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738317655",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10601": {
         "cents": 2650,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738514263",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10603": {
         "cents": 2650,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739038551",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10103": {
         "cents": 2650,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738579799",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10802": {
         "cents": 2650,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738973015",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10200": {
         "cents": 2650,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738448727",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10501": {
         "cents": 2650,
         "availability": "out_of_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078738383191",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10502": {
         "cents": 2650,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-pla-basic?variant=50078739497303",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-hotend-02-inox": {
         "cents": 1500,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambu-hotend-a1-series?variant=50076673245527",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-hotend-04-inox": {
         "cents": 1300,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambu-hotend-a1-series?variant=50076673278295",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-hotend-04-temprato": {
         "cents": 1500,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambu-hotend-a1-series?variant=50076673147223",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-hotend-06-temprato": {
         "cents": 1500,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambu-hotend-a1-series?variant=50076673179991",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "a1-hotend-08-temprato": {
         "cents": 1500,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambu-hotend-a1-series?variant=50076673212759",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "ams-ht": {
         "cents": 11075,
         "availability": "in_stock",
         "shipping": null,
         "url": "https://www.3dstoreitalia.com/products/bambulab-ams-ht-sa008-eu?variant=51396826104151",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "p2s-combo": {
+        "cents": 85900,
+        "availability": "out_of_stock",
+        "shipping": {
+          "freeUntil": "2026-12-21"
+        },
+        "url": "https://www.3dstoreitalia.com/products/bambu-lab-p2s-stampante-3d?variant=52074958913879",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30105": {
+        "cents": 2254,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambu-lab-petg-basic-black-1kg-g00-k00?variant=54853590679895",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11300": {
+        "cents": 2650,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240257879",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11100": {
+        "cents": 1947,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079239930199",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11600": {
+        "cents": 2650,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240520023",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11101": {
+        "cents": 2650,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240978775",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11102": {
+        "cents": 2650,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240061271",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11200": {
+        "cents": 2650,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240651095",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11101": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241011543",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11802": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241339223",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11400": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240225111",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11102": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240094039",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11104": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241535831",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11200": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240683863",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11202": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240749399",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11203": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241470295",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11500": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240421719",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11502": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241273687",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11501": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240880471",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11700": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240618327",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11300": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240290647",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11603": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241208151",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11100": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079239962967",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11103": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241077079",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11601": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240487255",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11600": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240552791",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11602": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240946007",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11803": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241404759",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11401": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240159575",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11800": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240028503",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11801": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240814935",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11204": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079241142615",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11201": {
+        "cents": 2350,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.3dstoreitalia.com/products/bambulab-pla-matte?variant=50079240356183",
+        "observedAt": "2026-12-06T16:36:51.806Z"
       }
     },
     "ditaly": {
@@ -1076,7 +2014,7 @@
         "vatPercent": 22,
         "availability": "out_of_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-magenta-refill/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-refill-10700": {
         "cents": 2593,
@@ -1084,7 +2022,7 @@
         "vatPercent": 22,
         "availability": "out_of_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-purple-refill/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina": {
         "cents": 2930,
@@ -1092,7 +2030,7 @@
         "vatPercent": 22,
         "availability": "in_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-black/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10100": {
         "cents": 2930,
@@ -1100,7 +2038,7 @@
         "vatPercent": 22,
         "availability": "out_of_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-jade-white/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10603": {
         "cents": 2930,
@@ -1108,7 +2046,7 @@
         "vatPercent": 22,
         "availability": "in_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-cyan/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10103": {
         "cents": 2930,
@@ -1116,7 +2054,7 @@
         "vatPercent": 22,
         "availability": "in_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-gray/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10802": {
         "cents": 2930,
@@ -1124,7 +2062,7 @@
         "vatPercent": 22,
         "availability": "in_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/bambulab-pla-basic-cocoa-brown/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10200": {
         "cents": 2930,
@@ -1132,7 +2070,7 @@
         "vatPercent": 22,
         "availability": "out_of_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-red/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "pla-bobina-10501": {
         "cents": 2930,
@@ -1140,7 +2078,7 @@
         "vatPercent": 22,
         "availability": "in_stock",
         "url": "https://www.3ditalyshop.it/prodotto/filamenti/1-75/filamenti-bambu-lab/pla-basic-bambu-lab/pla-basic-filamento-bambu-lab-colore-bambu-green/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
       },
       "ams-ht": {
         "cents": 17688,
@@ -1148,34 +2086,374 @@
         "vatPercent": 22,
         "availability": "out_of_stock",
         "url": "https://www.3ditalyshop.it/prodotto/ricambi/accessori-bambu-lab/bambulab-ams-ht/",
-        "observedAt": "2026-12-06T16:08:00.876Z"
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      }
+    },
+    "galaxus": {
+      "p2s": {
+        "cents": 48900,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-p2s-256-x-256-x-256-mm-stampante-3d-63895389",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "p2s-combo": {
+        "cents": 63900,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-p2s-combo-256-x-256-x-256-mm-stampante-3d-63895388",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30106": {
+        "cents": 2536,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-white-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488131",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30402": {
+        "cents": 2990,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-giallo-175-mm-petg-1000-g-175-mm-filamenti-stampa-3d-52436109",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30107": {
+        "cents": 2833,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-grey-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488128",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30108": {
+        "cents": 3890,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-175-mm-1-kg-con-bobina-riutilizzabile-inclusa-misty-blue-petg-1000-g--72590947",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-refill-30106": {
+        "cents": 2323,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-refill-weiss-175-mm-1000-g-petg-1000-g-175-mm-filamenti-stampa-3d-68530508",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-refill-30107": {
+        "cents": 3690,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-grigio-petg-1000-g-175-mm-filamenti-stampa-3d-72590938",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-refill-30800": {
+        "cents": 2556,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-marrone-scuro-petg-1000-g-175-mm-filamenti-st-72095494",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-refill-30105": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-refill-petg-1000-g-175-mm-filamenti-stampa-3d-69487428",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-refill-30108": {
+        "cents": 2514,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-ricarica-da-175-mm-1-kg-misty-blue-petg-1000-g-175-mm-filamenti-stamp-72590942",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11100": {
+        "cents": 2765,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-tappetino-pla-bianco-avorio-pla-1000-g-175-mm-filamenti-stampa-3d-37002427",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11300": {
+        "cents": 2754,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-pla-1360-g-175-mm-filamenti-stampa-3d-52436103",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-bobina-11600": {
+        "cents": 2580,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-pla-1000-g-175-mm-filamenti-stampa-3d-37002420",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11101": {
+        "cents": 2161,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-matte-refill-charcoal-pla-1000-g-175-mm-filamenti-stampa-3d-46162442",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11802": {
+        "cents": 2690,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-54588656",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11400": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-52436089",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11102": {
+        "cents": 2338,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-52436131",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11104": {
+        "cents": 2690,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-nardo-gray-175mm-pla-1000-g-175-mm-filamenti-stampa-3d-54588654",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11200": {
+        "cents": 2480,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-ricarica-pla-opaca-rosso-scarlatto-175-mm-pla-1000-g-175-mm-filamenti-stampa-3d-52436086",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11202": {
+        "cents": 2790,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-ricarica-pla-opaca-rosso-scuro-175-mm-pla-1000-g-175-mm-filamenti-stampa-3d-52436163",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11203": {
+        "cents": 2590,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-54588653",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11500": {
+        "cents": 2350,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-ricarica-pla-opaca-verde-erba-175-mm-pla-1000-g-175-mm-filamenti-stampa-3d-52436152",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11501": {
+        "cents": 2990,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-pla-1000-g-175-mm-filamenti-stampa-3d-52436164",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11502": {
+        "cents": 2890,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-pla-matte-refill-apple-green-175mm-pla-1000-g-175-mm-filamenti-stampa-3d-54588652",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "pla-matte-refill-11700": {
+        "cents": 5590,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-ricarica-pla-opaca-viola-lilla-175-mm-pla-1000-g-175-mm-filamenti-stampa-3d-52436151",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30604": {
+        "cents": 2790,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-navy-blue-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-71219660",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30603": {
+        "cents": 2681,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-reflex-blue-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488130",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30800": {
+        "cents": 2855,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 3900,
+          "standard": 390
+        },
+        "minimum": 1,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-175-mm-1-kg-con-bobina-riutilizzabile-inclusa-dark-brown-petg-1000-g--72095473",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30105": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-petg-basic-petg-1000-g-175-mm-filamenti-stampa-3d-72095535",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-bobina-30201": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filament-petg-basic-red-1kg-petg-1000-g-175-mm-filamenti-stampa-3d-69488129",
+        "observedAt": "2026-12-06T16:36:51.806Z"
+      },
+      "petg-basic-refill-30403": {
+        "cents": null,
+        "availability": "out_of_stock",
+        "shipping": null,
+        "url": "https://www.galaxus.it/it/s1/product/bambu-lab-filamento-petg-basic-beige-scuro-1-kg-refill-petg-1000-g-175-mm-filamenti-stampa-3d-73916353",
+        "observedAt": "2026-12-06T16:36:51.806Z"
       }
     }
   },
   "sources": {
     "bambu": {
       "status": "ok",
-      "checkedAt": "2026-12-06T16:08:00.871Z",
-      "matched": 48,
-      "expected": 48
+      "checkedAt": "2026-12-06T16:36:51.804Z",
+      "matched": 115,
+      "expected": 115
     },
     "jake": {
       "status": "ok",
-      "checkedAt": "2026-12-06T16:08:00.876Z",
-      "matched": 48,
-      "expected": 48
+      "checkedAt": "2026-12-06T16:36:51.805Z",
+      "matched": 85,
+      "expected": 85
     },
     "italia": {
       "status": "ok",
-      "checkedAt": "2026-12-06T16:08:00.876Z",
-      "matched": 48,
-      "expected": 48
+      "checkedAt": "2026-12-06T16:36:51.806Z",
+      "matched": 81,
+      "expected": 81
     },
     "ditaly": {
       "status": "ok",
-      "checkedAt": "2026-12-06T16:08:00.876Z",
+      "checkedAt": "2026-12-06T16:36:51.806Z",
       "matched": 10,
       "expected": 10
+    },
+    "galaxus": {
+      "status": "ok",
+      "checkedAt": "2026-12-06T16:36:51.806Z",
+      "matched": 32,
+      "expected": 32
     }
   },
   "featured": {

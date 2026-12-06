@@ -16,6 +16,15 @@ const verifiedVariants = {
   "pla-refill-10402": { id: "50078738743639", gtin: "6975337030225" }
 };
 
+export function storeItaliaPage(product) {
+  if (product.italia) {
+    const url = URL.parse(product.italia.url);
+    return url?.origin === origin && url.pathname.startsWith("/products/") ? url.pathname : null;
+  }
+  const handle = productPages[product.group ?? product.id];
+  return handle ? "/products/" + handle : null;
+}
+
 function freeShippingEnd(html) {
   const notice = html.match(/<strong>\s*Spedizione gratuita in Italia\s*<\/strong>\s*per ordini fino al\s*<time datetime="(\d{4}-\d{2}-\d{2})">/i);
   return notice?.[1] ?? null;
@@ -34,8 +43,9 @@ export function readStoreItaliaOffers(html, page, products, checkedPrice, stock)
   const updates = {};
   for (const product of products) {
     const expected = verifiedVariants[product.id];
-    const candidates = variants.filter(variant => variant.sku === product.jake.mpn &&
-      String(variant.gtin ?? "") === (expected?.gtin ?? product.jake.ean));
+    const identity = product.italia ?? product.jake;
+    const candidates = variants.filter(variant => variant.sku?.toUpperCase() === identity.mpn.toUpperCase() &&
+      String(variant.gtin ?? "") === (expected?.gtin ?? identity.ean));
     if (candidates.length !== 1) continue;
     const offer = candidates[0].offers;
     const cents = checkedPrice(offer?.price, offer?.priceCurrency);
@@ -44,7 +54,7 @@ export function readStoreItaliaOffers(html, page, products, checkedPrice, stock)
     const url = URL.parse(offer.url);
     const id = url?.searchParams.get("variant");
     if (url?.origin !== origin || url.pathname !== page || !/^\d+$/.test(id ?? "") ||
-        (expected && id !== expected.id)) continue;
+        (expected && id !== expected.id) || (product.italia && url.href !== product.italia.url)) continue;
     const shipping = freeUntil && product.category === "printers" ? { freeUntil } : null;
     updates[product.id] = { cents, availability, shipping, url: origin + page + "?variant=" + id };
   }
@@ -54,9 +64,8 @@ export function readStoreItaliaOffers(html, page, products, checkedPrice, stock)
 export async function syncStoreItalia(products, readPage, checkedPrice, stock) {
   const pages = new Map();
   for (const product of products) {
-    const handle = productPages[product.group ?? product.id];
-    if (!handle) continue;
-    const page = "/products/" + handle;
+    const page = storeItaliaPage(product);
+    if (!page) continue;
     if (!pages.has(page)) pages.set(page, []);
     pages.get(page).push(product);
   }

@@ -4,8 +4,9 @@ import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { syncJake } from "./3djake.mjs";
-import { syncStoreItalia } from "./3dstoreitalia.mjs";
+import { storeItaliaPage, syncStoreItalia } from "./3dstoreitalia.mjs";
 import { syncDiTaly } from "./3ditalyshop.mjs";
+import { syncGalaxus } from "./galaxus.mjs";
 
 const page = fileURLToPath(new URL("./prezzi3d.html", import.meta.url));
 const initialOffers = fileURLToPath(new URL("./offerte.json", import.meta.url));
@@ -15,7 +16,7 @@ const cache = process.env.PREZZI3D_DATA_FILE
 const refreshInterval = 6 * 60 * 60 * 1000;
 const maxPageBytes = 8 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
-const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"]];
+const stores = [["bambu", "Bambu Lab EU"], ["jake", "3DJake"], ["italia", "3D Store Italia"], ["ditaly", "3DiTALY Shop"], ["galaxus", "Galaxus Italia"]];
 const staticTypes = new Map([
   ["/catalogo.json", "application/json; charset=utf-8"],
   ["/promozioni.json", "application/json; charset=utf-8"],
@@ -191,13 +192,13 @@ async function saveCache(state) {
 }
 
 async function refresh(state, products) {
-  const diTalyProducts = products.filter(product => product.ditaly);
   const publicPage = (url, origin) => readStorePage(url, origin, null);
   const sources = [
     ["bambu", syncBambu, products],
-    ["jake", products => syncJake(products, readStorePage, stock), products],
-    ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products],
-    ["ditaly", products => syncDiTaly(products, publicPage, checkedPrice, stock), diTalyProducts]
+    ["jake", products => syncJake(products, readStorePage, stock), products.filter(product => product.jake)],
+    ["italia", products => syncStoreItalia(products, publicPage, checkedPrice, stock), products.filter(storeItaliaPage)],
+    ["ditaly", products => syncDiTaly(products, publicPage, checkedPrice, stock), products.filter(product => product.ditaly)],
+    ["galaxus", products => syncGalaxus(products, publicPage, checkedPrice, stock), products.filter(product => product.galaxus)]
   ];
   const outcomes = await Promise.allSettled([...sources.map(([, sync, targets]) => sync(targets)), syncFeatured()]);
   const next = structuredClone(state);
@@ -207,7 +208,8 @@ async function refresh(state, products) {
     const result = outcomes[index];
     const checkedAt = new Date().toISOString();
     const entries = result.status === "fulfilled" ? Object.entries(result.value) : [];
-    const complete = entries.length === targets.length && entries.every(([, offer]) => key !== "jake" || offer.shipping);
+    const complete = entries.length === targets.length && entries.every(([, offer]) =>
+      key === "jake" ? offer.shipping : key !== "galaxus" || offer.availability === "out_of_stock" || offer.shipping);
     next.sources[key] = { status: complete ? "ok" : entries.length ? "partial" : "error", checkedAt, matched: entries.length, expected: targets.length };
     for (const [id, offer] of entries) next.offers[key][id] = { ...offer, observedAt: checkedAt };
   }

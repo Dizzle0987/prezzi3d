@@ -1,0 +1,84 @@
+const origin = "https://www.galaxus.it";
+const shippingURL = origin + "/it/guide/28";
+
+export function readGalaxusTariff(html, checkedPrice) {
+  const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, " ").replace(/\s+/g, " ");
+  const threshold = text.match(/A partire da un valore d'ordine di ([\d.,]+)\s*€,\s*tutti i prodotti e gli ordini vengono spediti gratuitamente in Italia/i);
+  const regular = text.match(/Per ordini inferiori a ([\d.,]+)\s*€,\s*le spese di spedizione ammontano a ([\d.,]+)\s*€/i);
+  const freeFrom = checkedPrice(threshold?.[1], "EUR");
+  const standard = checkedPrice(regular?.[2], "EUR");
+  return freeFrom && standard && freeFrom === checkedPrice(regular?.[1], "EUR") ? { freeFrom, standard } : null;
+}
+
+export function readGalaxusOffer(html, expected, tariff, checkedPrice, stock) {
+  const json = html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  if (!json) return null;
+  let page;
+  try { page = JSON.parse(json); } catch { return null; }
+  const product = page.props?.pageProps?.preloadedQuery?.rawResponse?.data?.product;
+  if (!product || product.brand?.name !== "Bambu Lab" || product.articleType !== "PHYSICAL" ||
+      String(product.databaseId) !== expected.id || String(product.gtin ?? "") !== expected.ean ||
+      typeof product.relativeUrl !== "string" || !product.relativeUrl.startsWith("/it/s1/product/")) return null;
+  const url = new URL(product.relativeUrl, origin);
+  if (url.origin !== origin || !url.pathname.endsWith("-" + expected.id)) return null;
+  if (!product.canAddToCart && !product.price && product.priceHistory?.summary?.reason === "CURRENTLY_NOT_AVAILABLE") {
+    return { cents: null, availability: "out_of_stock", shipping: null, url: url.href };
+  }
+  // The standard Italian tariff is applied to Galaxus retail offers.
+  if (product.offer?.shopOfferType !== "RETAIL" || product.merchant || !product.canAddToCart) return null;
+  const cents = checkedPrice(product.price?.amountInclusive, product.price?.currency);
+  if (cents === null) return null;
+  const stockType = product.availability?.realTimeAvailability?.mail?.stockStatus?.__typename;
+  let availability = stockType === "RealTimeAvailabilityStockStatusOrdered" ? "preorder" : "unknown";
+  if (stockType === "RealTimeAvailabilityStockStatusOnStock" || stockType === "RealTimeAvailabilityStockStatusOnSupplierStock") {
+    availability = "in_stock";
+  }
+  if (availability === "unknown") {
+    for (const [, data] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      let node;
+      try { node = JSON.parse(data); } catch { continue; }
+      if (node?.["@type"] === "Product" && String(node.sku) === expected.id &&
+          checkedPrice(node.offers?.price, node.offers?.priceCurrency) === cents) {
+        availability = stock(node.offers.availability);
+        break;
+      }
+    }
+  }
+  if (availability === "unknown") return null;
+  const minimum = product.orderQuantities?.minimum;
+  return { cents, availability, shipping: tariff, minimum: Number.isSafeInteger(minimum) && minimum > 1 ? minimum : 1, url: url.href };
+}
+
+export async function syncGalaxus(products, readPage, checkedPrice, stock) {
+  const results = {};
+  const pending = [...products];
+  let stopped = false;
+  let tariff;
+  const reportFailure = (label, error) => {
+    if (error.status === 403 || error.status === 429) stopped = true;
+    console.warn(`Galaxus Italia  ${label}  ${error.status ? "HTTP " + error.status : error.cause?.code ?? error.message}`);
+  };
+  try {
+    tariff = readGalaxusTariff(await readPage(shippingURL, origin), checkedPrice);
+    if (!tariff) console.warn("Galaxus Italia  tariffa standard italiana non riconosciuta");
+  } catch (error) {
+    reportFailure("spedizione", error);
+  }
+  async function worker() {
+    while (!stopped && pending.length) {
+      const {id, galaxus} = pending.shift();
+      try {
+        if (new URL(galaxus.url).origin !== origin) continue;
+        const offer = readGalaxusOffer(await readPage(galaxus.url, origin), galaxus, tariff ?? null, checkedPrice, stock);
+        if (offer) results[id] = offer;
+        else console.warn(`Galaxus Italia  ${id}  offerta diretta non riconosciuta`);
+      } catch (error) {
+        reportFailure(id, error);
+      }
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  return results;
+}
