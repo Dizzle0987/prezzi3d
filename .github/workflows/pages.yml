@@ -1,0 +1,74 @@
+name: Aggiorna e pubblica Prezzi3D
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prezzi3d-pages
+  cancel-in-progress: false
+
+jobs:
+  prepara:
+    name: Rileva le offerte
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recupera l’ultima rilevazione
+        uses: actions/cache/restore@v4
+        with:
+          path: .price-cache/offerte.json
+          key: prezzi3d-offerte-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: prezzi3d-offerte-v1-
+      - name: Aggiorna prezzi e disponibilità
+        env:
+          PREZZI3D_AWIN_FEED_URL: ${{ secrets.PREZZI3D_AWIN_FEED_URL }}
+          PREZZI3D_DATA_FILE: .price-cache/offerte.json
+        run: |
+          mkdir -p .price-cache
+          if [ ! -s "$PREZZI3D_DATA_FILE" ]; then
+            cp offerte.json "$PREZZI3D_DATA_FILE"
+          fi
+          if ! node prezzi3d.mjs --sync; then
+            echo "::warning::Rilevazione incompleta. Il portale mostrerà gli ultimi dati validi e lo stato delle fonti."
+          fi
+      - name: Salva i dati per la prossima esecuzione
+        uses: actions/cache/save@v4
+        with:
+          path: .price-cache/offerte.json
+          key: prezzi3d-offerte-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Prepara i file pubblici
+        run: |
+          mkdir -p _site
+          cp prezzi3d.html _site/index.html
+          cp .price-cache/offerte.json _site/offerte.json
+      - name: Carica il portale
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  pubblica:
+    name: Pubblica su GitHub Pages
+    needs: prepara
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Pubblica il portale
+        id: deploy
+        uses: actions/deploy-pages@v4
