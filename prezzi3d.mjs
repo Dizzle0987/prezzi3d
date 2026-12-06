@@ -3,16 +3,15 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gunzipSync } from "node:zlib";
+import { syncJake } from "./3djake.mjs";
 
 const page = fileURLToPath(new URL("./prezzi3d.html", import.meta.url));
+const initialOffers = fileURLToPath(new URL("./offerte.json", import.meta.url));
 const cache = process.env.PREZZI3D_DATA_FILE
   ? resolve(process.env.PREZZI3D_DATA_FILE)
-  : fileURLToPath(new URL("./offerte.json", import.meta.url));
+  : initialOffers;
 const refreshInterval = 6 * 60 * 60 * 1000;
-const allowedFeedHosts = new Set(["productdata.awin.com", "ui.awin.com"]);
 const maxPageBytes = 8 * 1024 * 1024;
-const maxFeedBytes = 64 * 1024 * 1024;
 const userAgent = "Prezzi3D/0.2 (Italian price comparison pilot)";
 
 function readCatalogue(html) {
@@ -78,6 +77,29 @@ async function download(url, accept, limit, expectedOrigin) {
   return Buffer.concat(chunks, bytes);
 }
 
+async function readStorePage(url, origin) {
+  const bytes = await download(url, "text/html", maxPageBytes, origin);
+  return bytes.toString("utf8");
+}
+
+async function syncFeatured() {
+  const origin = "https://eu.store.bambulab.com";
+  const home = await readStorePage(origin + "/it?skr=yes", origin);
+  const hero = home.split('data-testid="bbl-hero-v2-root-v2"')[1]?.split('data-testid="bbl-hot-picks')[0] ?? "";
+  const links = [...hero.matchAll(/<a\b[^>]*data-testid="bbl-hero-v2-cta-primary-v2"[^>]*href="(\/it\/products\/[a-z0-9-]+)"/g)];
+  const path = links[0]?.[1];
+  if (!path) return null;
+  const html = await readStorePage(origin + path + "?skr=yes", origin);
+  for (const [, json] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let node;
+    try { node = JSON.parse(json); } catch { continue; }
+    if (!["Product", "ProductGroup"].includes(node?.["@type"]) || typeof node.name !== "string") continue;
+    const image = Array.isArray(node.image) ? node.image[0] : node.image ?? node.hasVariant?.[0]?.image;
+    if (typeof image === "string" && image.startsWith("https://store.bblcdn.eu/")) return { name: node.name, image };
+  }
+  return null;
+}
+
 async function syncBambu(products) {
   const groups = new Map();
   for (const product of products) {
@@ -93,12 +115,11 @@ async function syncBambu(products) {
   const updates = {};
   for (const [url, group] of groups) {
     try {
-      const bytes = await download(url, "text/html", maxPageBytes, "https://eu.store.bambulab.com");
-      const html = bytes.toString("utf8");
+      const html = await readStorePage(url, "https://eu.store.bambulab.com");
       const variants = readBambuVariants(html);
       if (!variants.size) {
         const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1].replace(/\s+/g, " ").trim().slice(0, 100);
-        console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata (HTML ${bytes.length} byte, titolo: ${title || "assente"})`);
+        console.warn(`Bambu Lab EU  ${new URL(url).pathname}  nessuna offerta strutturata (HTML ${Buffer.byteLength(html)} byte, titolo: ${title || "assente"})`);
       }
       for (const { id, sku } of group) {
         if (variants.has(sku)) updates[id] = variants.get(sku);
@@ -111,124 +132,31 @@ async function syncBambu(products) {
   return updates;
 }
 
-function* csvRecords(csv) {
-  const text = csv.replace(/^\uFEFF/, "");
-  const header = text.split(/\r?\n/, 1)[0];
-  const separator = header.includes("\t") ? "\t" : header.includes(";") ? ";" : ",";
-  let fields;
-  let row = [];
-  let field = "";
-  let quoted = false;
-  for (let index = 0; index <= text.length; index++) {
-    const char = text[index] ?? "\n";
-    if (quoted) {
-      if (char === '"' && text[index + 1] === '"') {
-        field += '"';
-        index++;
-      } else if (char === '"') {
-        quoted = false;
-      } else {
-        field += char;
-      }
-      continue;
-    }
-    if (char === '"' && field === "") {
-      quoted = true;
-    } else if (char === separator || char === "\n") {
-      row.push(field.replace(/\r$/, "").trim());
-      field = "";
-      if (char === "\n") {
-        if (!fields) fields = row.map(name => name.toLowerCase());
-        else if (row.length === fields.length) yield Object.fromEntries(fields.map((name, i) => [name, row[i]]));
-        row = [];
-      }
-    } else {
-      field += char;
-    }
-  }
-  if (quoted) throw new Error("CSV incompleto");
-}
-
-function canonicalJakeLink(link) {
+async function readOffers(path) {
   try {
-    let url = new URL(link);
-    if (url.hostname === "www.awin1.com" || url.hostname === "awin1.com") {
-      url = new URL(url.searchParams.get("ued"));
-    }
-    if (url.protocol !== "https:" || !["www.3djake.it", "3djake.it"].includes(url.hostname)) return null;
-    const variant = url.searchParams.get("sai");
-    return url.pathname.replace(/\/$/, "") + (variant ? "?sai=" + variant : "");
-  } catch {
-    return null;
-  }
-}
-
-function matchJake(csv, products) {
-  const identifiers = new Map();
-  const links = new Map();
-  for (const { id, jake } of products) {
-    identifiers.set(jake.ean, id);
-    identifiers.set(jake.mpn.toUpperCase(), id);
-    identifiers.set("BL-" + jake.mpn.toUpperCase(), id);
-    links.set(canonicalJakeLink(jake.url), id);
-  }
-  const candidates = new Map();
-  for (const row of csvRecords(csv)) {
-    const currency = row.currency ?? row.currency_code;
-    const cents = checkedPrice(row.search_price || row.price || row.merchant_price, currency);
-    if (cents === null || (row.language && !/^it(?:[-_]it)?$/i.test(row.language))) continue;
-    const fromIds = [row.ean, row.gtin, row.product_gtin, row.productgtin, row.mpn, row.merchant_product_id, row.product_id]
-      .map(value => identifiers.get(value?.toUpperCase())).filter(Boolean);
-    const fromLinks = [row.merchant_deep_link, row.deep_link, row.aw_deep_link]
-      .map(value => links.get(canonicalJakeLink(value))).filter(Boolean);
-    const matches = new Set([...fromIds, ...fromLinks]);
-    if (matches.size !== 1) continue;
-    const id = matches.values().next().value;
-    const explicitStock = stock(row.stock_status || row.availability);
-    const availability = /^(1|true|yes)$/i.test(row.pre_order)
-      ? "preorder"
-      : explicitStock === "unknown" ? stock(row.in_stock) : explicitStock;
-    const priority = fromIds.length ? 2 : 1;
-    const existing = candidates.get(id);
-    if (!existing || priority > existing.priority) {
-      candidates.set(id, { priority, cents, availability, conflict: false });
-    } else if (priority === existing.priority && (existing.cents !== cents || existing.availability !== availability)) {
-      existing.conflict = true;
-    }
-  }
-  return Object.fromEntries([...candidates]
-    .filter(([, offer]) => !offer.conflict)
-    .map(([id, { cents, availability }]) => [id, { cents, availability }]));
-}
-
-async function syncJake(products) {
-  const url = process.env.PREZZI3D_AWIN_FEED_URL;
-  const file = process.env.PREZZI3D_AWIN_FEED_FILE;
-  if (!url && !file) return null;
-  let buffer;
-  if (url) {
-    const feed = new URL(url);
-    if (feed.protocol !== "https:" || !allowedFeedHosts.has(feed.hostname) || feed.username || feed.password) {
-      throw new Error("URL Awin non valido");
-    }
-    buffer = await download(feed, "text/csv,application/gzip,application/octet-stream;q=0.9", maxFeedBytes);
-  } else {
-    buffer = await readFile(resolve(file));
-    if (buffer.length > maxFeedBytes) throw new Error("Feed troppo grande");
-  }
-  const data = buffer[0] === 0x1f && buffer[1] === 0x8b
-    ? gunzipSync(buffer, { maxOutputLength: maxFeedBytes }) : buffer;
-  return matchJake(data.toString("utf8"), products);
-}
-
-async function loadCache() {
-  try {
-    const saved = JSON.parse(await readFile(cache, "utf8"));
+    const saved = JSON.parse(await readFile(path, "utf8"));
     if (saved.version === 1 && saved.offers?.bambu && saved.offers?.jake && saved.sources?.bambu && saved.sources?.jake) return saved;
   } catch (error) {
     if (error.code !== "ENOENT") console.warn("Archivio delle offerte illeggibile. Uso i dati del pilota.");
   }
-  return { version: 1, offers: { bambu: {}, jake: {} }, sources: { bambu: { status: "pending" }, jake: { status: "pending" } } };
+  return null;
+}
+
+async function loadCache() {
+  const saved = await readOffers(cache);
+  if (cache === initialOffers && saved) return saved;
+  const initial = cache === initialOffers ? null : await readOffers(initialOffers);
+  if (saved && initial) {
+    saved.featured ??= initial.featured;
+    for (const shop of ["bambu", "jake"]) {
+      for (const [id, offer] of Object.entries(initial.offers[shop])) {
+        const current = saved.offers[shop][id];
+        if (!current || Date.parse(offer.observedAt) > Date.parse(current.observedAt)) saved.offers[shop][id] = offer;
+      }
+    }
+  }
+  return saved ?? initial ??
+    { version: 1, offers: { bambu: {}, jake: {} }, sources: { bambu: { status: "pending" }, jake: { status: "pending" } } };
 }
 
 async function saveCache(state) {
@@ -242,19 +170,17 @@ async function saveCache(state) {
 }
 
 async function refresh(state, products) {
-  const sources = [["bambu", syncBambu], ["jake", syncJake]];
-  const outcomes = await Promise.allSettled(sources.map(([, sync]) => sync(products)));
+  const sources = [["bambu", syncBambu], ["jake", products => syncJake(products, readStorePage, stock)]];
+  const outcomes = await Promise.allSettled([...sources.map(([, sync]) => sync(products)), syncFeatured()]);
   const next = structuredClone(state);
+  const featured = outcomes.at(-1);
+  if (featured.status === "fulfilled" && featured.value) next.featured = featured.value;
   for (const [index, [key]] of sources.entries()) {
     const result = outcomes[index];
-    if (result.status === "fulfilled" && result.value === null) {
-      next.sources[key] = { status: "missing" };
-      continue;
-    }
     const checkedAt = new Date().toISOString();
     const entries = result.status === "fulfilled" ? Object.entries(result.value) : [];
-    const complete = entries.length === products.length && entries.every(([, offer]) => offer.availability !== "unknown");
-    next.sources[key] = { status: complete ? "ok" : entries.length ? "partial" : "error", checkedAt };
+    const complete = entries.length === products.length && entries.every(([, offer]) => key !== "jake" || offer.shipping);
+    next.sources[key] = { status: complete ? "ok" : entries.length ? "partial" : "error", checkedAt, matched: entries.length, expected: products.length };
     for (const [id, offer] of entries) next.offers[key][id] = { ...offer, observedAt: checkedAt };
   }
   await saveCache(next);
@@ -266,10 +192,10 @@ function printReport(state) {
     const descriptions = {
       ok: "rilevazione riuscita",
       partial: "rilevazione parziale",
-      missing: "feed Awin da collegare",
       error: "aggiornamento non riuscito"
     };
-    console.log(`${name}  ${descriptions[state.sources[key].status]}`);
+    const source = state.sources[key];
+    console.log(`${name}  ${descriptions[source.status]} (${source.matched}/${source.expected})`);
   }
 }
 
@@ -328,7 +254,7 @@ async function main() {
   });
 }
 
-export { canonicalJakeLink, checkedPrice, matchJake, readBambuVariants, readCatalogue, stock };
+export { checkedPrice, readBambuVariants, readCatalogue, stock };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await main().catch(() => {

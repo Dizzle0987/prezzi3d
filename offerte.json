@@ -2,41 +2,746 @@
   "version": 1,
   "offers": {
     "bambu": {
-      "a1-mini": {
-        "cents": 17900,
+      "a1": {
+        "cents": 23900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T13:12:03.226Z"
+        "observedAt": "2026-12-06T15:46:45.950Z"
       },
       "a1-combo": {
         "cents": 33900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T13:12:03.226Z"
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "a1-mini": {
+        "cents": 17900,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
       },
       "pla-refill": {
         "cents": 1699,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T13:12:03.226Z"
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10300": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10301": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10102": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10201": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10100": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10601": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10604": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10602": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10801": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10603": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10204": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10400": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10402": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10103": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10104": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10105": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10202": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10800": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10802": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10401": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10203": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10200": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10205": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10605": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10501": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10503": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10502": {
+        "cents": 1699,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10700": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-refill-10701": {
+        "cents": 1699,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
       },
       "pla-bobina": {
         "cents": 1999,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T13:12:03.226Z"
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10100": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10601": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10603": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10103": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10802": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10200": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10501": {
+        "cents": 1999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "pla-bobina-10502": {
+        "cents": 1999,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "a1-hotend-02-inox": {
+        "cents": 1199,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "a1-hotend-04-inox": {
+        "cents": 999,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "a1-hotend-04-temprato": {
+        "cents": 1199,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "a1-hotend-06-temprato": {
+        "cents": 1199,
+        "availability": "out_of_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
+      },
+      "a1-hotend-08-temprato": {
+        "cents": 1199,
+        "availability": "in_stock",
+        "observedAt": "2026-12-06T15:46:45.950Z"
       },
       "ams-ht": {
         "cents": 10900,
         "availability": "in_stock",
-        "observedAt": "2026-12-06T13:12:03.226Z"
+        "observedAt": "2026-12-06T15:46:45.950Z"
       }
     },
-    "jake": {}
+    "jake": {
+      "a1": {
+        "cents": 24504,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1200
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-mini": {
+        "cents": 18352,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1200
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-combo": {
+        "cents": 34757,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 1200
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10300": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10301": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10102": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10201": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10100": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10601": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10604": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10602": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10801": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10603": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10204": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10400": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10402": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10103": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10104": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10105": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10202": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10800": {
+        "cents": 1719,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10802": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10401": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10203": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10200": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10605": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10205": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10501": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10503": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10502": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10700": {
+        "cents": 1729,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-refill-10701": {
+        "cents": 1729,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10100": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10601": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10603": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10103": {
+        "cents": 2049,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10802": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10200": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10501": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "pla-bobina-10502": {
+        "cents": 2049,
+        "availability": "preorder",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-hotend-02-inox": {
+        "cents": 1329,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-hotend-04-inox": {
+        "cents": 1069,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-hotend-04-temprato": {
+        "cents": 1329,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-hotend-06-temprato": {
+        "cents": 1329,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "a1-hotend-08-temprato": {
+        "cents": 1329,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      },
+      "ams-ht": {
+        "cents": 11175,
+        "availability": "in_stock",
+        "shipping": {
+          "freeFrom": 4990,
+          "standard": 590,
+          "surcharge": 0
+        },
+        "observedAt": "2026-12-06T15:46:45.955Z"
+      }
+    }
   },
   "sources": {
     "bambu": {
       "status": "ok",
-      "checkedAt": "2026-12-06T13:12:03.226Z"
+      "checkedAt": "2026-12-06T15:46:45.950Z",
+      "matched": 48,
+      "expected": 48
     },
     "jake": {
-      "status": "missing"
+      "status": "ok",
+      "checkedAt": "2026-12-06T15:46:45.955Z",
+      "matched": 48,
+      "expected": 48
     }
+  },
+  "featured": {
+    "name": "Bambu Lab P3C",
+    "image": "https://store.bblcdn.eu/s8/qktwm/e1025dc558734e55bc95810298c02256/1-1-compressed.jpg"
   }
 }

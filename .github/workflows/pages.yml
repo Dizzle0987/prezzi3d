@@ -32,7 +32,6 @@ jobs:
           restore-keys: prezzi3d-catalogo-v1-
       - name: Aggiorna prezzi e disponibilità
         env:
-          PREZZI3D_AWIN_FEED_URL: ${{ secrets.PREZZI3D_AWIN_FEED_URL }}
           PREZZI3D_DATA_FILE: .price-cache/offerte.json
         run: |
           mkdir -p .price-cache
