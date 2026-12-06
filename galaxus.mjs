@@ -64,8 +64,18 @@ export async function syncGalaxus(products, readPage, checkedPrice, stock, previ
   const reportFailure = (label, error) => {
     console.warn(`Galaxus Italia  ${label}  ${error.status ? "HTTP " + error.status : error.cause?.code ?? error.message}`);
   };
+  async function readWithRetry(url) {
+    try {
+      return await readPage(url, origin);
+    } catch (error) {
+      if (![502, 503, 504].includes(error.status) || error.retryAfter) throw error;
+      await pause(2000);
+      if (stopped) throw error;
+      return readPage(url, origin);
+    }
+  }
   try {
-    tariff = readGalaxusTariff(await readPage(shippingURL, origin), checkedPrice);
+    tariff = readGalaxusTariff(await readWithRetry(shippingURL), checkedPrice);
     if (tariff) tariff.observedAt = new Date().toISOString();
     else console.warn("Galaxus Italia  tariffa standard italiana non riconosciuta");
   } catch (error) {
@@ -79,7 +89,7 @@ export async function syncGalaxus(products, readPage, checkedPrice, stock, previ
       const {id, galaxus} = pending.shift();
       try {
         if (new URL(galaxus.url).origin !== origin) continue;
-        const offer = readGalaxusOffer(await readPage(galaxus.url, origin), galaxus, tariff ?? null, checkedPrice, stock);
+        const offer = readGalaxusOffer(await readWithRetry(galaxus.url), galaxus, tariff, checkedPrice, stock);
         if (offer) results[id] = offer;
         else console.warn(`Galaxus Italia  ${id}  offerta diretta non riconosciuta`);
       } catch (error) {
